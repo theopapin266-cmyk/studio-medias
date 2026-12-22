@@ -1,0 +1,1098 @@
+from art import *
+
+GY = 1180  # ground line
+
+# ------------------------------------------------------------------ environment
+_bgc = {}
+def day_bg(ctx, kind='day'):
+    if kind not in _bgc:
+        s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
+        if kind == 'day':
+            c.set_source(lin(0, 0, 0, GY, [(0, '#5bb8f0', 1), (1, '#bfe6ff', 1)])); c.paint()
+            c.set_source(rad(850, 420, 0, 260, [(0, '#fff6c8', 0.9), (1, '#fff6c8', 0)])); c.paint()
+            c.arc(850, 420, 70, 0, 2 * math.pi); src(c, '#fff3b0'); c.fill()
+            rnd = random.Random(2)
+            for i in range(5):
+                x, y = rnd.uniform(-100, W), rnd.uniform(450, 700)
+                for k in range(4):
+                    c.arc(x + k * 55, y + rnd.uniform(-15, 10), rnd.uniform(40, 65), 0, 2 * math.pi)
+                src(c, '#ffffff', 0.85); c.fill()
+            for j, (col, yb, amp) in enumerate((('#7fc46a', GY - 120, 70), ('#5aa850', GY - 40, 50))):
+                c.move_to(0, GY)
+                for x in range(0, W + 30, 30):
+                    c.line_to(x, yb - amp * (0.5 + 0.5 * math.sin(x * 0.006 + j * 2)))
+                c.line_to(W, GY); c.close_path(); src(c, col); c.fill()
+            c.rectangle(0, GY, W, H - GY); c.set_source(lin(0, GY, 0, H, [(0, '#5d5f66', 1), (1, '#3b3c41', 1)])); c.fill()
+            c.rectangle(0, GY, W, 14); src(c, '#4b8a43'); c.fill()
+        elif kind == 'sunset':
+            c.set_source(lin(0, 0, 0, GY, [(0, '#3b2a6e', 1), (0.6, '#f0846a', 1), (1, '#ffd08a', 1)])); c.paint()
+            c.arc(540, GY - 60, 160, 0, 2 * math.pi); src(c, '#ffe2a0', 0.9); c.fill()
+            c.move_to(0, GY)
+            for x in range(0, W + 30, 30):
+                c.line_to(x, GY - 90 - 60 * math.sin(x * 0.005))
+            c.line_to(W, GY); c.close_path(); src(c, '#4a2f55'); c.fill()
+            c.rectangle(0, GY, W, H - GY); c.set_source(lin(0, GY, 0, H, [(0, '#3a2e3c', 1), (1, '#1d1720', 1)])); c.fill()
+        elif kind == 'night':
+            c.set_source(lin(0, 0, 0, H, [(0, '#0d1430', 1), (1, '#1c2546', 1)])); c.paint()
+        _bgc[kind] = s
+    ctx.set_source_surface(_bgc[kind], 0, 0); ctx.paint()
+
+def road_lines(ctx, t, speed=600):
+    off = (t * speed) % 240
+    for i in range(-1, 6):
+        x = i * 240 - off
+        rrect(ctx, x, GY + 260, 140, 18, 6); src(ctx, '#f2f2f2', 0.8); ctx.fill()
+
+def trees(ctx, t, speed=0, y=GY):
+    off = (t * speed) % 380
+    for i in range(-1, 4):
+        x = i * 380 - off + 120
+        ctx.rectangle(x - 10, y - 120, 20, 120); src(ctx, '#6b4a33'); ctx.fill()
+        ctx.arc(x, y - 170, 75, 0, 2 * math.pi); src(ctx, '#3f8a3c'); ctx.fill()
+        ctx.arc(x - 30, y - 190, 45, 0, 2 * math.pi); src(ctx, '#56a14d'); ctx.fill()
+
+# ------------------------------------------------------------------ face
+def eyes(ctx, x, y, r, look=(0.25, 0), iris='#4a8a2a', mood='normal', blink=False):
+    for sx in (-1, 1):
+        ex = x + sx * r * 1.15
+        if blink:
+            ctx.move_to(ex - r, y); ctx.line_to(ex + r, y); ctx.set_line_width(r * 0.25); src(ctx, '#222'); ctx.stroke(); continue
+        ctx.save(); ctx.translate(ex, y); ctx.scale(1, 1.15)
+        ctx.arc(0, 0, r, 0, 2 * math.pi); ctx.restore(); src(ctx, '#ffffff'); ctx.fill()
+        ix, iy = ex + look[0] * r * 0.45, y + look[1] * r * 0.45
+        ctx.arc(ix, iy, r * 0.62, 0, 2 * math.pi); src(ctx, iris); ctx.fill()
+        ctx.arc(ix, iy, r * 0.33, 0, 2 * math.pi); src(ctx, '#111'); ctx.fill()
+        ctx.arc(ix - r * 0.2, iy - r * 0.25, r * 0.17, 0, 2 * math.pi); src(ctx, '#fff'); ctx.fill()
+        if mood == 'sad':
+            ctx.move_to(ex - r, y - r * 1.25 - (sx * r * 0.3)); ctx.line_to(ex + r, y - r * 1.25 + sx * r * 0.3)
+            ctx.set_line_width(r * 0.2); src(ctx, '#2a1a10'); ctx.stroke()
+        elif mood == 'mean':
+            ctx.move_to(ex - r, y - r * 1.2 + sx * r * 0.35); ctx.line_to(ex + r, y - r * 1.2 - sx * r * 0.35)
+            ctx.set_line_width(r * 0.25); src(ctx, '#2a1a10'); ctx.stroke()
+
+def mouth(ctx, x, y, w, kind='smile'):
+    ctx.set_line_width(w * 0.12); src(ctx, '#3a1a12')
+    if kind == 'smile':
+        ctx.arc(x, y - w * 0.3, w * 0.5, 0.2 * math.pi, 0.8 * math.pi); ctx.stroke()
+    elif kind == 'sad':
+        ctx.arc(x, y + w * 0.45, w * 0.45, 1.2 * math.pi, 1.8 * math.pi); ctx.stroke()
+    elif kind == 'laugh':
+        ctx.move_to(x - w * 0.5, y); ctx.curve_to(x - w * 0.4, y + w * 0.7, x + w * 0.4, y + w * 0.7, x + w * 0.5, y); ctx.close_path()
+        src(ctx, '#5a1a1a'); ctx.fill()
+    elif kind == 'smirk':
+        ctx.move_to(x - w * 0.4, y); ctx.curve_to(x, y + w * 0.15, x + w * 0.3, y + w * 0.05, x + w * 0.5, y - w * 0.2); ctx.stroke()
+    elif kind == 'o':
+        ctx.arc(x, y, w * 0.22, 0, 2 * math.pi); src(ctx, '#5a1a1a'); ctx.fill()
+
+def limbs(ctx, x, y, s, col='#3a2a1e', arm=0.0, wave=0.0, legs=True, t=0):
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_width(12 * s); src(ctx, col)
+    for sx in (-1, 1):
+        a = arm if sx > 0 else 0
+        wv = wave * math.sin(t * 10) if sx > 0 else 0
+        ctx.move_to(x + sx * 95 * s, y)
+        ctx.line_to(x + sx * (150 * s) , y + 70 * s - a * 160 * s + wv * 30 * s)
+        ctx.stroke()
+    if legs:
+        for sx in (-1, 1):
+            ctx.move_to(x + sx * 40 * s, y + 110 * s); ctx.line_to(x + sx * 50 * s, y + 200 * s); ctx.stroke()
+            ctx.save(); ctx.translate(x + sx * 60 * s, y + 205 * s); ctx.scale(1, 0.5)
+            ctx.arc(0, 0, 22 * s, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+
+# ------------------------------------------------------------------ characters (x, y = body centre)
+def kiwi(ctx, x, y, s=1.0, t=0, mood='normal', mouth_k='smile', helmet=True, look=(0.2, 0), blink=False, tear=0.0, sweat=False, arm=0.0, wave=0.0, legs=True, alpha=1.0):
+    ctx.new_path()
+    ctx.save()
+    if alpha < 1: ctx.push_group()
+    limbs(ctx, x, y + 40 * s, s, '#4a3424', arm, wave, legs, t)
+    ctx.save(); ctx.translate(x, y); ctx.scale(1, 1.12)
+    ctx.arc(0, 0, 130 * s, 0, 2 * math.pi); ctx.restore()
+    ctx.set_source(rad(x - 40 * s, y - 50 * s, 10 * s, 170 * s, [(0, '#a5784d', 1), (0.7, '#7a5534', 1), (1, '#5a3d24', 1)])); ctx.fill()
+    rnd = random.Random(1)
+    ctx.set_line_width(3 * s); src(ctx, '#5a3d24', 0.9)
+    for i in range(140):
+        a = rnd.uniform(0, 2 * math.pi); r = 130 * s
+        px, py = x + r * math.cos(a), y + r * 1.12 * math.sin(a)
+        ctx.move_to(px, py); ctx.line_to(px + 12 * s * math.cos(a + rnd.uniform(-0.4, 0.4)), py + 12 * s * math.sin(a + rnd.uniform(-0.4, 0.4)))
+    for i in range(80):
+        px, py = x + rnd.uniform(-90, 90) * s, y + rnd.uniform(-100, 100) * s
+        a = rnd.uniform(0, 6.28)
+        ctx.move_to(px, py); ctx.line_to(px + 7 * s * math.cos(a), py + 7 * s * math.sin(a))
+    ctx.stroke()
+    eyes(ctx, x + 8 * s, y - 15 * s, 30 * s, look, '#5aa02c', mood, blink)
+    mouth(ctx, x + 8 * s, y + 50 * s, 50 * s, mouth_k)
+    if helmet:
+        ctx.save(); ctx.translate(x, y - 105 * s); ctx.scale(1, 0.62)
+        ctx.arc(0, 0, 135 * s, math.pi, 2 * math.pi); ctx.close_path(); ctx.restore()
+        src(ctx, '#f4f4f4'); ctx.fill()
+        for k in (-1, 0, 1):
+            rrect(ctx, x + k * 45 * s - 12 * s, y - 175 * s, 24 * s, 40 * s, 10 * s); src(ctx, '#9ad04a'); ctx.fill()
+    if sweat:
+        ctx.move_to(x + 120 * s, y - 80 * s); ctx.curve_to(x + 135 * s, y - 50 * s, x + 145 * s, y - 40 * s, x + 130 * s, y - 30 * s)
+        ctx.curve_to(x + 115 * s, y - 40 * s, x + 118 * s, y - 55 * s, x + 120 * s, y - 80 * s); src(ctx, '#8fd3ff'); ctx.fill()
+    if tear > 0:
+        ty = y + 10 * s + tear * 90 * s
+        ctx.arc(x - 30 * s, ty, 9 * s, 0, 2 * math.pi); src(ctx, '#8fd3ff'); ctx.fill()
+    if alpha < 1: ctx.pop_group_to_source(); ctx.paint_with_alpha(alpha)
+    ctx.restore()
+
+def pineapple(ctx, x, y, s=1.0, t=0, mouth_k='smirk', mood='mean', arm=0.0, glasses=True, legs=True, laugh=False):
+    ctx.new_path()
+    limbs(ctx, x, y + 60 * s, s * 1.05, '#6a4a12', arm, 0, legs, t)
+    # crown
+    for i, a in enumerate(range(-60, 61, 20)):
+        r = math.radians(a - 90)
+        ln = (150 - abs(a) * 0.9) * s
+        bx, by = x, y - 150 * s
+        ctx.move_to(bx - 18 * s, by); ctx.line_to(bx + ln * math.cos(r), by + ln * math.sin(r)); ctx.line_to(bx + 18 * s, by); ctx.close_path()
+        src(ctx, '#3e9a3a' if i % 2 else '#2f7d2e'); ctx.fill()
+    ctx.save(); ctx.translate(x, y); ctx.scale(1, 1.3)
+    ctx.arc(0, 0, 120 * s, 0, 2 * math.pi); ctx.restore()
+    ctx.set_source(rad(x - 40 * s, y - 60 * s, 10 * s, 190 * s, [(0, '#ffd75a', 1), (0.7, '#e5a92a', 1), (1, '#b77a17', 1)])); ctx.fill_preserve()
+    ctx.save(); ctx.clip()
+    ctx.set_line_width(4 * s); src(ctx, '#9a6512', 0.7)
+    for k in range(-8, 9):
+        ctx.move_to(x + k * 40 * s - 200 * s, y - 200 * s); ctx.line_to(x + k * 40 * s + 200 * s, y + 200 * s)
+        ctx.move_to(x + k * 40 * s + 200 * s, y - 200 * s); ctx.line_to(x + k * 40 * s - 200 * s, y + 200 * s)
+    ctx.stroke(); ctx.restore()
+    if glasses:
+        for sx in (-1, 1):
+            rrect(ctx, x + sx * 50 * s - 42 * s, y - 55 * s, 84 * s, 48 * s, 20 * s)
+            ctx.set_source(lin(0, y - 55 * s, 0, y - 7 * s, [(0, '#9fe3ff', 1), (0.5, '#2a5a8a', 1), (1, '#111a2a', 1)])); ctx.fill()
+        ctx.rectangle(x - 10 * s, y - 40 * s, 20 * s, 8 * s); src(ctx, '#222'); ctx.fill()
+        if mood == 'mean':
+            for sx in (-1, 1):
+                ctx.move_to(x + sx * 90 * s, y - 80 * s); ctx.line_to(x + sx * 15 * s, y - 62 * s)
+            ctx.set_line_width(9 * s); src(ctx, '#5a3a0a'); ctx.stroke()
+    else:
+        eyes(ctx, x, y - 30 * s, 28 * s, (0.2, 0), '#8a5a1a', mood)
+    mouth(ctx, x, y + 50 * s, 70 * s, 'laugh' if laugh else mouth_k)
+
+def banana(ctx, x, y, s=1.0, t=0, mouth_k='laugh', phone=True, legs=True):
+    ctx.new_path()
+    limbs(ctx, x, y + 80 * s, s * 0.8, '#6a5a12', 0.8 if phone else 0, 0, legs, t)
+    ctx.move_to(x - 40 * s, y - 200 * s)
+    ctx.curve_to(x + 110 * s, y - 120 * s, x + 110 * s, y + 120 * s, x - 20 * s, y + 200 * s)
+    ctx.curve_to(x + 40 * s, y + 80 * s, x + 30 * s, y - 100 * s, x - 70 * s, y - 180 * s)
+    ctx.close_path()
+    ctx.set_source(lin(x - 60 * s, 0, x + 100 * s, 0, [(0, '#e8c52a', 1), (0.6, '#ffe45a', 1), (1, '#c9a41a', 1)])); ctx.fill()
+    ctx.rectangle(x - 75 * s, y - 210 * s, 30 * s, 26 * s); src(ctx, '#5a4a1a'); ctx.fill()
+    eyes(ctx, x + 45 * s, y - 40 * s, 20 * s, (0.3, 0), '#3a6a9a')
+    mouth(ctx, x + 50 * s, y + 25 * s, 40 * s, mouth_k)
+    if phone:
+        rrect(ctx, x + 150 * s, y - 30 * s, 50 * s, 90 * s, 10 * s); src(ctx, '#222'); ctx.fill()
+        if int(t * 3) % 2 == 0:
+            ctx.arc(x + 175 * s, y - 15 * s, 7 * s, 0, 2 * math.pi); src(ctx, '#ff3b3b'); ctx.fill()
+
+def watermelon(ctx, x, y, s=1.0, t=0, mouth_k='laugh', arm=0.0, legs=True):
+    ctx.new_path()
+    limbs(ctx, x, y + 80 * s, s * 1.4, '#1f4a1a', arm, 0, legs, t)
+    ctx.arc(x, y, 175 * s, 0, 2 * math.pi)
+    ctx.set_source(rad(x - 60 * s, y - 60 * s, 10 * s, 220 * s, [(0, '#5cbf4a', 1), (1, '#1f6a22', 1)])); ctx.fill_preserve()
+    ctx.save(); ctx.clip(); ctx.set_line_width(26 * s); src(ctx, '#174a17', 0.8)
+    for k in range(-3, 4):
+        ctx.move_to(x + k * 60 * s, y - 200 * s)
+        ctx.curve_to(x + k * 60 * s + 40 * s, y - 60 * s, x + k * 60 * s - 40 * s, y + 60 * s, x + k * 60 * s, y + 200 * s)
+    ctx.stroke(); ctx.restore()
+    eyes(ctx, x + 10 * s, y - 40 * s, 26 * s, (0.2, 0), '#3a2a1a', 'mean')
+    mouth(ctx, x + 10 * s, y + 45 * s, 80 * s, mouth_k)
+
+def fig(ctx, x, y, s=1.0, t=0, silhouette=False):
+    ctx.new_path()
+    ctx.move_to(x, y - 190 * s)
+    ctx.curve_to(x + 60 * s, y - 120 * s, x + 150 * s, y - 20 * s, x + 130 * s, y + 80 * s)
+    ctx.curve_to(x + 110 * s, y + 170 * s, x - 110 * s, y + 170 * s, x - 130 * s, y + 80 * s)
+    ctx.curve_to(x - 150 * s, y - 20 * s, x - 60 * s, y - 120 * s, x, y - 190 * s)
+    if silhouette:
+        src(ctx, '#140c1c'); ctx.fill()
+        ctx.arc(x - 30 * s, y - 20 * s, 9 * s, 0, 2 * math.pi); ctx.arc(x + 40 * s, y - 20 * s, 9 * s, 0, 2 * math.pi)
+        src(ctx, '#ffd36b', 0.9); ctx.fill()
+    else:
+        ctx.set_source(rad(x - 40 * s, y - 40 * s, 10 * s, 200 * s, [(0, '#9a5aa8', 1), (1, '#4a2058', 1)])); ctx.fill()
+        eyes(ctx, x + 5 * s, y - 20 * s, 22 * s, (0.2, 0), '#4a2a1a')
+        for sd in (-1, 1):
+            ctx.save(); ctx.translate(x + 5 * s + sd * 38 * s, y + 30 * s); ctx.rotate(-sd * 0.35); ctx.scale(1, 0.45)
+            ctx.arc(0, 0, 46 * s, 0, 2 * math.pi); ctx.restore(); src(ctx, '#f2f2f2'); ctx.fill()
+        ctx.arc(x + 5 * s, y + 70 * s, 16 * s, 0.15 * math.pi, 0.85 * math.pi); ctx.set_line_width(6 * s); src(ctx, '#3a1a2a'); ctx.stroke()
+    # cap
+    ctx.save(); ctx.translate(x, y - 130 * s); ctx.scale(1, 0.55)
+    ctx.arc(0, 0, 80 * s, math.pi, 2 * math.pi); ctx.close_path(); ctx.restore()
+    src(ctx, '#140c1c' if silhouette else '#f2f2f2'); ctx.fill()
+    rrect(ctx, x + 20 * s, y - 140 * s, 110 * s, 18 * s, 8 * s); src(ctx, '#140c1c' if silhouette else '#2a5aa8'); ctx.fill()
+
+# ------------------------------------------------------------------ bike
+def bike(ctx, x, y, s=1.0, t=0, col='#b8452e', rusty=True, spin=True, carbon=False):
+    ctx.new_path()
+    """x,y = bottom bracket; wheels on ground at y + 70*s"""
+    wr = 95 * s
+    rear, front = (x - 150 * s, y + 70 * s - wr), (x + 150 * s, y + 70 * s - wr)
+    ang = t * 8 if spin else 0
+    for cx, cy in (rear, front):
+        ctx.arc(cx, cy, wr, 0, 2 * math.pi); ctx.set_line_width(14 * s); src(ctx, '#1a1a1a'); ctx.stroke()
+        ctx.arc(cx, cy, wr - 9 * s, 0, 2 * math.pi); ctx.set_line_width(4 * s); src(ctx, '#d4af37' if carbon else '#9a9a9a'); ctx.stroke()
+        ctx.set_line_width(2 * s); src(ctx, '#bbbbbb')
+        for k in range(12):
+            a = ang + k * math.pi / 6
+            ctx.move_to(cx, cy); ctx.line_to(cx + (wr - 10 * s) * math.cos(a), cy + (wr - 10 * s) * math.sin(a))
+        ctx.stroke()
+    seat = (x - 40 * s, y - 150 * s); head = (x + 110 * s, y - 140 * s)
+    fc = '#151515' if carbon else col
+    ctx.set_line_width(13 * s); ctx.set_line_cap(cairo.LINE_CAP_ROUND); src(ctx, fc)
+    for a, b in ((rear, (x, y)), ((x, y), seat), (seat, rear), (seat, head), ((x, y), head), (head, front)):
+        ctx.move_to(*a); ctx.line_to(*b)
+    ctx.stroke()
+    if carbon:
+        ctx.set_line_width(4 * s); src(ctx, '#d4af37')
+        ctx.move_to(*seat); ctx.line_to(*head); ctx.stroke()
+    if rusty and not carbon:
+        rnd = random.Random(4)
+        for i in range(14):
+            p = rnd.random(); a, b = [((x, y), seat), (seat, head), ((x, y), head), (rear, (x, y))][i % 4]
+            ctx.arc(a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p, rnd.uniform(3, 7) * s, 0, 2 * math.pi)
+            src(ctx, '#6a3a1a', 0.9); ctx.fill()
+    # saddle & bars
+    rrect(ctx, seat[0] - 40 * s, seat[1] - 18 * s, 80 * s, 16 * s, 8 * s); src(ctx, '#222'); ctx.fill()
+    ctx.move_to(head[0], head[1]); ctx.line_to(head[0] + 25 * s, head[1] - 30 * s); ctx.line_to(head[0] + 55 * s, head[1] - 20 * s)
+    ctx.curve_to(head[0] + 75 * s, head[1], head[0] + 60 * s, head[1] + 20 * s, head[0] + 45 * s, head[1] + 15 * s)
+    ctx.set_line_width(9 * s); src(ctx, '#222'); ctx.stroke()
+    # crank
+    ca = t * 6 if spin else 0.6
+    ctx.arc(x, y, 18 * s, 0, 2 * math.pi); src(ctx, '#555'); ctx.fill()
+    pedals = [(x + 40 * s * math.cos(ca + k * math.pi), y + 40 * s * math.sin(ca + k * math.pi)) for k in (0, 1)]
+    ctx.set_line_width(7 * s); src(ctx, '#777')
+    for p in pedals: ctx.move_to(x, y); ctx.line_to(*p)
+    ctx.stroke()
+    return seat, head, pedals
+
+def rider(ctx, who, x, y, s=1.0, t=0, pedal=True, **kw):
+    ctx.new_path()
+    """fruit riding bike; y = bottom bracket"""
+    carbon = who in ('rico',)
+    seat, head, pedals = bike(ctx, x, y, s, t, spin=pedal, carbon=carbon, rusty=(who == 'kiwi'),
+                              col={'kiwi': '#b8452e', 'banana': '#2a6ad0', 'melon': '#2aa05a', 'rico': '#111'}.get(who, '#888'))
+    bob = 4 * s * math.sin(t * 12) if pedal else 0
+    bx, by = seat[0] + 30 * s, seat[1] - 120 * s + bob
+    ctx.set_line_width(12 * s); ctx.set_line_cap(cairo.LINE_CAP_ROUND); src(ctx, '#3a2a1e')
+    for p in pedals:
+        knee = ((bx + p[0]) / 2 + 40 * s, (by + 100 * s + p[1]) / 2 - 20 * s)
+        ctx.move_to(bx, by + 100 * s); ctx.line_to(*knee); ctx.line_to(*p)
+    ctx.move_to(bx + 60 * s, by + 20 * s); ctx.line_to(head[0] + 50 * s, head[1] - 20 * s)
+    ctx.stroke()
+    if who == 'kiwi':
+        kiwi(ctx, bx, by, 0.7 * s, t, legs=False, **kw)
+    elif who == 'rico':
+        pineapple(ctx, bx, by, 0.6 * s, t, legs=False, **kw)
+    elif who == 'banana':
+        banana(ctx, bx - 20 * s, by - 20 * s, 0.55 * s, t, phone=False, legs=False, mouth_k='smile')
+    elif who == 'melon':
+        watermelon(ctx, bx, by, 0.5 * s, t, legs=False, mouth_k='smile')
+
+def bubble(ctx, x, y, w, h, txt, size=60, tail=(-1, 1)):
+    rrect(ctx, x - w / 2, y - h / 2, w, h, 40); src(ctx, '#ffffff'); ctx.fill_preserve()
+    ctx.set_line_width(6); src(ctx, '#111'); ctx.stroke()
+    ctx.move_to(x + tail[0] * w * 0.2, y + h / 2 - 3); ctx.line_to(x + tail[0] * w * 0.35, y + h / 2 + 60); ctx.line_to(x + tail[0] * w * 0.05, y + h / 2 - 3)
+    src(ctx, '#ffffff'); ctx.fill()
+    ctx.select_font_face('Anton'); ctx.set_font_size(size); e = te(ctx, txt)
+    ctx.move_to(x - e.x_advance / 2, y + size * 0.35); src(ctx, '#111'); ctx.show_text(txt)
+
+def tag(ctx, x, y, txt, col='#ffd36b', k=1.0):
+    if k <= 0: return
+    ctx.select_font_face('Anton'); ctx.set_font_size(54); e = te(ctx, txt)
+    ctx.save(); ctx.translate(x, y); ctx.scale(k, k)
+    rrect(ctx, -e.x_advance / 2 - 26, -48, e.x_advance + 52, 80, 40); src(ctx, col); ctx.fill()
+    ctx.move_to(-e.x_advance / 2, 14); src(ctx, '#111'); ctx.show_text(txt); ctx.restore()
+
+def cam(ctx, t, d, z0=1.0, z1=1.08, cx=W / 2, cy=H / 2, dx=0):
+    f = t / max(d, 0.01); z = z0 + (z1 - z0) * f
+    ctx.translate(cx + dx * f, cy); ctx.scale(z, z); ctx.translate(-cx, -cy)
+
+# ------------------------------------------------------------------ scenes
+def hook(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=1000)
+    day_bg(ctx, 'sunset')
+    road_lines(ctx, t, 900)
+    for i in range(6):
+        y = 640 + i * 80
+        ctx.rectangle(0, y, W, 40); src(ctx, ['#e53935', '#fb8c00', '#fdd835', '#43a047', '#1e88e5', '#8e24aa'][i], 0.18); ctx.fill()
+    rider(ctx, 'kiwi', 540, GY - 70, 1.15, t, mood='normal', mouth_k='smile', look=(0.4, 0))
+
+def kiwan_intro(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.15, cy=950)
+    day_bg(ctx)
+    kiwi(ctx, 540, 960, 1.4, t, wave=1.0, arm=0.9, mouth_k='smile', blink=(t % 2.5) > 2.35)
+    tag(ctx, 540, 640, 'KIWAN', k=ease((t - 0.3) / 0.25))
+
+def old_bike(ctx, t, d, part):
+    cam(ctx, t, d, 1.15, 1.25, cy=980)
+    day_bg(ctx)
+    bike(ctx, 540, GY - 90, 1.6, t, spin=False)
+    for i in range(4):
+        ph = (t * 1.2 + i / 4) % 1
+        px, py = 300 + i * 160, 760 + (i % 2) * 120
+        sz = 26 * math.sin(ph * math.pi)
+        ctx.move_to(px - sz, py); ctx.line_to(px + sz, py); ctx.move_to(px, py - sz); ctx.line_to(px, py + sz)
+        ctx.set_line_width(6); src(ctx, '#fff7c0'); ctx.stroke()
+    tag(ctx, 540, 650, 'LE VÉLO DE PAPI', k=ease((t - 0.3) / 0.25))
+
+def club_bg(ctx, t):
+    day_bg(ctx)
+    ctx.rectangle(80, 640, 920, 540); src(ctx, '#e9dcc5'); ctx.fill()
+    ctx.move_to(50, 650); ctx.line_to(540, 470); ctx.line_to(1030, 650); ctx.close_path(); src(ctx, '#a8432e'); ctx.fill()
+    rrect(ctx, 200, 690, 680, 100, 16); src(ctx, '#2a5aa8'); ctx.fill()
+    ctx.select_font_face('Anton'); ctx.set_font_size(58); e = te(ctx, 'VÉLO CLUB FRUITVILLE')
+    ctx.move_to(540 - e.x_advance / 2, 762); src(ctx, '#ffffff'); ctx.show_text('VÉLO CLUB FRUITVILLE')
+    rrect(ctx, 460, 900, 160, 280, 10); src(ctx, '#6b4a33'); ctx.fill()
+
+def club_arrive(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.08, cy=1000)
+    club_bg(ctx, t)
+    x = 120 + 260 * ease(t / d)
+    bike(ctx, x + 170, GY - 70, 0.8, t, spin=True)
+    kiwi(ctx, x, GY - 230, 0.9, t, mouth_k='o', sweat=True, look=(0.5, 0), arm=0.4)
+
+def rico_intro(ctx, t, d, part):
+    cam(ctx, t, d, 1.1, 1.2, cy=950)
+    club_bg(ctx, t)
+    ctx.rectangle(0, 0, W, H); src(ctx, '#000000', 0.25); ctx.fill()
+    bike(ctx, 700, GY - 70, 0.95, t, spin=False, carbon=True)
+    pineapple(ctx, 330, 960, 1.05, t, arm=0.3)
+    for i in range(5):
+        ph = (t * 1.5 + i / 5) % 1
+        px, py = 560 + i * 90, 820 + (i % 2) * 90
+        sz = 22 * math.sin(ph * math.pi)
+        ctx.move_to(px - sz, py); ctx.line_to(px + sz, py); ctx.move_to(px, py - sz); ctx.line_to(px, py + sz)
+        ctx.set_line_width(6); src(ctx, '#ffe27a'); ctx.stroke()
+    tag(ctx, 330, 1110, 'RICO', k=ease((t - 0.2) / 0.25))
+    tag(ctx, 720, 700, '10 000 €', col='#ffffff', k=ease((t - 1.2) / 0.25))
+
+def gang(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.08, cy=980)
+    club_bg(ctx, t)
+    pineapple(ctx, 540, 930, 0.95, t)
+    banana(ctx, 230, 960, 0.95, t, mouth_k='smile')
+    watermelon(ctx, 850, 990, 0.85, t, mouth_k='smirk')
+    tag(ctx, 230, 660, 'BANANO', k=ease((t - 0.3) / 0.25))
+    tag(ctx, 850, 720, 'PASTEK', k=ease((t - 0.9) / 0.25))
+
+def mock(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.15, cy=980)
+    club_bg(ctx, t)
+    pineapple(ctx, 330, 950, 1.0, t, arm=0.7 if int(t * 4) % 2 else 0.6, mouth_k='laugh')
+    kiwi(ctx, 800, 1010, 0.85, t, mood='sad', mouth_k='sad', look=(-0.6, 0.3))
+    bike(ctx, 820, GY - 70, 0.6, t, spin=False)
+    if t > 0.4:
+        bubble(ctx, 380, 640, 520, 140, 'LA DÉCHETTERIE ?! 😂'[:-2], 56, tail=(-1, 1))
+
+def laugh(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=980)
+    club_bg(ctx, t)
+    for i, (fn, x, y, sc) in enumerate(((banana, 160, 960, 0.8), (pineapple, 430, 940, 0.85), (watermelon, 720, 990, 0.75))):
+        bob = abs(math.sin(t * 9 + i)) * 25
+        if fn is pineapple: fn(ctx, x, y - bob, sc, t, laugh=True)
+        elif fn is banana: fn(ctx, x, y - bob, sc, t, mouth_k='laugh')
+        else: fn(ctx, x, y - bob, sc, t, mouth_k='laugh')
+    kiwi(ctx, 960, 1060, 0.6, t, mood='sad', mouth_k='sad', look=(0, 0.8))
+    for i in range(4):
+        ph = (t * 0.8 + i / 4) % 1
+        ctx.select_font_face('Anton'); ctx.set_font_size(70)
+        ctx.move_to(100 + i * 230, 640 - ph * 150); src(ctx, '#ffffff', math.sin(ph * math.pi)); ctx.show_text('HA HA')
+
+def puddle(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.15, cy=1000)
+    club_bg(ctx, t)
+    ctx.save(); ctx.translate(700, GY + 40); ctx.scale(1, 0.25); ctx.arc(0, 0, 260, 0, 2 * math.pi); ctx.restore()
+    src(ctx, '#6b4a2a'); ctx.fill()
+    p = ease((t - 0.8) / 0.6)
+    bx = 420 + 280 * p
+    ctx.save(); ctx.translate(bx, GY - 70); ctx.rotate(0.9 * p); bike(ctx, 0, 0, 0.8, t, spin=False); ctx.restore()
+    watermelon(ctx, 220 + 120 * p, 970, 0.8, t, arm=0.6 * (t < 1.6), mouth_k='laugh')
+    if p > 0.95:
+        q = (t - 1.4) / 0.6
+        if 0 < q < 1:
+            for k in range(9):
+                a = math.pi + k * math.pi / 8
+                ctx.arc(700 + 220 * q * math.cos(a), GY + 20 + 160 * q * math.sin(a), 16 * (1 - q), 0, 2 * math.pi)
+                src(ctx, '#6b4a2a'); ctx.fill()
+
+def ride_start(ctx, t, d, part):
+    day_bg(ctx); trees(ctx, t, 250); road_lines(ctx, t, 700)
+    rider(ctx, 'rico', 760, GY - 70, 0.75, t, mouth_k='smirk')
+    rider(ctx, 'banana', 470, GY - 40, 0.7, t)
+    rider(ctx, 'kiwi', 190, GY + 20, 0.8, t, mouth_k='smile', look=(0.4, 0))
+
+def climb(ctx, t, d, part):
+    day_bg(ctx)
+    ctx.save(); ctx.translate(540, GY); ctx.rotate(-0.18); ctx.translate(-540, -GY)
+    ctx.rectangle(-300, GY, W + 600, 900); src(ctx, '#55565c'); ctx.fill()
+    road_lines(ctx, t, 300)
+    f = t / d
+    rider(ctx, 'rico', 760 + 300 * f, GY - 70, 0.7, t)
+    rider(ctx, 'melon', 560 + 220 * f, GY - 70, 0.6, t * 0.9)
+    rider(ctx, 'kiwi', 260 - 40 * f, GY - 70, 0.8, t * 0.5, mood='sad', mouth_k='o', sweat=True, look=(0.5, -0.2))
+    ctx.restore()
+
+def alone(ctx, t, d, part):
+    cam(ctx, t, d, 1.15, 1.0, cy=1000)
+    day_bg(ctx, 'sunset'); road_lines(ctx, t, 150)
+    rider(ctx, 'kiwi', 540, GY - 70, 0.55, t * 0.5, mood='sad', mouth_k='sad', sweat=True)
+
+def finish_mock(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.12, cy=980)
+    day_bg(ctx)
+    ctx.rectangle(60, 520, 20, 660); ctx.rectangle(1000, 520, 20, 660); src(ctx, '#eeeeee'); ctx.fill()
+    rrect(ctx, 60, 500, 960, 110, 10); src(ctx, '#e53935'); ctx.fill()
+    ctx.select_font_face('Anton'); ctx.set_font_size(80); e = te(ctx, 'ARRIVÉE')
+    ctx.move_to(540 - e.x_advance / 2, 585); src(ctx, '#ffffff'); ctx.show_text('ARRIVÉE')
+    pineapple(ctx, 330, 950, 1.0, t, arm=0.0, mouth_k='smirk')
+    kiwi(ctx, 790, 1000, 0.85, t, mood='sad', mouth_k='sad', sweat=True, look=(-0.5, 0.2))
+    if t > 0.5:
+        bubble(ctx, 360, 760, 480, 130, 'RENTRE CHEZ TOI !', 52)
+
+def night_sad(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.12, cy=900)
+    day_bg(ctx, 'night')
+    ctx.rectangle(0, 1180, W, H); src(ctx, '#2a2238'); ctx.fill()
+    rrect(ctx, 600, 480, 360, 420, 10); src(ctx, '#0a1028'); ctx.fill()
+    ctx.arc(780, 600, 60, 0, 2 * math.pi); src(ctx, '#eef2ff'); ctx.fill()
+    ctx.rectangle(600, 480, 360, 420); ctx.set_line_width(18); src(ctx, '#5a4a6a'); ctx.stroke()
+    ctx.rectangle(774, 480, 12, 420); ctx.rectangle(600, 684, 360, 12); ctx.fill()
+    kiwi(ctx, 330, 980, 1.0, t, mood='sad', mouth_k='sad', helmet=False, look=(0, 0.7), tear=(t * 0.6) % 1)
+    bike(ctx, 800, GY - 70, 0.55, t, spin=False)
+    ctx.set_source(rad(540, 900, 200, 1100, [(0, '#000000', 0), (1, '#000000', 0.5)])); ctx.paint()
+
+def shadow_fig(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.15, cx=780, cy=950)
+    day_bg(ctx, 'sunset')
+    trees(ctx, 0, 0)
+    rider(ctx, 'kiwi', 300, GY + 60, 0.5, t * 0.5, mood='sad', mouth_k='sad')
+    ctx.rectangle(640, 700, 360, 480); src(ctx, '#2a1d2e'); ctx.fill()
+    fig(ctx, 830, 900 - 60 * ease((t - 0.3) / 0.6) + 60, 0.9, t, silhouette=True)
+
+def teaser(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.15, cy=900)
+    day_bg(ctx, 'night')
+    ctx.set_source(rad(540, 860, 0, 600, [(0, '#ffe7a0', 0.35), (1, '#ffe7a0', 0)])); ctx.paint()
+    rrect(ctx, 290, 560, 500, 600, 20); src(ctx, '#6b4a33'); ctx.fill()
+    ctx.rectangle(330, 600, 420, 520); src(ctx, '#f4f4f4'); ctx.fill()
+    cols = ['#1e88e5', '#e53935', '#111111', '#fdd835', '#43a047']
+    for i, c in enumerate(cols):
+        ctx.rectangle(330, 780 + i * 36, 420, 36); src(ctx, c); ctx.fill()
+    ctx.move_to(330, 600); ctx.line_to(400, 640); ctx.line_to(470, 600); src(ctx, '#dddddd'); ctx.fill()
+    k = ease((t - (d - 2.2)) / 0.4)
+    if k > 0:
+        ctx.select_font_face('Anton'); ctx.set_font_size(130); txt = 'ÉPISODE %d' % (part + 1)
+        e = te(ctx, txt); ctx.move_to(540 - e.x_advance / 2, 1480); ctx.text_path(txt)
+        src(ctx, '#ffd36b', k); ctx.fill_preserve(); ctx.set_line_width(10); src(ctx, '#000000', k); ctx.stroke()
+
+
+# ------------------------------------------------------------------ episode 2 helpers
+def simple_fruit(ctx, kind, x, y, s=1.0, t=0, mouth_k='laugh', phone=False, legs=True):
+    ctx.new_path()
+    cols = {'apple': ('#ff6b5a', '#b3241a'), 'orange': ('#ffb14a', '#d9731a'), 'plum': ('#8a6ad0', '#4a2a8a'), 'lemon': ('#fff27a', '#d9c21a')}
+    c0, c1 = cols[kind]
+    limbs(ctx, x, y + 60 * s, s * 0.9, '#5a4030', 0.8 if phone else 0, 0, legs, t)
+    ctx.save(); ctx.translate(x, y); ctx.scale(1, 0.95 if kind != 'lemon' else 0.8)
+    ctx.arc(0, 0, 120 * s, 0, 2 * math.pi); ctx.restore()
+    ctx.set_source(rad(x - 40 * s, y - 50 * s, 10 * s, 170 * s, [(0, c0, 1), (1, c1, 1)])); ctx.fill()
+    if kind == 'apple':
+        ctx.rectangle(x - 4 * s, y - 145 * s, 8 * s, 35 * s); src(ctx, '#5a3a1a'); ctx.fill()
+        ctx.save(); ctx.translate(x + 25 * s, y - 135 * s); ctx.rotate(-0.4); ctx.scale(1, 0.5); ctx.arc(0, 0, 25 * s, 0, 2 * math.pi); ctx.restore(); src(ctx, '#3e9a3a'); ctx.fill()
+    eyes(ctx, x + 5 * s, y - 20 * s, 24 * s, (0.2, 0), '#3a2a1a')
+    mouth(ctx, x + 5 * s, y + 40 * s, 50 * s, mouth_k)
+    if phone:
+        rrect(ctx, x + 140 * s, y - 40 * s, 46 * s, 80 * s, 9 * s); src(ctx, '#222'); ctx.fill()
+
+def phone(ctx, x, y, w, h, t, draw_screen=None, tilt=0.0):
+    ctx.save(); ctx.translate(x, y); ctx.rotate(tilt)
+    rrect(ctx, -w / 2 - 18, -h / 2 - 18, w + 36, h + 36, 50); src(ctx, '#111318'); ctx.fill()
+    rrect(ctx, -w / 2, -h / 2, w, h, 34); src(ctx, '#0d0f14'); ctx.fill()
+    ctx.save(); rrect(ctx, -w / 2, -h / 2, w, h, 34); ctx.clip()
+    if draw_screen: draw_screen(ctx, -w / 2, -h / 2, w, h, t)
+    ctx.restore()
+    rrect(ctx, -60, -h / 2 + 12, 120, 26, 13); src(ctx, '#000'); ctx.fill()
+    ctx.restore()
+
+def mini_scene(ctx, x0, y0, w, h, t, kind='fall'):
+    ctx.rectangle(x0, y0, w, h); ctx.set_source(lin(0, y0, 0, y0 + h, [(0, '#7cc6f0', 1), (1, '#d8f0ff', 1)])); ctx.fill()
+    ctx.save(); ctx.translate(x0 + w / 2, y0 + h * 0.6); ctx.rotate(-0.18)
+    ctx.rectangle(-w, 0, 2 * w, h); src(ctx, '#55565c'); ctx.fill(); ctx.restore()
+    p = (t * 0.7) % 1
+    ctx.save(); ctx.translate(x0 + w * 0.45, y0 + h * 0.58); ctx.rotate(1.2 * ease(p * 2 - 0.6)); ctx.scale(0.42, 0.42)
+    bike(ctx, 0, 0, 1.0, t, spin=p < 0.5); ctx.restore()
+    kiwi(ctx, x0 + w * 0.42 + 60 * ease(p * 2 - 0.6), y0 + h * 0.43 + 80 * ease(p * 2 - 0.6), 0.35, t, mood='sad', mouth_k='o', legs=False)
+
+def play_bar(ctx, x0, y0, w, h, t):
+    ctx.rectangle(x0 + 30, y0 + h - 60, w - 60, 8); src(ctx, '#ffffff', 0.4); ctx.fill()
+    ctx.rectangle(x0 + 30, y0 + h - 60, (w - 60) * ((t * 0.15) % 1), 8); src(ctx, '#ff3b3b'); ctx.fill()
+
+def phone_hook(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.12, cy=960)
+    day_bg(ctx, 'night')
+    def scr(c, x0, y0, w, h, tt):
+        mini_scene(c, x0, y0, w, h, tt); play_bar(c, x0, y0, w, h, tt)
+        c.arc(x0 + w / 2, y0 + h / 2, 70, 0, 2 * math.pi); src(c, '#000000', 0.45); c.fill()
+        c.move_to(x0 + w / 2 - 22, y0 + h / 2 - 35); c.line_to(x0 + w / 2 + 38, y0 + h / 2); c.line_to(x0 + w / 2 - 22, y0 + h / 2 + 35); c.close_path(); src(c, '#fff'); c.fill()
+    phone(ctx, 540, 990, 470, 800, t, scr, tilt=0.05 * math.sin(t))
+    ctx.set_source(rad(540, 900, 100, 700, [(0, '#8fd3ff', 0.18), (1, '#8fd3ff', 0)])); ctx.paint()
+
+def banana_filming(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.18, cy=950)
+    day_bg(ctx)
+    road_lines(ctx, 0, 0)
+    rider(ctx, 'kiwi', 760, GY - 40, 0.55, t * 0.4, mood='sad', mouth_k='o', sweat=True)
+    banana(ctx, 300, 900, 1.15, t, mouth_k='laugh', phone=True)
+    if int(t * 2) % 2 == 0:
+        ctx.arc(560, 700, 22, 0, 2 * math.pi); src(ctx, '#ff2b2b'); ctx.fill()
+        ctx.select_font_face('Anton'); ctx.set_font_size(50); ctx.move_to(595, 718); src(ctx, '#ffffff'); ctx.show_text('REC')
+
+def phone_montage(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=960)
+    day_bg(ctx, 'night')
+    seg = int(t / (d / 3)) % 3
+    def scr(c, x0, y0, w, h, tt):
+        if seg == 0:
+            mini_scene(c, x0, y0, w, h, tt)
+        elif seg == 1:
+            c.rectangle(x0, y0, w, h); src(c, '#cfe6f7'); c.fill()
+            c.save(); c.translate(x0 + w / 2, y0 + h * 0.62); c.scale(1, 0.3); c.arc(0, 0, w * 0.4, 0, 2 * math.pi); c.restore(); src(c, '#6b4a2a'); c.fill()
+            c.save(); c.translate(x0 + w / 2, y0 + h * 0.55); c.rotate(0.9); c.scale(0.5, 0.5); bike(c, 0, 0, 1.0, tt, spin=False); c.restore()
+        else:
+            c.rectangle(x0, y0, w, h); src(c, '#f0c9a0'); c.fill()
+            kiwi(c, x0 + w / 2, y0 + h * 0.5, 0.8, tt, mood='sad', mouth_k='sad', tear=(tt * 0.7) % 1)
+        play_bar(c, x0, y0, w, h, tt)
+    phone(ctx, 540, 990, 470, 800, t, scr)
+
+def video_title(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=960)
+    day_bg(ctx, 'night')
+    def scr(c, x0, y0, w, h, tt):
+        c.rectangle(x0, y0, w, h); src(c, '#111'); c.fill()
+        mini_scene(c, x0, y0 + 60, w, h * 0.42, tt)
+        c.select_font_face('Anton'); c.set_font_size(46); src(c, '#ffffff')
+        for k, line in enumerate(['KIWI-POILU, LE PIRE', 'CYCLISTE DU MONDE 😂'[:-2]]):
+            c.move_to(x0 + 30, y0 + h * 0.42 + 150 + k * 58); c.show_text(line)
+        c.select_font_face('DejaVu Sans'); c.set_font_size(30); src(c, '#aaaaaa')
+        c.move_to(x0 + 30, y0 + h * 0.42 + 290); c.show_text('@banano_officiel')
+        c.arc(x0 + 60, y0 + h * 0.42 + 360, 30, 0, 2 * math.pi); src(c, '#ffe45a'); c.fill()
+    phone(ctx, 540, 990, 470, 800, t, scr)
+
+def views_counter(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.08, cy=960)
+    day_bg(ctx, 'night')
+    stops = [(0.0, 1000), (d * 0.33, 10000), (d * 0.66, 50000)]
+    v = 0
+    for i, (ts, val) in enumerate(stops):
+        if t >= ts:
+            prev = stops[i - 1][1] if i else 0
+            v = int(prev + (val - prev) * ease((t - ts) / 0.5))
+    txt = f'{v:,}'.replace(',', ' ')
+    ctx.select_font_face('Anton'); ctx.set_font_size(210); e = te(ctx, txt)
+    pop = 1 + 0.08 * math.sin(t * 20) * (t % (d / 3) < 0.5)
+    ctx.save(); ctx.translate(540, 900); ctx.scale(pop, pop)
+    ctx.move_to(-e.x_advance / 2, 70); ctx.text_path(txt); src(ctx, '#ffffff'); ctx.fill_preserve(); ctx.set_line_width(10); src(ctx, '#000'); ctx.stroke()
+    ctx.restore()
+    ctx.set_font_size(80); e = te(ctx, 'VUES'); ctx.move_to(540 - e.x_advance / 2, 1080); src(ctx, '#ffd36b'); ctx.show_text('VUES')
+    for k in range(10):
+        ph = (t * 0.9 + k / 10) % 1
+        heart_x = 150 + (k * 97) % 800
+        ctx.save(); ctx.translate(heart_x, 1180 - ph * 700); s = 1.2
+        ctx.move_to(0, 18 * s); ctx.curve_to(-36 * s, -6 * s, -24 * s, -36 * s, 0, -18 * s); ctx.curve_to(24 * s, -36 * s, 36 * s, -6 * s, 0, 18 * s)
+        src(ctx, '#ff3b5c', math.sin(ph * math.pi)); ctx.fill(); ctx.restore()
+
+def school_bg(ctx):
+    ctx.set_source(lin(0, 0, 0, GY, [(0, '#e9e2d0', 1), (1, '#d9cfb8', 1)])); ctx.paint()
+    for i in range(7):
+        x = 20 + i * 150
+        rrect(ctx, x, 560, 130, 620, 8); src(ctx, '#4a7ab8'); ctx.fill()
+        ctx.rectangle(x + 100, 840, 14, 50); src(ctx, '#2a4a7a'); ctx.fill()
+        for k in range(3):
+            ctx.rectangle(x + 20, 600 + k * 22, 90, 8); src(ctx, '#2a4a7a'); ctx.fill()
+    ctx.rectangle(0, GY, W, H - GY); ctx.set_source(lin(0, GY, 0, H, [(0, '#bfb6a0', 1), (1, '#8a826e', 1)])); ctx.fill()
+
+def school_hall(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=1000)
+    school_bg(ctx)
+    for i, (k, x) in enumerate((('apple', 150), ('orange', 370), ('plum', 760), ('lemon', 950))):
+        simple_fruit(ctx, k, x, 950 + (i % 2) * 30, 0.62, t, mouth_k='smirk', phone=(i % 2 == 0))
+    x = 540 + 30 * math.sin(t * 0.5)
+    kiwi(ctx, x, 1010, 0.75, t, mood='sad', mouth_k='sad', look=(0, 0.8), helmet=False)
+    for i in range(4):
+        ctx.select_font_face('Anton'); ctx.set_font_size(60); src(ctx, '#ffffff', 0.85)
+        ctx.move_to([120, 330, 720, 910][i] - 20, 690 + (i % 2) * 30 + 8 * math.sin(t * 4 + i)); ctx.show_text('👀'[:0] + '!')
+
+def school_mock(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.15, cy=980)
+    school_bg(ctx)
+    bob = abs(math.sin(t * 9)) * 20
+    banana(ctx, 230, 940 - bob, 0.9, t, mouth_k='laugh', phone=False)
+    simple_fruit(ctx, 'apple', 470, 990 - bob, 0.65, t, 'laugh')
+    simple_fruit(ctx, 'orange', 680, 1000 - abs(math.sin(t * 9 + 1)) * 20, 0.6, t, 'laugh')
+    kiwi(ctx, 930, 1060, 0.55, t, mood='sad', mouth_k='sad', helmet=False, tear=(t * 0.7) % 1)
+    if t > 0.4: bubble(ctx, 380, 640, 470, 130, 'KIWI-POILU !', 62)
+    if t > 1.4: bubble(ctx, 700, 800, 400, 120, 'BOUHOUHOU', 52, tail=(1, 1))
+
+def comments(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=960)
+    day_bg(ctx, 'night')
+    msgs = ['MDR LE KIWI 😂', 'TROP NUL', 'RENTRE CHEZ TOI', 'ABANDONNE FRÈRE', 'KIWI-POILU 🤣', 'LE PIRE CYCLISTE']
+    def scr(c, x0, y0, w, h, tt):
+        c.rectangle(x0, y0, w, h); src(c, '#16181d'); c.fill()
+        c.select_font_face('Anton'); c.set_font_size(40); src(c, '#ffffff'); c.move_to(x0 + 30, y0 + 90); c.show_text('COMMENTAIRES')
+        n = min(len(msgs), int(tt * 2.2) + 1)
+        for k in range(n):
+            yy = y0 + 140 + k * 120
+            c.arc(x0 + 60, yy + 40, 30, 0, 2 * math.pi); src(c, ['#ff6b5a', '#ffb14a', '#8a6ad0', '#ffe45a', '#5cbf4a', '#ff6b5a'][k]); c.fill()
+            rrect(c, x0 + 110, yy, w - 140, 90, 20); src(c, '#2a2d35'); c.fill()
+            c.select_font_face('DejaVu Sans', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(30); src(c, '#ffffff')
+            txt = msgs[k]
+            if not txt.isascii(): txt = ''.join(ch for ch in txt if ord(ch) < 0x2000)
+            c.move_to(x0 + 135, yy + 57); c.show_text(txt)
+    phone(ctx, 540, 990, 470, 800, t, scr)
+
+def bedroom(ctx, dark=True):
+    day_bg(ctx, 'night')
+    ctx.rectangle(0, GY, W, H); src(ctx, '#2a2238'); ctx.fill()
+    rrect(ctx, 600, 480, 360, 420, 10); src(ctx, '#0a1028'); ctx.fill()
+    ctx.arc(780, 600, 60, 0, 2 * math.pi); src(ctx, '#eef2ff'); ctx.fill()
+    ctx.rectangle(600, 480, 360, 420); ctx.set_line_width(18); src(ctx, '#5a4a6a'); ctx.stroke()
+    ctx.rectangle(774, 480, 12, 420); ctx.rectangle(600, 684, 360, 12); ctx.fill()
+
+def room_hide(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.12, cy=1000)
+    bedroom(ctx)
+    rrect(ctx, 80, 1000, 600, 70, 12); src(ctx, '#5a4030'); ctx.fill()
+    ctx.rectangle(80, 900, 26, 280); ctx.rectangle(654, 960, 26, 220); ctx.fill()
+    kiwi(ctx, 300, 930, 0.55, t, mood='sad', mouth_k='sad', helmet=False, legs=False, look=(0.4, 0))
+    breath = 8 * math.sin(t * 2)
+    ctx.move_to(180, 1000); ctx.curve_to(240, 880 - breath, 600, 900 - breath, 670, 1000); ctx.close_path(); src(ctx, '#3a5a9a'); ctx.fill()
+    phone(ctx, 560, 1120, 70, 120, t, lambda c, x0, y0, w, h, tt: (c.rectangle(x0, y0, w, h), src(c, '#050505'), c.fill()), tilt=-1.4)
+    ctx.set_source(rad(540, 900, 200, 1100, [(0, '#000000', 0), (1, '#000000', 0.5)])); ctx.paint()
+
+def closet(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=980)
+    bedroom(ctx)
+    rrect(ctx, 80, 520, 400, 660, 10); src(ctx, '#6b4a33'); ctx.fill()
+    ctx.rectangle(110, 550, 340, 600); src(ctx, '#2a1d14'); ctx.fill()
+    p = ease(t / (d * 0.4))
+    hx, hy = 620 - 330 * p, 900 - 100 * math.sin(p * math.pi) + 80 * p
+    ctx.save(); ctx.translate(hx, hy); ctx.scale(1, 0.62); ctx.arc(0, 0, 90, math.pi, 2 * math.pi); ctx.close_path(); ctx.restore(); src(ctx, '#f4f4f4'); ctx.fill()
+    bike(ctx, 760, GY - 70, 0.6, t, spin=False)
+    ctx.set_line_width(2); src(ctx, '#dddddd', 0.6)
+    for k in range(6):
+        ctx.move_to(640, GY - 260); ctx.line_to(640 + 40 * math.cos(k), GY - 260 + 40 * math.sin(k))
+    ctx.stroke()
+    for k in range(30):
+        rnd = random.Random(k); px, py = rnd.uniform(600, 940), rnd.uniform(860, 1170)
+        ctx.arc(px, py, 2.5, 0, 2 * math.pi); src(ctx, '#bbbbbb', 0.5 + 0.4 * math.sin(t * 2 + k)); ctx.fill()
+
+def days(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.06, cy=960)
+    bedroom(ctx)
+    k = min(3, 1 + int(t / (d / 3)))
+    rrect(ctx, 290, 560, 500, 560, 30); src(ctx, '#ffffff'); ctx.fill()
+    rrect(ctx, 290, 560, 500, 140, 30); src(ctx, '#e53935'); ctx.fill()
+    ctx.select_font_face('Anton'); ctx.set_font_size(70); e = te(ctx, 'JOUR')
+    ctx.move_to(540 - e.x_advance / 2, 660); src(ctx, '#ffffff'); ctx.show_text('JOUR')
+    ctx.set_font_size(300); e = te(ctx, str(k)); ctx.move_to(540 - e.x_advance / 2, 1020); src(ctx, '#222'); ctx.show_text(str(k))
+    flip = (t % (d / 3)) / 0.25
+    if flip < 1:
+        ctx.rectangle(290, 700, 500, 420 * (1 - flip)); src(ctx, '#f0f0f0'); ctx.fill()
+
+def door_scene(ctx, open_k, t):
+    ctx.set_source(lin(0, 0, 0, H, [(0, '#2a2238', 1), (1, '#1a1426', 1)])); ctx.paint()
+    ctx.rectangle(300, 420, 480, 800); src(ctx, '#ffcf7a' if open_k > 0 else '#1a1426'); ctx.fill()
+    if open_k > 0:
+        ctx.set_source(rad(540, 820, 50, 600, [(0, '#ffe2a0', 0.5 * open_k), (1, '#ffe2a0', 0)])); ctx.paint()
+    ctx.save(); ctx.translate(300, 420); ctx.scale(1 - 0.85 * open_k, 1)
+    ctx.rectangle(0, 0, 480, 800); src(ctx, '#7a4a2a'); ctx.fill()
+    for k in range(2):
+        rrect(ctx, 60, 60 + k * 380, 360, 300, 12); ctx.set_line_width(10); src(ctx, '#5a3420'); ctx.stroke()
+    ctx.arc(420, 420, 18, 0, 2 * math.pi); src(ctx, '#d9b45a'); ctx.fill()
+    ctx.restore()
+    ctx.rectangle(270, 400, 540, 20); ctx.rectangle(270, 400, 30, 820); ctx.rectangle(780, 400, 30, 820); src(ctx, '#3a2a1e'); ctx.fill()
+
+def door_knock(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=900)
+    shake = 0
+    knocks = [d * 0.45, d * 0.6, d * 0.75]
+    for kt in knocks:
+        if 0 <= t - kt < 0.15: shake = 10 * math.sin(t * 90)
+    ctx.translate(shake, 0)
+    door_scene(ctx, 0, t)
+    for i, kt in enumerate(knocks):
+        if t > kt:
+            ctx.select_font_face('Anton'); ctx.set_font_size(110)
+            ctx.move_to(170 + i * 250, 600 + (i % 2) * 60); src(ctx, '#ffd36b', clamp01(1.5 - (t - kt))); ctx.show_text('TOC')
+
+def fig_door(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.12, cy=900)
+    k = ease(t / 0.8)
+    door_scene(ctx, k, t)
+    if k > 0.2:
+        fig(ctx, 540, 960, 1.1, t)
+    kiwi(ctx, 900, 1080, 0.55, t, mood='normal', mouth_k='o', helmet=False, look=(-0.6, -0.2))
+
+def fig_talk(ctx, t, d, part):
+    cam(ctx, t, d, 1.15, 1.3, cy=900)
+    ctx.set_source(lin(0, 0, 0, H, [(0, '#ffcf7a', 1), (1, '#b97a3a', 1)])); ctx.paint()
+    fig(ctx, 540, 980, 1.9, t)
+    lines = [(0.0, 'J\'AI VU TA VIDÉO.'), (d * 0.3, 'TU T\'ES RELEVÉ.'), (d * 0.62, 'COMME UN CHAMPION.')]
+    cur = [l for tt, l in lines if t >= tt][-1]
+    bubble(ctx, 540, 640, 640, 140, cur, 58, tail=(0, 1))
+
+
+# ------------------------------------------------------------------ episodes 3-4
+def strawberry(ctx, x, y, s=1.0, t=0, mouth_k='smile', mood='normal', arm=0.0, wrench=True, legs=True):
+    ctx.new_path()
+    limbs(ctx, x, y + 60 * s, s * 0.9, '#5a2020', arm, 0, legs, t)
+    ctx.move_to(x, y + 150 * s)
+    ctx.curve_to(x - 160 * s, y + 40 * s, x - 150 * s, y - 120 * s, x, y - 120 * s)
+    ctx.curve_to(x + 150 * s, y - 120 * s, x + 160 * s, y + 40 * s, x, y + 150 * s)
+    ctx.set_source(rad(x - 40 * s, y - 50 * s, 10 * s, 190 * s, [(0, '#ff5a5a', 1), (1, '#b3121f', 1)])); ctx.fill()
+    rnd = random.Random(8)
+    for i in range(26):
+        px, py = x + rnd.uniform(-100, 100) * s, y + rnd.uniform(-80, 110) * s
+        ctx.save(); ctx.translate(px, py); ctx.scale(1, 1.6); ctx.arc(0, 0, 4 * s, 0, 2 * math.pi); ctx.restore(); src(ctx, '#ffe27a'); ctx.fill()
+    for k in range(5):
+        an = -math.pi / 2 + (k - 2) * 0.55
+        ctx.save(); ctx.translate(x, y - 115 * s); ctx.rotate(an + math.pi / 2); ctx.scale(1, 0.45)
+        ctx.arc(0, -40 * s, 40 * s, 0, 2 * math.pi); ctx.restore(); src(ctx, '#3e9a3a'); ctx.fill()
+    ctx.rectangle(x - 6 * s, y - 175 * s, 12 * s, 40 * s); src(ctx, '#2f7d2e'); ctx.fill()
+    # overalls
+    ctx.save(); ctx.move_to(x, y + 150 * s); ctx.curve_to(x - 160 * s, y + 40 * s, x - 150 * s, y - 120 * s, x, y - 120 * s)
+    ctx.curve_to(x + 150 * s, y - 120 * s, x + 160 * s, y + 40 * s, x, y + 150 * s); ctx.clip()
+    ctx.rectangle(x - 200 * s, y + 50 * s, 400 * s, 200 * s); src(ctx, '#2a5aa8'); ctx.fill()
+    ctx.rectangle(x - 70 * s, y + 20 * s, 18 * s, 40 * s); ctx.rectangle(x + 52 * s, y + 20 * s, 18 * s, 40 * s); ctx.fill()
+    ctx.restore()
+    eyes(ctx, x + 5 * s, y - 25 * s, 26 * s, (0.2, 0), '#3a7a2a', mood)
+    mouth(ctx, x + 5 * s, y + 30 * s, 50 * s, mouth_k)
+    if wrench:
+        wx, wy = x + 150 * s, y + 40 * s - arm * 120 * s
+        ctx.save(); ctx.translate(wx, wy); ctx.rotate(-0.6)
+        rrect(ctx, -8 * s, -70 * s, 16 * s, 110 * s, 6 * s); src(ctx, '#9aa3b4'); ctx.fill()
+        ctx.arc(0, -75 * s, 22 * s, 0, 2 * math.pi); ctx.fill()
+        ctx.rectangle(-8 * s, -100 * s, 16 * s, 26 * s); src(ctx, '#2a2238'); ctx.fill()
+        ctx.restore()
+
+def home_bg(ctx):
+    ctx.set_source(lin(0, 0, 0, GY, [(0, '#7a4a3a', 1), (1, '#5a3428', 1)])); ctx.paint()
+    for i in range(0, W, 120):
+        ctx.rectangle(i, 0, 3, GY); src(ctx, '#000000', 0.12); ctx.fill()
+    ctx.set_source(rad(200, 600, 20, 500, [(0, '#ffd890', 0.45), (1, '#ffd890', 0)])); ctx.paint()
+    ctx.rectangle(0, GY, W, H - GY); ctx.set_source(lin(0, GY, 0, H, [(0, '#6b4a33', 1), (1, '#3a2618', 1)])); ctx.fill()
+
+def frame_jersey(ctx, x, y, s=1.0):
+    rrect(ctx, x - 150 * s, y - 180 * s, 300 * s, 360 * s, 10 * s); src(ctx, '#6b4a33'); ctx.fill()
+    ctx.rectangle(x - 125 * s, y - 155 * s, 250 * s, 310 * s); src(ctx, '#f4f4f4'); ctx.fill()
+    for i, c in enumerate(['#1e88e5', '#e53935', '#111111', '#fdd835', '#43a047']):
+        ctx.rectangle(x - 125 * s, y - 30 * s + i * 20 * s, 250 * s, 20 * s); src(ctx, c); ctx.fill()
+
+def fig_mystery(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.2, cy=900)
+    home_bg(ctx)
+    fig(ctx, 540, 960, 1.4, t, silhouette=True)
+    for i in range(3):
+        p = (t * 0.6 + i / 3) % 1
+        ctx.select_font_face('Anton'); ctx.set_font_size(130)
+        ctx.move_to(200 + i * 300, 800 - p * 250); src(ctx, '#ffd36b', math.sin(p * math.pi)); ctx.show_text('?')
+
+def sofa(ctx):
+    rrect(ctx, 120, 980, 840, 220, 40); src(ctx, '#3a5a7a'); ctx.fill()
+    rrect(ctx, 120, 880, 840, 140, 40); src(ctx, '#2e4a66'); ctx.fill()
+
+def fig_photo(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.12, cy=950)
+    home_bg(ctx); frame_jersey(ctx, 820, 640, 0.7); sofa(ctx)
+    fig(ctx, 360, 900, 0.9, t)
+    kiwi(ctx, 760, 1000, 0.6, t, helmet=False, look=(-0.5, 0), mouth_k='o')
+    k = ease((t - 0.6) / 0.4)
+    ctx.save(); ctx.translate(470, 980 - 60 * k); ctx.rotate(-0.2)
+    rrect(ctx, -60, -80, 120, 160, 6); src(ctx, '#e8dcc0'); ctx.fill()
+    ctx.rectangle(-48, -68, 96, 110); src(ctx, '#a08a6a'); ctx.fill(); ctx.restore()
+
+def podium_photo(ctx, x0, y0, w, h, t):
+    ctx.rectangle(x0, y0, w, h); ctx.set_source(lin(0, y0, 0, y0 + h, [(0, '#d9c8a0', 1), (1, '#b8a07a', 1)])); ctx.fill()
+    cx = x0 + w / 2
+    for dx, hh in ((-w * 0.3, 0.18), (0, 0.3), (w * 0.3, 0.12)):
+        ctx.rectangle(cx + dx - w * 0.14, y0 + h - h * hh - h * 0.08, w * 0.28, h * hh); src(ctx, '#8a7458'); ctx.fill()
+    ctx.select_font_face('Anton'); ctx.set_font_size(h * 0.08); src(ctx, '#d9c8a0')
+    for dx, n, hh in ((-w * 0.3, '2', 0.18), (0, '1', 0.3), (w * 0.3, '3', 0.12)):
+        ctx.move_to(cx + dx - h * 0.02, y0 + h - h * 0.08 - h * hh * 0.4); ctx.show_text(n)
+    ctx.save(); ctx.translate(cx, y0 + h - h * 0.38 - h * 0.08 - h * 0.15); sc = h / 1100
+    ctx.scale(sc, sc)
+    fig(ctx, 0, 0, 1.0, t)
+    ctx.restore()
+    jy = y0 + h - h * 0.38 - h * 0.08 - h * 0.15
+    ctx.save(); ctx.move_to(cx - h * 0.11, jy + h * 0.02); ctx.line_to(cx + h * 0.11, jy + h * 0.02); ctx.line_to(cx + h * 0.1, jy + h * 0.14); ctx.line_to(cx - h * 0.1, jy + h * 0.14); ctx.close_path()
+    src(ctx, '#f4f4f4'); ctx.fill_preserve(); ctx.clip()
+    for i, c in enumerate(['#1e88e5', '#e53935', '#111111', '#fdd835', '#43a047']):
+        ctx.rectangle(cx - h * 0.12, jy + h * 0.05 + i * h * 0.012, h * 0.24, h * 0.012); src(ctx, c); ctx.fill()
+    ctx.restore()
+    for i in range(12):
+        ctx.arc(x0 + (i * 97) % w, y0 + (i * 53) % h, 2, 0, 2 * math.pi); src(ctx, '#ffffff', 0.4); ctx.fill()
+    ctx.rectangle(x0, y0, w, h); src(ctx, '#7a5a30', 0.18); ctx.fill()
+
+def old_photo(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=900)
+    home_bg(ctx)
+    ctx.save(); ctx.translate(540, 880); ctx.rotate(-0.03 + 0.01 * math.sin(t))
+    rrect(ctx, -360, -380, 720, 760, 10); src(ctx, '#efe6cc'); ctx.fill()
+    podium_photo(ctx, -330, -350, 660, 640, t)
+    ctx.select_font_face('Comic Relief'); ctx.set_font_size(40); ctx.move_to(-120, 350); src(ctx, '#5a4a3a'); ctx.show_text('Mondiaux, 1986')
+    ctx.restore()
+
+def old_photo_zoom(ctx, t, d, part):
+    cam(ctx, t, d, 1.6, 2.3, cx=540, cy=760)
+    old_photo(ctx, t, d, part)
+
+def kiwi_shock(ctx, t, d, part):
+    cam(ctx, t, d, 1.1, 1.25, cy=900)
+    home_bg(ctx)
+    shake = 6 * math.sin(t * 40) * (t < 0.4)
+    kiwi(ctx, 540 + shake, 960, 1.4, t, helmet=False, mouth_k='o', look=(0, -0.2))
+    for i in range(8):
+        an = i * math.pi / 4
+        ctx.move_to(540 + 330 * math.cos(an), 900 + 330 * math.sin(an)); ctx.line_to(540 + 420 * math.cos(an), 900 + 420 * math.sin(an))
+    ctx.set_line_width(10); src(ctx, '#ffd36b'); ctx.stroke()
+    if t > 0.5: bubble(ctx, 540, 600, 560, 140, "C'EST VOUS ?!", 70, tail=(0, 1))
+
+def fig_sad(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.18, cy=950)
+    home_bg(ctx)
+    ctx.rectangle(0, 0, W, H); src(ctx, '#000000', 0.25); ctx.fill()
+    frame_jersey(ctx, 540, 600, 0.75)
+    fig(ctx, 540, 1000, 1.0, t)
+    for i in range(20):
+        p = (t * 0.2 + i / 20) % 1
+        ctx.arc(200 + (i * 41) % 700, 450 + p * 700, 3, 0, 2 * math.pi); src(ctx, '#ffe2b0', 0.5 * math.sin(p * math.pi)); ctx.fill()
+
+def fig_hand(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.15, cy=950)
+    home_bg(ctx); sofa(ctx)
+    fig(ctx, 380, 920, 1.0, t)
+    kiwi(ctx, 700, 980, 0.75, t, helmet=False, look=(-0.6, 0), mouth_k='smile')
+    ctx.move_to(500, 900); ctx.curve_to(560, 860, 600, 860, 640, 880); ctx.set_line_width(14); src(ctx, '#4a2058'); ctx.stroke()
+    if t > d * 0.45: bubble(ctx, 400, 620, 560, 130, 'À UNE CONDITION.', 60, tail=(-1, 1))
+
+def fig_rule(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=900)
+    ctx.set_source(lin(0, 0, 0, H, [(0, '#3a1a4a', 1), (1, '#1a0a24', 1)])); ctx.paint()
+    fig(ctx, 540, 1050, 1.0, t)
+    k = ease((t - 0.2) / 0.3)
+    ctx.save(); ctx.translate(540, 700); ctx.scale(max(k, 0.001), max(k, 0.001))
+    ctx.select_font_face('Anton')
+    for i, (txt, col) in enumerate((('NE JAMAIS', '#ffffff'), ('ABANDONNER', '#ffd36b'))):
+        ctx.set_font_size(120); e = te(ctx, txt); ctx.move_to(-e.x_advance / 2, -40 + i * 130); ctx.text_path(txt)
+        ctx.set_line_width(12); src(ctx, '#000'); ctx.stroke_preserve(); src(ctx, col); ctx.fill()
+    ctx.restore()
+
+def dust_blow(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.15, cy=980)
+    bedroom(ctx)
+    bike(ctx, 720, GY - 70, 0.75, t, spin=False)
+    kiwi(ctx, 330, 1000, 0.75, t, helmet=False, mouth_k='o' if t < d * 0.5 else 'smile', look=(0.6, 0))
+    if t < d * 0.6:
+        for i in range(25):
+            p = (t * 1.2 + i / 25) % 1
+            ctx.arc(450 + p * 450, 950 + 60 * math.sin(i) * p, 4 + 6 * p, 0, 2 * math.pi); src(ctx, '#cccccc', 0.6 * (1 - p)); ctx.fill()
+    else:
+        for i in range(5):
+            ph = (t + i / 5) % 1; px, py = 600 + i * 70, 900 + (i % 2) * 80; sz = 22 * math.sin(ph * math.pi)
+            ctx.move_to(px - sz, py); ctx.line_to(px + sz, py); ctx.move_to(px, py - sz); ctx.line_to(px, py + sz); ctx.set_line_width(5); src(ctx, '#fff7c0'); ctx.stroke()
+
+def handshake(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.15, cy=950)
+    home_bg(ctx)
+    fig(ctx, 330, 940, 1.0, t)
+    kiwi(ctx, 760, 990, 0.8, t, helmet=False, mouth_k='smile', look=(-0.5, 0))
+    ctx.arc(545, 930, 34, 0, 2 * math.pi); src(ctx, '#4a3424'); ctx.fill()
+    for i in range(8):
+        an = i * math.pi / 4 + t
+        ctx.move_to(545 + 60 * math.cos(an), 930 + 60 * math.sin(an)); ctx.line_to(545 + 100 * math.cos(an), 930 + 100 * math.sin(an))
+    ctx.set_line_width(6); src(ctx, '#ffd36b'); ctx.stroke()
+
+def mission(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.08, cy=960)
+    club_bg(ctx, t)
+    ctx.rectangle(0, 0, W, H); src(ctx, '#000000', 0.35); ctx.fill()
+    pineapple(ctx, 780, 960, 0.95, t, mouth_k='smirk')
+    rrect(ctx, 150, 620, 360, 400, 26); src(ctx, '#ffffff'); ctx.fill()
+    rrect(ctx, 150, 620, 360, 110, 26); src(ctx, '#e53935'); ctx.fill()
+    ctx.select_font_face('Anton'); ctx.set_font_size(66); e = te(ctx, 'SAMEDI'); ctx.move_to(330 - e.x_advance / 2, 700); src(ctx, '#ffffff'); ctx.show_text('SAMEDI')
+    ctx.set_font_size(90); e = te(ctx, 'MISSION'); ctx.move_to(330 - e.x_advance / 2, 880); src(ctx, '#222'); ctx.show_text('MISSION')
+    ctx.set_font_size(110); ctx.move_to(300, 990); src(ctx, '#e53935'); ctx.show_text('1')
+
+def pliers(ctx, x, y, s, open_=0.3):
+    for sd in (-1, 1):
+        ctx.save(); ctx.translate(x, y); ctx.rotate(sd * open_)
+        rrect(ctx, -10 * s, 0, 20 * s, 160 * s, 8 * s); src(ctx, '#d43a2a'); ctx.fill()
+        ctx.move_to(-8 * s, 0); ctx.line_to(0, -70 * s); ctx.line_to(8 * s, 0); ctx.close_path(); src(ctx, '#9aa3b4'); ctx.fill()
+        ctx.restore()
+
+def pliers_shadow(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.15, cy=950)
+    ctx.set_source(lin(0, 0, 0, H, [(0, '#0a0a14', 1), (1, '#1a1420', 1)])); ctx.paint()
+    ctx.set_source(rad(540, 900, 20, 500, [(0, '#ffd890', 0.25), (1, '#ffd890', 0)])); ctx.paint()
+    bike(ctx, 600, GY - 70, 0.9, t, spin=False)
+    ctx.save(); ctx.translate(250, 960); ctx.scale(1.2, 1.4)
+    ctx.move_to(-110, 250); ctx.curve_to(-140, -60, 140, -60, 110, 250); src(ctx, '#05050a'); ctx.fill()
+    for i in range(-3, 4):
+        ctx.move_to(i * 22, -55); ctx.line_to(i * 30, -150 + abs(i) * 15); ctx.line_to(i * 22 + 12, -55)
+    ctx.fill(); ctx.restore()
+    ox = 0.35 * (1 + math.sin(t * 5)) / 2
+    pliers(ctx, 520 + 40 * ease(t / d), 860, 0.9, ox)
+
+def club_return(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=1000)
+    club_bg(ctx, t)
+    x = 180 + 220 * ease(t / d)
+    bike(ctx, x + 180, GY - 70, 0.8, t, spin=True)
+    kiwi(ctx, x, GY - 230, 0.9, t, mouth_k='smile', look=(0.5, 0), mood='mean')
+
+def rico_return(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.15, cy=980)
+    club_bg(ctx, t)
+    pineapple(ctx, 330, 950, 1.0, t, mouth_k='laugh', arm=0.6)
+    banana(ctx, 120, 990, 0.65, t, mouth_k='laugh')
+    kiwi(ctx, 820, 1010, 0.85, t, mood='mean', mouth_k='smirk', look=(-0.5, 0))
+    if t > 0.4: bubble(ctx, 380, 640, 620, 140, 'REGARDEZ QUI REVIENT !', 54, tail=(-1, 1))
+
+def climb_hold(ctx, t, d, part):
+    day_bg(ctx)
+    ctx.save(); ctx.translate(540, GY); ctx.rotate(-0.18); ctx.translate(-540, -GY)
+    ctx.rectangle(-300, GY, W + 600, 900); src(ctx, '#55565c'); ctx.fill()
+    road_lines(ctx, t, 300)
+    rider(ctx, 'rico', 700, GY - 70, 0.7, t)
+    rider(ctx, 'kiwi', 380, GY - 70, 0.8, t * 0.8, mood='mean', mouth_k='smirk', sweat=True, look=(0.6, -0.1))
+    ctx.restore()
+
+def summit(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=1000)
+    day_bg(ctx)
+    ctx.move_to(0, GY); ctx.line_to(540, GY - 200); ctx.line_to(W, GY); ctx.close_path(); src(ctx, '#4b8a43'); ctx.fill()
+    rrect(ctx, 760, 760, 220, 90, 10); src(ctx, '#ffffff'); ctx.fill()
+    ctx.select_font_face('Anton'); ctx.set_font_size(46); ctx.move_to(780, 822); src(ctx, '#e53935'); ctx.show_text('SOMMET')
+    pineapple(ctx, 330, 920, 0.85, t, mouth_k='o' if True else 'smirk', glasses=True)
+    kiwi(ctx, 650, 900, 0.75, t, mouth_k='smile', sweat=True, look=(-0.4, 0))
+
+def descent(ctx, t, d, part):
+    day_bg(ctx)
+    ctx.save(); ctx.translate(540, GY); ctx.rotate(0.22); ctx.translate(-540, -GY)
+    ctx.rectangle(-300, GY, W + 600, 900); src(ctx, '#55565c'); ctx.fill()
+    road_lines(ctx, -t, 1600)
+    rider(ctx, 'kiwi', 540, GY - 70, 0.9, t * 2, mouth_k='o', look=(0.6, 0.2))
+    ctx.restore()
+    for i in range(14):
+        y = 500 + (i * 61) % 800; x = (W - (t * 2400 + i * 230) % (W + 400))
+        ctx.move_to(x, y); ctx.line_to(x + 160, y); ctx.set_line_width(5); src(ctx, '#ffffff', 0.6); ctx.stroke()
+
+def brake_fail(ctx, t, d, part):
+    cam(ctx, t, d, 1.1, 1.25, cy=900)
+    day_bg(ctx)
+    ctx.rectangle(0, 0, W, H); src(ctx, '#000000', 0.3); ctx.fill()
+    ctx.set_line_width(40); ctx.set_line_cap(cairo.LINE_CAP_ROUND); src(ctx, '#222')
+    ctx.move_to(150, 760); ctx.curve_to(400, 700, 700, 700, 930, 760); ctx.stroke()
+    sq = 0.5 + 0.5 * math.sin(t * 9)
+    ctx.save(); ctx.translate(380, 780); ctx.rotate(0.6 - 0.35 * sq)
+    rrect(ctx, -20, 0, 40, 300, 18); src(ctx, '#9aa3b4'); ctx.fill(); ctx.restore()
+    ctx.arc(380 - 40, 880 - 40 * sq, 48, 0, 2 * math.pi); src(ctx, '#5a3d24'); ctx.fill()
+    ctx.move_to(380, 790); ctx.curve_to(520, 820, 560, 900, 640, 960)
+    ctx.set_line_width(6); src(ctx, '#cccccc'); ctx.stroke()
+    ctx.move_to(660, 975); ctx.curve_to(700, 1010, 720, 1060, 700, 1100); ctx.stroke()
+    ctx.move_to(640, 960); ctx.line_to(655, 950); ctx.move_to(660, 975); ctx.line_to(648, 990); ctx.set_line_width(4); ctx.stroke()
+    if int(t * 4) % 2 == 0:
+        ctx.select_font_face('Anton'); ctx.set_font_size(170); ctx.move_to(720, 700); src(ctx, '#ff3b3b'); ctx.show_text('!!')
+
+def turn(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.3, cy=1000)
+    day_bg(ctx)
+    ctx.move_to(0, H); ctx.curve_to(300, 1200, 700, 1200, W, 900); ctx.line_to(W, 1050); ctx.curve_to(700, 1350, 400, 1400, 250, H); ctx.close_path(); src(ctx, '#55565c'); ctx.fill()
+    ctx.rectangle(860, 640, 16, 300); src(ctx, '#888'); ctx.fill()
+    ctx.move_to(868, 560); ctx.line_to(960, 720); ctx.line_to(776, 720); ctx.close_path(); src(ctx, '#ffd200'); ctx.fill()
+    ctx.select_font_face('Anton'); ctx.set_font_size(110); ctx.move_to(845, 705); src(ctx, '#111'); ctx.show_text('!')
+    p = ease(t / d)
+    rider(ctx, 'kiwi', 200 + 500 * p, 1450 - 250 * p, 0.5, t * 3, mouth_k='o', look=(0.6, 0))
+
+def crash(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=1000)
+    day_bg(ctx)
+    ctx.rectangle(0, GY - 20, W, H); src(ctx, '#4b8a43'); ctx.fill()
+    ctx.move_to(760, GY - 20); ctx.line_to(W, GY - 20); ctx.line_to(W, H); ctx.line_to(900, H); ctx.close_path(); src(ctx, '#2a2a30'); ctx.fill()
+    p = ease(t / (d * 0.6))
+    ctx.save(); ctx.translate(200 + 520 * p, GY - 70 - 200 * math.sin(p * math.pi)); ctx.rotate(p * 2.5)
+    bike(ctx, 0, 0, 0.6, t, spin=False); ctx.restore()
+    kx, ky = 200 + 300 * p, GY - 260 - 220 * math.sin(p * math.pi) + 150 * p
+    ctx.save(); ctx.translate(kx, ky); ctx.rotate(p * 6.3); kiwi(ctx, 0, 0, 0.6, t, mouth_k='o', legs=False); ctx.restore()
+    if p > 0.95:
+        for i in range(10):
+            an = math.pi + i * math.pi / 9; q = clamp01((t - d * 0.6) / 0.6)
+            ctx.arc(kx + 150 * q * math.cos(an), GY - 20 + 80 * q * math.sin(an), 14 * (1 - q), 0, 2 * math.pi); src(ctx, '#3e7a3a'); ctx.fill()
+
+def bandage(ctx, x, y, s, rot):
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); rrect(ctx, -40 * s, -12 * s, 80 * s, 24 * s, 10 * s); src(ctx, '#f0d2b0'); ctx.fill()
+    ctx.rectangle(-10 * s, -12 * s, 20 * s, 24 * s); src(ctx, '#e0b890'); ctx.fill(); ctx.restore()
+
+def scratched(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.18, cy=950)
+    day_bg(ctx)
+    ctx.rectangle(0, GY - 20, W, H); src(ctx, '#4b8a43'); ctx.fill()
+    y = 1000 - 60 * ease(t / 1.0)
+    kiwi(ctx, 540, y, 1.2, t, mouth_k='smile', mood='sad', sweat=True)
+    bandage(ctx, 470, y - 80, 1.2, 0.5); bandage(ctx, 640, y + 60, 1.1, -0.4)
+
+def garage_bg(ctx):
+    ctx.set_source(lin(0, 0, 0, GY, [(0, '#5a6a7a', 1), (1, '#3a4652', 1)])); ctx.paint()
+    ctx.rectangle(60, 560, 960, 30); src(ctx, '#6b4a33'); ctx.fill()
+    for i in range(8):
+        x = 100 + i * 115
+        ctx.rectangle(x, 600, 10, 90 + (i % 3) * 30); src(ctx, '#9aa3b4'); ctx.fill()
+        ctx.arc(x + 5, 610, 14, 0, 2 * math.pi); ctx.fill()
+    ctx.rectangle(0, GY, W, H - GY); ctx.set_source(lin(0, GY, 0, H, [(0, '#4a4a50', 1), (1, '#2a2a30', 1)])); ctx.fill()
+
+def lila_intro(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.15, cy=980)
+    garage_bg(ctx)
+    bike(ctx, 700, GY - 70, 0.8, t, spin=True)
+    strawberry(ctx, 330, 960, 1.15, t, arm=0.4 + 0.2 * math.sin(t * 4))
+    tag(ctx, 330, 690, 'LILA', k=ease((t - d * 0.5) / 0.25))
+
+def cable_closeup(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.15, cy=900)
+    garage_bg(ctx)
+    ctx.rectangle(0, 0, W, H); src(ctx, '#000000', 0.35); ctx.fill()
+    ctx.arc(540, 900, 380, 0, 2 * math.pi); src(ctx, '#ffffff', 0.08); ctx.fill()
+    ctx.set_line_width(22); src(ctx, '#2a2a2a'); ctx.move_to(160, 900); ctx.line_to(500, 900); ctx.stroke()
+    ctx.move_to(580, 900); ctx.line_to(920, 900); ctx.stroke()
+    ctx.set_line_width(8); src(ctx, '#d0d0d0'); ctx.move_to(490, 900); ctx.line_to(525, 900); ctx.move_to(560, 900); ctx.line_to(590, 900); ctx.stroke()
+    k = ease((t - 0.5) / 0.3)
+    ctx.arc(542, 900, 70 + 8 * math.sin(t * 6), 0, 2 * math.pi); ctx.set_line_width(8); src(ctx, '#ff3b3b', k); ctx.stroke()
+    if t > d * 0.5:
+        tag(ctx, 540, 1100, 'COUPÉ NET', col='#ff3b3b', k=ease((t - d * 0.5) / 0.25))
+        pliers(ctx, 820, 640, 0.9, 0.2)
+
+def lila_warn(ctx, t, d, part):
+    cam(ctx, t, d, 1.1, 1.22, cy=950)
+    garage_bg(ctx)
+    strawberry(ctx, 380, 980, 1.2, t, mood='sad', mouth_k='sad', wrench=True)
+    kiwi(ctx, 820, 1050, 0.7, t, helmet=False, mouth_k='o', look=(-0.5, 0))
+    bandage(ctx, 780, 990, 0.7, 0.5)
+    if t > 0.4: bubble(ctx, 420, 640, 640, 140, "CE N'EST PAS UN ACCIDENT.", 52, tail=(-1, 1))
+
+def kiwi_fists(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.15, cy=950)
+    ctx.set_source(lin(0, 0, 0, H, [(0, '#3a0a0a', 1), (1, '#120404', 1)])); ctx.paint()
+    a = ease((t - d * 0.4) / 0.5)
+    ctx.push_group(); pineapple(ctx, 540, 820, 1.4, t, mouth_k='smirk'); ctx.pop_group_to_source(); ctx.paint_with_alpha(0.35 * a)
+    kiwi(ctx, 540, 1080, 1.1, t, helmet=False, mood='mean', mouth_k='smirk', arm=0.2)
+    bandage(ctx, 460, 1000, 1.1, 0.5)
+
+SCENES = {k: v for k, v in globals().items() if k in (
+    'hook kiwan_intro old_bike club_arrive rico_intro gang mock laugh puddle ride_start climb alone finish_mock '
+    'night_sad shadow_fig teaser phone_hook banana_filming phone_montage video_title views_counter school_hall school_mock '
+    'comments room_hide closet days door_knock fig_door fig_talk fig_mystery fig_photo old_photo old_photo_zoom kiwi_shock '
+    'fig_sad fig_hand fig_rule dust_blow handshake mission pliers_shadow club_return rico_return climb_hold summit descent '
+    'brake_fail turn crash scratched lila_intro cable_closeup lila_warn kiwi_fists').split()}
+TITLES = {1: ('LE PETIT KIWI', 'QUE TOUT LE MONDE MOQUAIT'), 2: ('KIWI-POILU', 'LA VIDÉO QUI A TOUT CHANGÉ'), 3: ('PAPI FIGUE', 'LE SECRET DU VIEUX CHAMPION'), 4: ('LE CÂBLE COUPÉ', 'CE N\'ÉTAIT PAS UN ACCIDENT')}
+HL = {'KIWI', 'KIWI.', 'KIWAN.', 'KIWAN', 'CHAMPION', 'MONDE.', 'RICO.', 'RICO', 'BANANO', 'PASTEK.', 'BOUE.', 'DERNIER.',
+      'SEUL.', 'KIWI-POILU.', 'ARC-EN-CIEL.', 'ARRÊTER.', 'TRÉSOR', '10 000', 'DÉCHETTERIE', 'RIRE.', 'TRAC.', 'FILMÉE.', 'VUE.', 'BANANO', 'FILMÉ.', 'LARMES', 'POILU,', 'POILU.', '1 000', '10 000.', '50 000.', 'LYCÉE,', 'PLEURER.', 'COMMENTAIRES', 'CHAMBRE.', 'PERSONNE.', 'PORTE.', 'CHAMPIONS.', 'RELEVÉ.', 'VIOLET,', 'TOC.', 'SECRET.', 'PODIUM.', 'ARC-EN-CIEL.', 'MONDE ?', 'CONDITION.', 'JAMAIS.', 'ABANDONNER', 'SOURIT,', 'J\'ACCEPTE.', 'SALE', 'COUP.', 'FREINS.', 'RIEN.', 'VITE.', 'RAVIN.', 'VIVANT.', 'LILA.', 'COUPÉ', 'NET.', 'ACCIDENT,', 'ARRÊTES.', 'NOM.', 'CÂBLE', 'SAMEDI', 'PEUR.'}
+FOCUS = {}
+ZS = {}

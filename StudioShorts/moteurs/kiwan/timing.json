@@ -1,0 +1,449 @@
+{
+ "1": {
+  "total": 81.06650793650793,
+  "sents": [
+   {
+    "cap": "Tout le monde se moquait de ce petit kiwi. Personne ne savait qu'un jour… il deviendrait champion du monde.",
+    "scene": "hook",
+    "start": 0.15,
+    "speech": 5.743061224489796,
+    "end": 6.163061224489796
+   },
+   {
+    "cap": "Lui, c'est Kiwan. Un kiwi tout petit, tout poilu, qui n'a qu'un rêve : devenir coureur cycliste.",
+    "scene": "kiwan_intro",
+    "start": 6.163061224489796,
+    "speech": 6.478480725623583,
+    "end": 12.76154195011338
+   },
+   {
+    "cap": "Son seul trésor ? Le vieux vélo rouillé de son grand-père.",
+    "scene": "old_bike",
+    "start": 12.76154195011338,
+    "speech": 3.489705215419501,
+    "end": 16.371247165532882
+   },
+   {
+    "cap": "Ce matin, c'est son premier jour au Vélo Club de Fruitville. Et il a le trac.",
+    "scene": "club_arrive",
+    "start": 16.371247165532882,
+    "speech": 4.692312925170068,
+    "end": 21.18356009070295
+   },
+   {
+    "cap": "Là-bas, il y a Rico. L'ananas star du club, avec son vélo en carbone à 10 000 €.",
+    "scene": "rico_intro",
+    "start": 21.18356009070295,
+    "speech": 6.475079365079365,
+    "end": 27.778639455782315
+   },
+   {
+    "cap": "Et ses deux potes : Banano la banane et Pastek la pastèque.",
+    "scene": "gang",
+    "start": 27.778639455782315,
+    "speech": 4.92891156462585,
+    "end": 32.827551020408166
+   },
+   {
+    "cap": "Rico le regarde de haut : « Hé, le kiwi ! T'as trouvé ton vélo à la déchetterie ? »",
+    "scene": "mock",
+    "start": 32.827551020408166,
+    "speech": 5.395555555555555,
+    "end": 38.34310657596372
+   },
+   {
+    "cap": "Tout le monde éclate de rire. Kiwan baisse les yeux.",
+    "scene": "laugh",
+    "start": 38.34310657596372,
+    "speech": 5.255918367346939,
+    "end": 43.719024943310664
+   },
+   {
+    "cap": "Et quand il a le dos tourné, Pastek pousse son vélo… droit dans une flaque de boue.",
+    "scene": "puddle",
+    "start": 43.719024943310664,
+    "speech": 4.379727891156462,
+    "end": 48.218752834467125
+   },
+   {
+    "cap": "Pas grave. Kiwan essuie sa selle, et part pour la sortie du club.",
+    "scene": "ride_start",
+    "start": 48.218752834467125,
+    "speech": 4.562267573696145,
+    "end": 52.90102040816327
+   },
+   {
+    "cap": "Mais dans la première côte, ses jambes brûlent. Les autres le lâchent, un par un.",
+    "scene": "climb",
+    "start": 52.90102040816327,
+    "speech": 5.218843537414966,
+    "end": 58.239863945578236
+   },
+   {
+    "cap": "Il finit dernier. Très loin derrière. Tout seul.",
+    "scene": "alone",
+    "start": 58.239863945578236,
+    "speech": 2.846689342403628,
+    "end": 61.20655328798186
+   },
+   {
+    "cap": "À l'arrivée, Rico l'attend : « Rentre chez toi, Kiwi-poilu. Le vélo, c'est pas pour toi. »",
+    "scene": "finish_mock",
+    "start": 61.20655328798186,
+    "speech": 6.132947845804988,
+    "end": 67.45950113378684
+   },
+   {
+    "cap": "Ce soir-là, Kiwan a envie de tout arrêter.",
+    "scene": "night_sad",
+    "start": 67.45950113378684,
+    "speech": 3.8675510204081633,
+    "end": 71.447052154195
+   },
+   {
+    "cap": "Mais ce qu'il ne sait pas… c'est que quelqu'un l'a regardé rouler toute la journée.",
+    "scene": "shadow_fig",
+    "start": 71.447052154195,
+    "speech": 3.513990929705215,
+    "end": 75.08104308390023
+   },
+   {
+    "cap": "Un vieux fruit… qui a déjà porté le maillot arc-en-ciel. Suite dans l'épisode 2 !",
+    "scene": "teaser",
+    "start": 75.08104308390023,
+    "speech": 4.66546485260771,
+    "end": 81.06650793650793
+   }
+  ]
+ },
+ "2": {
+  "total": 75.84492063492065,
+  "sents": [
+   {
+    "cap": "La pire journée de sa vie ? Elle a été filmée. Et tout le monde l'a vue.",
+    "scene": "phone_hook",
+    "start": 0.15,
+    "speech": 4.195238095238095,
+    "end": 4.575238095238095
+   },
+   {
+    "cap": "Hier, Kiwan a fini dernier de sa première sortie au club. Humilié.",
+    "scene": "alone",
+    "start": 4.575238095238095,
+    "speech": 5.831224489795918,
+    "end": 10.486462585034014
+   },
+   {
+    "cap": "Mais ce qu'il ne savait pas, c'est que Banano avait tout filmé.",
+    "scene": "banana_filming",
+    "start": 10.486462585034014,
+    "speech": 3.6353287981859412,
+    "end": 14.201791383219955
+   },
+   {
+    "cap": "Sa chute dans la côte, la boue sur son vélo, ses larmes à l'arrivée.",
+    "scene": "phone_montage",
+    "start": 14.201791383219955,
+    "speech": 4.00124716553288,
+    "end": 18.283038548752835
+   },
+   {
+    "cap": "Le soir même, la vidéo est en ligne. Son titre : « Kiwi-poilu, le pire cycliste du monde ».",
+    "scene": "video_title",
+    "start": 18.283038548752835,
+    "speech": 5.324716553287982,
+    "end": 23.687755102040818
+   },
+   {
+    "cap": "1 000 vues. 10 000. 50 000.",
+    "scene": "views_counter",
+    "start": 23.687755102040818,
+    "speech": 3.637097505668934,
+    "end": 27.404852607709753
+   },
+   {
+    "cap": "Le lendemain au lycée, tout le monde le regarde.",
+    "scene": "school_hall",
+    "start": 27.404852607709753,
+    "speech": 4.182630385487529,
+    "end": 31.667482993197282
+   },
+   {
+    "cap": "Dans le couloir, on l'imite en train de pleurer. On l'appelle Kiwi-poilu.",
+    "scene": "school_mock",
+    "start": 31.667482993197282,
+    "speech": 3.9243537414965988,
+    "end": 35.67183673469388
+   },
+   {
+    "cap": "Sur son téléphone, les commentaires méchants s'enchaînent.",
+    "scene": "comments",
+    "start": 35.67183673469388,
+    "speech": 3.3518140589569163,
+    "end": 39.1036507936508
+   },
+   {
+    "cap": "Kiwan coupe son téléphone. Il ne veut plus sortir de sa chambre.",
+    "scene": "room_hide",
+    "start": 39.1036507936508,
+    "speech": 4.22702947845805,
+    "end": 43.41068027210885
+   },
+   {
+    "cap": "Il range son casque au fond du placard. Le vélo de son grand-père prend la poussière.",
+    "scene": "closet",
+    "start": 43.41068027210885,
+    "speech": 5.286621315192744,
+    "end": 48.777301587301594
+   },
+   {
+    "cap": "Trois jours passent. Il ne répond à personne.",
+    "scene": "days",
+    "start": 48.777301587301594,
+    "speech": 2.7990022675736963,
+    "end": 51.65630385487529
+   },
+   {
+    "cap": "Puis, un soir, on frappe à la porte. Toc. Toc. Toc.",
+    "scene": "door_knock",
+    "start": 51.65630385487529,
+    "speech": 4.184625850340136,
+    "end": 55.92092970521543
+   },
+   {
+    "cap": "Kiwan ouvre. Devant lui, un vieux fruit violet, avec une moustache blanche et une casquette d'un autre temps.",
+    "scene": "fig_door",
+    "start": 55.92092970521543,
+    "speech": 6.46859410430839,
+    "end": 62.46952380952382
+   },
+   {
+    "cap": "Le vieux le regarde et lui dit : « J'ai vu ta vidéo. Tu es tombé. Mais tu t'es relevé. Et ça, petit, c'est ce que font les champions. »",
+    "scene": "fig_talk",
+    "start": 62.46952380952382,
+    "speech": 6.366054421768707,
+    "end": 68.91557823129253
+   },
+   {
+    "cap": "Qui est ce vieux fruit ? Et pourquoi s'intéresse-t-il à Kiwan ? Suite dans l'épisode 3 !",
+    "scene": "teaser",
+    "start": 68.91557823129253,
+    "speech": 5.649342403628118,
+    "end": 75.84492063492065
+   }
+  ]
+ },
+ "3": {
+  "total": 61.37725623582767,
+  "sents": [
+   {
+    "cap": "Ce vieux fruit cache un secret. Et il va changer la vie de Kiwan.",
+    "scene": "fig_mystery",
+    "start": 0.15,
+    "speech": 3.7970748299319728,
+    "end": 4.177074829931973
+   },
+   {
+    "cap": "Papi Figue s'assoit, et sort une vieille photo de sa poche.",
+    "scene": "fig_photo",
+    "start": 4.177074829931973,
+    "speech": 5.184603174603175,
+    "end": 9.441678004535149
+   },
+   {
+    "cap": "Dessus, un jeune fruit violet, debout sur la plus haute marche d'un podium.",
+    "scene": "old_photo",
+    "start": 9.441678004535149,
+    "speech": 3.77578231292517,
+    "end": 13.297460317460319
+   },
+   {
+    "cap": "Il porte un maillot blanc, avec des bandes de toutes les couleurs. Le maillot arc-en-ciel.",
+    "scene": "old_photo_zoom",
+    "start": 13.297460317460319,
+    "speech": 5.196780045351474,
+    "end": 18.574240362811793
+   },
+   {
+    "cap": "Kiwan n'en revient pas : « C'est vous ? Champion du monde ? »",
+    "scene": "kiwi_shock",
+    "start": 18.574240362811793,
+    "speech": 4.188140589569161,
+    "end": 22.842380952380953
+   },
+   {
+    "cap": "Il y a 40 ans. Et plus personne ne s'en souvient.",
+    "scene": "fig_sad",
+    "start": 22.842380952380953,
+    "speech": 3.792698412698413,
+    "end": 26.715079365079365
+   },
+   {
+    "cap": "Puis il pose sa main sur l'épaule de Kiwan : « Je peux t'entraîner. Mais à une condition. »",
+    "scene": "fig_hand",
+    "start": 26.715079365079365,
+    "speech": 4.9143537414965985,
+    "end": 31.709433106575965
+   },
+   {
+    "cap": "« Tu ne dois jamais abandonner une sortie. Jamais. Même si tu finis dernier. »",
+    "scene": "fig_rule",
+    "start": 31.709433106575965,
+    "speech": 4.724671201814059,
+    "end": 36.514104308390024
+   },
+   {
+    "cap": "Kiwan regarde le vieux vélo de son grand-père, couvert de poussière.",
+    "scene": "closet",
+    "start": 36.514104308390024,
+    "speech": 3.742562358276644,
+    "end": 40.336666666666666
+   },
+   {
+    "cap": "Il souffle dessus. Et il sourit, pour la première fois depuis des jours.",
+    "scene": "dust_blow",
+    "start": 40.336666666666666,
+    "speech": 4.589705215419501,
+    "end": 45.00637188208617
+   },
+   {
+    "cap": "« D'accord. J'accepte. »",
+    "scene": "handshake",
+    "start": 45.00637188208617,
+    "speech": 2.648684807256236,
+    "end": 47.73505668934241
+   },
+   {
+    "cap": "Première mission : retourner à la sortie du club samedi. Et montrer à Rico qu'il n'a pas peur.",
+    "scene": "mission",
+    "start": 47.73505668934241,
+    "speech": 4.986190476190476,
+    "end": 52.801247165532885
+   },
+   {
+    "cap": "Mais Kiwan ne sait pas encore que quelqu'un prépare un sale coup.",
+    "scene": "pliers_shadow",
+    "start": 52.801247165532885,
+    "speech": 2.699795918367347,
+    "end": 55.581043083900234
+   },
+   {
+    "cap": "Que va-t-il se passer samedi ? Suite dans l'épisode 4 !",
+    "scene": "teaser",
+    "start": 55.581043083900234,
+    "speech": 4.516213151927437,
+    "end": 61.37725623582767
+   }
+  ]
+ },
+ "4": {
+  "total": 61.12784580498867,
+  "sents": [
+   {
+    "cap": "Samedi matin. Kiwan revient au club. Et cette fois, il ne baissera pas les yeux.",
+    "scene": "club_return",
+    "start": 0.15,
+    "speech": 4.7398185941043085,
+    "end": 5.119818594104309
+   },
+   {
+    "cap": "Rico ricane : « Regardez qui revient ! Kiwi-poilu ! »",
+    "scene": "rico_return",
+    "start": 5.119818594104309,
+    "speech": 3.9293424036281177,
+    "end": 9.129160997732427
+   },
+   {
+    "cap": "Kiwan ne répond pas. Il monte sur son vélo, et part avec le groupe.",
+    "scene": "ride_start",
+    "start": 9.129160997732427,
+    "speech": 3.912018140589569,
+    "end": 13.121179138321995
+   },
+   {
+    "cap": "Dans la montée, il s'accroche. Il souffre, mais il ne lâche rien.",
+    "scene": "climb_hold",
+    "start": 13.121179138321995,
+    "speech": 3.723764172335601,
+    "end": 16.924943310657596
+   },
+   {
+    "cap": "Au sommet, il est toujours là. Rico n'en revient pas.",
+    "scene": "summit",
+    "start": 16.924943310657596,
+    "speech": 3.8044897959183674,
+    "end": 20.809433106575963
+   },
+   {
+    "cap": "Puis vient la grande descente. Kiwan prend de la vitesse.",
+    "scene": "descent",
+    "start": 20.809433106575963,
+    "speech": 3.11687074829932,
+    "end": 24.006303854875284
+   },
+   {
+    "cap": "Il serre les freins. Rien. Il serre plus fort. Toujours rien !",
+    "scene": "brake_fail",
+    "start": 24.006303854875284,
+    "speech": 3.732879818594104,
+    "end": 27.81918367346939
+   },
+   {
+    "cap": "Le virage arrive. Trop vite. Beaucoup trop vite.",
+    "scene": "turn",
+    "start": 27.81918367346939,
+    "speech": 3.2085260770975057,
+    "end": 31.107709750566894
+   },
+   {
+    "cap": "Kiwan saute dans l'herbe, juste avant le ravin.",
+    "scene": "crash",
+    "start": 31.107709750566894,
+    "speech": 3.774965986394558,
+    "end": 34.96267573696145
+   },
+   {
+    "cap": "Il se relève. Couvert d'égratignures, mais vivant.",
+    "scene": "scratched",
+    "start": 34.96267573696145,
+    "speech": 3.359750566893424,
+    "end": 38.402426303854874
+   },
+   {
+    "cap": "Au garage du village, une jeune fraise examine son vélo. Elle s'appelle Lila.",
+    "scene": "lila_intro",
+    "start": 38.402426303854874,
+    "speech": 5.432902494331066,
+    "end": 43.91532879818594
+   },
+   {
+    "cap": "Elle lui montre le câble de frein. Coupé net. Avec une pince.",
+    "scene": "cable_closeup",
+    "start": 43.91532879818594,
+    "speech": 5.0633106575963716,
+    "end": 49.05863945578231
+   },
+   {
+    "cap": "« Ce n'est pas un accident, Kiwan. Quelqu'un veut que tu arrêtes. »",
+    "scene": "lila_warn",
+    "start": 49.05863945578231,
+    "speech": 3.2311337868480727,
+    "end": 52.36977324263039
+   },
+   {
+    "cap": "Kiwan serre les poings. Et dans sa tête, un seul nom.",
+    "scene": "kiwi_fists",
+    "start": 52.36977324263039,
+    "speech": 3.8289795918367346,
+    "end": 56.27875283446712
+   },
+   {
+    "cap": "Qui a coupé le câble ? Suite dans l'épisode 5 !",
+    "scene": "teaser",
+    "start": 56.27875283446712,
+    "speech": 3.5690929705215417,
+    "end": 61.12784580498867
+   }
+  ]
+ }
+}

@@ -1,0 +1,63 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python *)",
+      "Bash(python3 *)",
+      "Bash(ffmpeg *)",
+      "Bash(ffprobe *)",
+      "Bash(yt-dlp *)",
+      "Bash(./fabriquer.sh *)",
+      "Bash(bash *)",
+      "Bash(ls *)",
+      "Bash(mkdir *)",
+      "Bash(mv *)",
+      "Bash(cp *)",
+      "Bash(source *)",
+      "Bash(date *)",
+      "Read",
+      "Edit",
+      "Write",
+      "WebSearch",
+      "WebFetch",
+      "mcp__windsor__get_connectors",
+      "mcp__windsor__get_fields",
+      "mcp__windsor__get_data",
+      "mcp__windsor__list_actions",
+      "PowerShell(python *)",
+      "PowerShell(py *)",
+      "PowerShell(.venv\\Scripts\\python.exe *)",
+      "PowerShell(ffmpeg *)",
+      "PowerShell(ffprobe *)",
+      "PowerShell(yt-dlp *)",
+      "PowerShell(Get-ChildItem *)",
+      "PowerShell(Move-Item *)",
+      "PowerShell(Copy-Item *)",
+      "PowerShell(New-Item *)",
+      "PowerShell(Get-Date *)"
+    ],
+    "ask": [
+      "mcp__windsor__execute_action",
+      "mcp__windsor__upload_files",
+      "mcp__windsor__youtube_upload_video",
+      "mcp__windsor__instagram_create_video_post",
+      "mcp__windsor__tiktok_organic_create_video_post",
+      "mcp__windsor__youtube_reply_to_comment",
+      "mcp__windsor__tiktok_organic_reply_to_comment",
+      "mcp__windsor__instagram_reply_to_comment",
+      "Bash(gh *)",
+      "PowerShell(gh *)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "mcp__windsor__tiktok_organic_delete_comment",
+      "mcp__windsor__youtube_delete_comment",
+      "mcp__windsor__instagram_delete_media",
+      "mcp__windsor__facebook_organic_delete_post",
+      "PowerShell(Remove-Item -Recurse *)"
+    ]
+  },
+  "env": {
+    "CLAUDE_CODE_USE_POWERSHELL_TOOL": "1",
+    "PYTHONIOENCODING": "utf-8"
+  }
+}

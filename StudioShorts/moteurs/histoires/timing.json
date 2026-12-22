@@ -1,0 +1,255 @@
+{
+ "1": {
+  "total": 51.73292517006803,
+  "sents": [
+   {
+    "cap": "Comment trois gardiens de phare ont pu disparaître… sans laisser la moindre trace ?",
+    "scene": "hook",
+    "start": 0.15,
+    "speech": 5.547913832199547,
+    "end": 5.907913832199547
+   },
+   {
+    "cap": "Décembre 1900. Tu es Joseph, gardien de phare remplaçant, et ton bateau fonce vers Eilean Mòr, un caillou perdu au large de l'Écosse.",
+    "scene": "ship_approach",
+    "start": 5.907913832199547,
+    "speech": 8.51281179138322,
+    "end": 14.480725623582767
+   },
+   {
+    "cap": "Là-haut, trois collègues t'attendent : James, Thomas et Donald. Normalement, ils devraient déjà te faire coucou depuis le quai.",
+    "scene": "keepers",
+    "start": 14.480725623582767,
+    "speech": 7.5154195011337865,
+    "end": 22.056145124716554
+   },
+   {
+    "cap": "Sauf que là… personne. Pas de drapeau. Pas un chat.",
+    "scene": "no_flag",
+    "start": 22.056145124716554,
+    "speech": 3.8885034013605444,
+    "end": 26.004648526077098
+   },
+   {
+    "cap": "Le capitaine siffle à fond, tire une fusée… Silence total.",
+    "scene": "flare",
+    "start": 26.004648526077098,
+    "speech": 3.4210884353741497,
+    "end": 29.48573696145125
+   },
+   {
+    "cap": "Alors on te dépose tout seul au pied de la falaise. Super ambiance.",
+    "scene": "joseph_cliff",
+    "start": 29.48573696145125,
+    "speech": 4.291179138321995,
+    "end": 33.83691609977324
+   },
+   {
+    "cap": "Tu grimpes l'escalier, le cœur qui cogne.",
+    "scene": "stairs",
+    "start": 33.83691609977324,
+    "speech": 2.980566893424036,
+    "end": 36.877482993197276
+   },
+   {
+    "cap": "Le portail ? Fermé. La porte ? Fermée aussi.",
+    "scene": "door",
+    "start": 36.877482993197276,
+    "speech": 3.0625850340136056,
+    "end": 40.00006802721088
+   },
+   {
+    "cap": "Tu entres. Les lits sont défaits. L'horloge s'est arrêtée…",
+    "scene": "interior",
+    "start": 40.00006802721088,
+    "speech": 3.727233560090703,
+    "end": 43.787301587301585
+   },
+   {
+    "cap": "Et tes trois collègues ? Évaporés.",
+    "scene": "vanish",
+    "start": 43.787301587301585,
+    "speech": 2.3915192743764173,
+    "end": 46.238820861678
+   },
+   {
+    "cap": "Et attends de voir ce que tu vas trouver ensuite. Abonne-toi pour la partie 2 !",
+    "scene": "teaser",
+    "start": 46.238820861678,
+    "speech": 4.234104308390022,
+    "end": 51.73292517006803
+   }
+  ]
+ },
+ "2": {
+  "total": 56.61734693877551,
+  "sents": [
+   {
+    "cap": "Trois gardiens évaporés. Mais ils ont laissé des indices. Et ils sont franchement bizarres.",
+    "scene": "hook",
+    "start": 0.15,
+    "speech": 6.290907029478458,
+    "end": 6.650907029478458
+   },
+   {
+    "cap": "Tu fouilles chaque pièce, puis toute l'île, en criant leurs noms.",
+    "scene": "search",
+    "start": 6.650907029478458,
+    "speech": 2.5979138321995463,
+    "end": 9.308820861678004
+   },
+   {
+    "cap": "Problème : l'île est minuscule. Pas un arbre. Pas une cachette.",
+    "scene": "island_top",
+    "start": 9.308820861678004,
+    "speech": 6.346077097505669,
+    "end": 15.714897959183673
+   },
+   {
+    "cap": "Tu montes à la lanterne. Les lampes sont nettoyées, remplies, prêtes pour la nuit. Nickel.",
+    "scene": "lamp",
+    "start": 15.714897959183673,
+    "speech": 5.316507936507937,
+    "end": 21.091405895691608
+   },
+   {
+    "cap": "En bas, rien n'est cassé. Aucune trace de bagarre.",
+    "scene": "interior_ok",
+    "start": 21.091405895691608,
+    "speech": 2.8631065759637186,
+    "end": 24.014512471655326
+   },
+   {
+    "cap": "Sur l'ardoise, les dernières notes datent du 15 décembre. Il y a 11 jours.",
+    "scene": "slate",
+    "start": 24.014512471655326,
+    "speech": 4.904988662131519,
+    "end": 28.979501133786844
+   },
+   {
+    "cap": "Et cette nuit-là, un navire qui passait a vu que le phare était éteint. Mais l'alerte s'est perdue en route.",
+    "scene": "ship_dark",
+    "start": 28.979501133786844,
+    "speech": 6.54859410430839,
+    "end": 35.588095238095235
+   },
+   {
+    "cap": "Puis tu tombes sur le porte-manteau. Deux cirés ont disparu : deux gardiens sont sortis équipés pour la tempête.",
+    "scene": "hooks",
+    "start": 35.588095238095235,
+    "speech": 6.114852607709751,
+    "end": 41.76294784580499
+   },
+   {
+    "cap": "Mais le manteau de Donald, lui, est toujours accroché.",
+    "scene": "coat",
+    "start": 41.76294784580499,
+    "speech": 3.525238095238095,
+    "end": 45.348185941043084
+   },
+   {
+    "cap": "En plein décembre, sur une île battue par les vents, il est sorti en bras de chemise.",
+    "scene": "donald_storm",
+    "start": 45.348185941043084,
+    "speech": 4.912108843537415,
+    "end": 50.3202947845805
+   },
+   {
+    "cap": "Pourquoi courir dehors comme ça ? Réponse dans la partie 3. Abonne-toi !",
+    "scene": "teaser",
+    "start": 50.3202947845805,
+    "speech": 5.0370521541950115,
+    "end": 56.61734693877551
+   }
+  ]
+ },
+ "3": {
+  "total": 54.10365079365079,
+  "sents": [
+   {
+    "cap": "Trois gardiens disparus. Et voilà ce que l'enquête a découvert.",
+    "scene": "hook",
+    "start": 0.15,
+    "speech": 3.3415873015873014,
+    "end": 3.7015873015873013
+   },
+   {
+    "cap": "Ton capitaine envoie un télégramme : « Un terrible accident est arrivé aux Flannan. »",
+    "scene": "telegram",
+    "start": 3.7015873015873013,
+    "speech": 4.301972789115646,
+    "end": 8.063560090702946
+   },
+   {
+    "cap": "Un enquêteur débarque : le superintendant Robert Muirhead.",
+    "scene": "muirhead",
+    "start": 8.063560090702946,
+    "speech": 4.219433106575964,
+    "end": 12.34299319727891
+   },
+   {
+    "cap": "Il file côté ouest de l'île. Et là, c'est le carnage.",
+    "scene": "west",
+    "start": 12.34299319727891,
+    "speech": 4.218548752834467,
+    "end": 16.621541950113375
+   },
+   {
+    "cap": "Des rambardes tordues. Une caisse de cordages arrachée… très haut au-dessus de la mer.",
+    "scene": "damage",
+    "start": 16.621541950113375,
+    "speech": 5.795736961451247,
+    "end": 22.47727891156462
+   },
+   {
+    "cap": "Sa théorie : une vague monstrueuse a emporté les gardiens pendant qu'ils protégeaient le matériel.",
+    "scene": "wave",
+    "start": 22.47727891156462,
+    "speech": 5.256802721088436,
+    "end": 27.794081632653057
+   },
+   {
+    "cap": "Et Donald ? Peut-être qu'il a vu la vague arriver, et qu'il a couru prévenir les autres.",
+    "scene": "donald_run",
+    "start": 27.794081632653057,
+    "speech": 5.861859410430839,
+    "end": 33.715941043083895
+   },
+   {
+    "cap": "Problème : on n'a jamais retrouvé un seul corps.",
+    "scene": "empty_sea",
+    "start": 33.715941043083895,
+    "speech": 2.5217687074829933,
+    "end": 36.29770975056689
+   },
+   {
+    "cap": "Alors les rumeurs explosent : une bagarre qui tourne mal, un enlèvement… ou un truc surnaturel.",
+    "scene": "rumors",
+    "start": 36.29770975056689,
+    "speech": 6.703424036281179,
+    "end": 43.06113378684807
+   },
+   {
+    "cap": "Toi, tu restes sur l'île, et tu rallumes le phare.",
+    "scene": "relight",
+    "start": 43.06113378684807,
+    "speech": 3.074421768707483,
+    "end": 46.19555555555555
+   },
+   {
+    "cap": "Plus de 120 ans après, personne ne sait ce qui s'est vraiment passé.",
+    "scene": "today",
+    "start": 46.19555555555555,
+    "speech": 3.5500226757369613,
+    "end": 49.805578231292515
+   },
+   {
+    "cap": "Et toi, t'en penses quoi ? Dis-le en commentaire !",
+    "scene": "cta",
+    "start": 49.805578231292515,
+    "speech": 3.0380725623582765,
+    "end": 54.10365079365079
+   }
+  ]
+ }
+}
