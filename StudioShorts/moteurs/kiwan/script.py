@@ -74,3 +74,24 @@ EP4 = [
 ]
 PARTS[3] = [(a, b or a, c) for a, b, c in EP3]
 PARTS[4] = [(a, b or a, c) for a, b, c in EP4]
+
+EP5 = [
+("Cinq heures du matin. Il fait nuit noire. Et le réveil de Kiwan sonne déjà.", "5 heures du matin. Il fait nuit noire. Et le réveil de Kiwan sonne déjà.", "alarm_5am"),
+("La dernière fois, Lila a découvert que quelqu'un avait coupé ses freins.", None, "lila_warn"),
+("Mais Kiwan a pris une décision : il ne lâchera rien.", None, "kiwi_fists"),
+("Papi Figue l'attend au pied du col du Pépin, un chrono à la main.", None, "pepin_start"),
+("Programme du jour : dix montées du col. Pas une de moins.", "Programme du jour : 10 montées du col. Pas une de moins.", "ten_climbs"),
+("Première montée. Deuxième. Troisième. Ses jambes brûlent déjà.", "Première montée. Deuxième. Troisième. Ses jambes brûlent déjà.", "pepin_climb_a"),
+("Quatrième. Cinquième. Sixième. Et là, son ventre lâche.", "Quatrième. Cinquième. Sixième… Et là, son ventre lâche.", "pepin_climb_b"),
+("Kiwan s'arrête au bord de la route, et il vomit tout son petit déjeuner.", None, "sick"),
+("Papi Figue ne crie pas. Il lui tend juste sa gourde.", None, "fig_bottle"),
+("Tu te souviens de la règle ? On n'abandonne jamais.", "« Tu te souviens de la règle ? On n'abandonne jamais. »", "fig_rule"),
+("Alors Kiwan remonte sur son vélo. Septième. Huitième. Neuvième.", "Alors Kiwan remonte sur son vélo. Septième. Huitième. Neuvième.", "pepin_climb_c"),
+("Dixième montée ! Il arrive au sommet, à bout de forces. Mais il l'a fait !", "Dixième montée ! Il arrive au sommet, à bout de forces. Mais il l'a fait !", "pepin_top"),
+("Au garage, Lila l'attend avec une surprise.", None, "lila_build"),
+("Un vélo remonté avec des pièces de récup. Un vieux cadre, deux roues, et beaucoup d'amour.", None, "new_bike"),
+("Pour la première fois, Kiwan a un vrai vélo de course.", None, "new_bike_kiwi"),
+("Mais Papi Figue a encore quelque chose pour lui. Un dossard.", None, "dossard"),
+("La course de Fruitville, c'est dans trois semaines. Kiwan sera-t-il prêt ? Suite dans l'épisode six !", "La course de Fruitville, c'est dans 3 semaines. Kiwan sera-t-il prêt ? Suite dans l'épisode 6 !", "teaser"),
+]
+PARTS[5] = [(a, b or a, c) for a, b, c in EP5]

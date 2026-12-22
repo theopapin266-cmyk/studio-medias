@@ -1085,14 +1085,188 @@ def kiwi_fists(ctx, t, d, part):
     kiwi(ctx, 540, 1080, 1.1, t, helmet=False, mood='mean', mouth_k='smirk', arm=0.2)
     bandage(ctx, 460, 1000, 1.1, 0.5)
 
+# ------------------------------------------------------------------ episode 5
+def dawn_bg(ctx):
+    day_bg(ctx, 'sunset')
+    ctx.rectangle(0, 0, W, H); src(ctx, '#1a1040', 0.35); ctx.fill()
+
+def alarm_5am(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.12, cy=900)
+    bedroom(ctx)
+    shake = 8 * math.sin(t * 60) if (t % 0.8) < 0.4 else 0
+    rrect(ctx, 250 + shake, 620, 580, 320, 40); src(ctx, '#222831'); ctx.fill()
+    rrect(ctx, 280 + shake, 650, 520, 260, 26); src(ctx, '#0a0f0a'); ctx.fill()
+    ctx.select_font_face('Anton'); ctx.set_font_size(210); txt = '05:00'
+    e = te(ctx, txt); ctx.move_to(540 + shake - e.x_advance / 2, 860)
+    src(ctx, '#ff3b3b', 1.0 if (t % 0.8) < 0.5 else 0.45); ctx.show_text(txt)
+    for sd in (-1, 1):
+        ctx.arc(540 + sd * 330 + shake, 640, 50, 0, 2 * math.pi); src(ctx, '#d9b45a'); ctx.fill()
+    if (t % 0.8) < 0.4:
+        ctx.set_font_size(90); ctx.move_to(120, 560); src(ctx, '#ffd36b'); ctx.show_text('DRIIING')
+    kiwi(ctx, 540, 1180, 0.75, t, helmet=False, mouth_k='o', blink=t < d * 0.5, look=(0, -0.4))
+
+def pepin_sign(ctx, x, y):
+    ctx.rectangle(x - 8, y, 16, 200); src(ctx, '#888'); ctx.fill()
+    rrect(ctx, x - 160, y - 90, 320, 110, 14); src(ctx, '#ffffff'); ctx.fill_preserve(); ctx.set_line_width(8); src(ctx, '#e53935'); ctx.stroke()
+    ctx.select_font_face('Anton'); ctx.set_font_size(48); e = te(ctx, 'COL DU PÉPIN')
+    ctx.move_to(x - e.x_advance / 2, y - 18); src(ctx, '#111'); ctx.show_text('COL DU PÉPIN')
+
+def stopwatch(ctx, x, y, r, t):
+    ctx.arc(x, y, r, 0, 2 * math.pi); src(ctx, '#d0d4dc'); ctx.fill()
+    ctx.arc(x, y, r * 0.82, 0, 2 * math.pi); src(ctx, '#ffffff'); ctx.fill()
+    rrect(ctx, x - r * 0.18, y - r * 1.35, r * 0.36, r * 0.3, 4); src(ctx, '#9aa3b4'); ctx.fill()
+    a = t * 2 - math.pi / 2
+    ctx.move_to(x, y); ctx.line_to(x + r * 0.7 * math.cos(a), y + r * 0.7 * math.sin(a)); ctx.set_line_width(5); src(ctx, '#e53935'); ctx.stroke()
+
+def pepin_start(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=1000)
+    dawn_bg(ctx)
+    pepin_sign(ctx, 820, 760)
+    fig(ctx, 300, 960, 0.95, t)
+    stopwatch(ctx, 470, 900, 55, t)
+    rider(ctx, 'kiwi', 700, GY - 70, 0.75, 0, pedal=False, mouth_k='smile', look=(-0.5, 0))
+
+def ten_climbs(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.08, cy=960)
+    dawn_bg(ctx)
+    ctx.rectangle(0, 0, W, H); src(ctx, '#000000', 0.35); ctx.fill()
+    k = ease((t - 0.1) / 0.3)
+    ctx.save(); ctx.translate(540, 900); ctx.scale(max(k, 0.001), max(k, 0.001))
+    ctx.select_font_face('Anton')
+    for i, (txt, sz, col) in enumerate((('10', 380, '#ffd36b'), ('MONTÉES', 130, '#ffffff'))):
+        ctx.set_font_size(sz); e = te(ctx, txt); ctx.move_to(-e.x_advance / 2, -20 + i * 170); ctx.text_path(txt)
+        ctx.set_line_width(14); src(ctx, '#000'); ctx.stroke_preserve(); src(ctx, col); ctx.fill()
+    ctx.restore()
+
+def _pepin_climb(ctx, t, d, n0, n1, sick=False):
+    dawn_bg(ctx)
+    ctx.save(); ctx.translate(540, GY); ctx.rotate(-0.2); ctx.translate(-540, -GY)
+    ctx.rectangle(-300, GY, W + 600, 900); src(ctx, '#55565c'); ctx.fill()
+    road_lines(ctx, t, 260)
+    rider(ctx, 'kiwi', 480, GY - 70, 0.85, t * (0.7 if not sick else 0.45), mood='sad' if n0 > 1 else 'mean',
+          mouth_k='o' if n0 > 1 else 'smirk', sweat=n0 > 1, look=(0.6, -0.2))
+    ctx.restore()
+    n = min(n1, n0 + int(t / max(d / (n1 - n0 + 1), 0.01)))
+    rrect(ctx, 300, 560, 480, 170, 30); src(ctx, '#e53935'); ctx.fill()
+    ctx.select_font_face('Anton'); ctx.set_font_size(110); txt = 'MONTÉE %d/10' % n
+    e = te(ctx, txt); ctx.move_to(540 - e.x_advance / 2, 690); src(ctx, '#ffffff'); ctx.show_text(txt)
+
+def pepin_climb_a(ctx, t, d, part): _pepin_climb(ctx, t, d, 1, 3)
+def pepin_climb_b(ctx, t, d, part): _pepin_climb(ctx, t, d, 4, 6, sick=True)
+def pepin_climb_c(ctx, t, d, part): _pepin_climb(ctx, t, d, 7, 9)
+
+def sick(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.15, cy=1000)
+    dawn_bg(ctx)
+    ctx.rectangle(0, GY - 20, W, H); src(ctx, '#4b8a43'); ctx.fill()
+    ctx.rectangle(620, GY - 20, W, H); src(ctx, '#55565c'); ctx.fill()
+    bike(ctx, 800, GY - 70, 0.65, t, spin=False)
+    ctx.save(); ctx.translate(330, 1020); ctx.rotate(0.35)
+    kiwi(ctx, 0, 0, 0.8, t, mood='sad', mouth_k='o', sweat=True, look=(0.3, 0.6))
+    ctx.restore()
+    ctx.save(); ctx.translate(330, 1020); ctx.scale(1, 1.12); ctx.arc(0, 0, 105, 0, 2 * math.pi); ctx.restore()
+    src(ctx, '#7ac043', 0.25 + 0.1 * math.sin(t * 6)); ctx.fill()
+    for i in range(3):
+        p = (t * 0.8 + i / 3) % 1
+        ctx.select_font_face('Anton'); ctx.set_font_size(70)
+        ctx.move_to(470 + i * 40, 840 - p * 160); src(ctx, '#ffffff', math.sin(p * math.pi)); ctx.show_text('~')
+
+def fig_bottle(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.15, cy=980)
+    dawn_bg(ctx)
+    ctx.rectangle(0, GY - 20, W, H); src(ctx, '#4b8a43'); ctx.fill()
+    fig(ctx, 330, 940, 1.0, t)
+    kiwi(ctx, 790, 1030, 0.75, t, mood='sad', mouth_k='sad', sweat=True, look=(-0.6, -0.1))
+    p = ease(t / 0.8)
+    bx = 470 + 140 * p
+    rrect(ctx, bx - 30, 860, 60, 130, 18); src(ctx, '#2a8ad0'); ctx.fill()
+    rrect(ctx, bx - 14, 836, 28, 30, 6); src(ctx, '#f4f4f4'); ctx.fill()
+    ctx.move_to(450, 920); ctx.line_to(bx - 20, 930); ctx.set_line_width(14); ctx.set_line_cap(cairo.LINE_CAP_ROUND); src(ctx, '#4a2058'); ctx.stroke()
+
+def pepin_top(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.12, cy=980)
+    day_bg(ctx)
+    ctx.set_source(rad(540, 700, 0, 700, [(0, '#fff2b0', 0.5), (1, '#fff2b0', 0)])); ctx.paint()
+    ctx.move_to(0, GY); ctx.line_to(540, GY - 220); ctx.line_to(W, GY); ctx.close_path(); src(ctx, '#4b8a43'); ctx.fill()
+    pepin_sign(ctx, 860, 720)
+    jump = 30 * abs(math.sin(t * 5))
+    kiwi(ctx, 520, 900 - jump, 1.0, t, mouth_k='smile', sweat=True, arm=1.0, wave=1.0, look=(0, -0.2))
+    tag(ctx, 520, 600, '10/10 !', k=ease((t - 0.3) / 0.25))
+    for i in range(18):
+        rnd = random.Random(i); p = (t * 0.7 + rnd.random()) % 1
+        ctx.rectangle(rnd.uniform(60, 1020), 420 + p * 800, 14, 22)
+        src(ctx, ['#e53935', '#fdd835', '#1e88e5', '#43a047'][i % 4], 1 - p); ctx.fill()
+
+def bike_parts(ctx, t):
+    rnd = random.Random(11)
+    for i in range(7):
+        x, y = 140 + i * 130, 1240 + (i % 2) * 70
+        if i % 3 == 0:
+            ctx.arc(x, y, 45, 0, 2 * math.pi); ctx.set_line_width(10); src(ctx, '#1a1a1a'); ctx.stroke()
+        elif i % 3 == 1:
+            ctx.arc(x, y, 26, 0, 2 * math.pi); src(ctx, '#9aa3b4'); ctx.fill()
+            ctx.arc(x, y, 10, 0, 2 * math.pi); src(ctx, '#4a4a50'); ctx.fill()
+        else:
+            rrect(ctx, x - 50, y - 8, 100, 16, 6); src(ctx, '#777'); ctx.fill()
+
+def lila_build(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.15, cy=1000)
+    garage_bg(ctx)
+    bike_parts(ctx, t)
+    strawberry(ctx, 330, 960, 1.1, t, mouth_k='smile', arm=0.4 + 0.25 * math.sin(t * 6))
+    ctx.save(); ctx.translate(780, GY - 260); ctx.rotate(0.05 * math.sin(t * 2))
+    rrect(ctx, -170, -120, 340, 240, 20); src(ctx, '#c0392b'); ctx.fill()
+    ctx.move_to(-170, -20); ctx.line_to(170, -20); ctx.set_line_width(26); src(ctx, '#ffd36b'); ctx.stroke()
+    ctx.move_to(0, -120); ctx.line_to(0, 120); ctx.stroke()
+    ctx.restore()
+    for i in range(4):
+        ph = (t + i / 4) % 1; px, py = 640 + i * 90, 760 + (i % 2) * 60; sz = 22 * math.sin(ph * math.pi)
+        ctx.move_to(px - sz, py); ctx.line_to(px + sz, py); ctx.move_to(px, py - sz); ctx.line_to(px, py + sz); ctx.set_line_width(5); src(ctx, '#fff7c0'); ctx.stroke()
+
+def new_bike(ctx, t, d, part):
+    cam(ctx, t, d, 1.1, 1.22, cy=950)
+    garage_bg(ctx)
+    ctx.set_source(rad(540, 950, 20, 600, [(0, '#fff2b0', 0.45), (1, '#fff2b0', 0)])); ctx.paint()
+    bike(ctx, 540, GY - 110, 1.35, t * 0.3, col='#2aa05a', rusty=False, spin=True)
+    for i in range(6):
+        ph = (t * 1.2 + i / 6) % 1
+        px, py = 220 + i * 130, 700 + (i % 2) * 140; sz = 28 * math.sin(ph * math.pi)
+        ctx.move_to(px - sz, py); ctx.line_to(px + sz, py); ctx.move_to(px, py - sz); ctx.line_to(px, py + sz)
+        ctx.set_line_width(6); src(ctx, '#fff7c0'); ctx.stroke()
+    tag(ctx, 540, 600, 'FAIT MAISON', k=ease((t - 0.4) / 0.25))
+
+def new_bike_kiwi(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=1000)
+    garage_bg(ctx)
+    strawberry(ctx, 200, 980, 0.8, t, mouth_k='smile', arm=0.6)
+    bike(ctx, 640, GY - 70, 0.9, t, col='#2aa05a', rusty=False, spin=False)
+    kiwi(ctx, 610, 820, 0.8, t, mouth_k='smile', look=(0.3, -0.1), arm=0.8, wave=0.6, tear=(t * 0.5) % 1 if t > d * 0.5 else 0)
+
+def dossard(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.2, cy=900)
+    home_bg(ctx)
+    fig(ctx, 260, 1050, 0.8, t)
+    k = ease((t - 0.2) / 0.5)
+    ctx.save(); ctx.translate(620, 880); ctx.rotate(-0.08 * (1 - k)); ctx.scale(0.4 + 0.6 * k, 0.4 + 0.6 * k)
+    rrect(ctx, -260, -200, 520, 400, 20); src(ctx, '#ffffff'); ctx.fill()
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            ctx.arc(sx * 225, sy * 165, 12, 0, 2 * math.pi); src(ctx, '#bbbbbb'); ctx.fill()
+    ctx.select_font_face('Anton'); ctx.set_font_size(54); e = te(ctx, 'COURSE DE FRUITVILLE')
+    ctx.move_to(-e.x_advance / 2, -120); src(ctx, '#e53935'); ctx.show_text('COURSE DE FRUITVILLE')
+    ctx.set_font_size(230); e = te(ctx, '47'); ctx.move_to(-e.x_advance / 2, 140); src(ctx, '#111'); ctx.show_text('47')
+    ctx.restore()
+
+
 SCENES = {k: v for k, v in globals().items() if k in (
     'hook kiwan_intro old_bike club_arrive rico_intro gang mock laugh puddle ride_start climb alone finish_mock '
     'night_sad shadow_fig teaser phone_hook banana_filming phone_montage video_title views_counter school_hall school_mock '
     'comments room_hide closet days door_knock fig_door fig_talk fig_mystery fig_photo old_photo old_photo_zoom kiwi_shock '
     'fig_sad fig_hand fig_rule dust_blow handshake mission pliers_shadow club_return rico_return climb_hold summit descent '
-    'brake_fail turn crash scratched lila_intro cable_closeup lila_warn kiwi_fists').split()}
-TITLES = {1: ('LE PETIT KIWI', 'QUE TOUT LE MONDE MOQUAIT'), 2: ('KIWI-POILU', 'LA VIDÉO QUI A TOUT CHANGÉ'), 3: ('PAPI FIGUE', 'LE SECRET DU VIEUX CHAMPION'), 4: ('LE CÂBLE COUPÉ', 'CE N\'ÉTAIT PAS UN ACCIDENT')}
+    'brake_fail turn crash scratched lila_intro cable_closeup lila_warn kiwi_fists '
+    'alarm_5am pepin_start ten_climbs pepin_climb_a pepin_climb_b pepin_climb_c sick fig_bottle pepin_top lila_build new_bike new_bike_kiwi dossard').split()}
+TITLES = {1: ('LE PETIT KIWI', 'QUE TOUT LE MONDE MOQUAIT'), 2: ('KIWI-POILU', 'LA VIDÉO QUI A TOUT CHANGÉ'), 3: ('PAPI FIGUE', 'LE SECRET DU VIEUX CHAMPION'), 4: ('LE CÂBLE COUPÉ', 'CE N\'ÉTAIT PAS UN ACCIDENT'), 5: ('5 H DU MATIN', 'DIX MONTÉES DU COL')}
 HL = {'KIWI', 'KIWI.', 'KIWAN.', 'KIWAN', 'CHAMPION', 'MONDE.', 'RICO.', 'RICO', 'BANANO', 'PASTEK.', 'BOUE.', 'DERNIER.',
-      'SEUL.', 'KIWI-POILU.', 'ARC-EN-CIEL.', 'ARRÊTER.', 'TRÉSOR', '10 000', 'DÉCHETTERIE', 'RIRE.', 'TRAC.', 'FILMÉE.', 'VUE.', 'BANANO', 'FILMÉ.', 'LARMES', 'POILU,', 'POILU.', '1 000', '10 000.', '50 000.', 'LYCÉE,', 'PLEURER.', 'COMMENTAIRES', 'CHAMBRE.', 'PERSONNE.', 'PORTE.', 'CHAMPIONS.', 'RELEVÉ.', 'VIOLET,', 'TOC.', 'SECRET.', 'PODIUM.', 'ARC-EN-CIEL.', 'MONDE ?', 'CONDITION.', 'JAMAIS.', 'ABANDONNER', 'SOURIT,', 'J\'ACCEPTE.', 'SALE', 'COUP.', 'FREINS.', 'RIEN.', 'VITE.', 'RAVIN.', 'VIVANT.', 'LILA.', 'COUPÉ', 'NET.', 'ACCIDENT,', 'ARRÊTES.', 'NOM.', 'CÂBLE', 'SAMEDI', 'PEUR.'}
+      'SEUL.', 'KIWI-POILU.', 'ARC-EN-CIEL.', 'ARRÊTER.', 'TRÉSOR', '10 000', 'DÉCHETTERIE', 'RIRE.', 'TRAC.', 'FILMÉE.', 'VUE.', 'BANANO', 'FILMÉ.', 'LARMES', 'POILU,', 'POILU.', '1 000', '10 000.', '50 000.', 'LYCÉE,', 'PLEURER.', 'COMMENTAIRES', 'CHAMBRE.', 'PERSONNE.', 'PORTE.', 'CHAMPIONS.', 'RELEVÉ.', 'VIOLET,', 'TOC.', 'SECRET.', 'PODIUM.', 'ARC-EN-CIEL.', 'MONDE ?', 'CONDITION.', 'JAMAIS.', 'ABANDONNER', 'SOURIT,', 'J\'ACCEPTE.', 'SALE', 'COUP.', 'FREINS.', 'RIEN.', 'VITE.', 'RAVIN.', 'VIVANT.', 'LILA.', 'COUPÉ', 'NET.', 'ACCIDENT,', 'ARRÊTES.', 'NOM.', 'CÂBLE', 'SAMEDI', 'PEUR.', 'NOIRE.', 'RÉVEIL', 'PÉPIN,', 'CHRONO', 'MONTÉES', 'MOINS.', 'BRÛLENT', 'VENTRE', 'VOMIT', 'GOURDE.', 'JAMAIS.', 'DIXIÈME', 'FAIT !', 'SURPRISE.', 'RÉCUP.', 'AMOUR.', 'VRAI', 'DOSSARD.', 'FRUITVILLE,', 'PRÊT ?'}
 FOCUS = {}
 ZS = {}

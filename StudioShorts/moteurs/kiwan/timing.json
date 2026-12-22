@@ -445,5 +445,129 @@
     "end": 61.12784580498867
    }
   ]
+ },
+ "5": {
+  "total": 76.17403628117913,
+  "sents": [
+   {
+    "cap": "5 heures du matin. Il fait nuit noire. Et le réveil de Kiwan sonne déjà.",
+    "scene": "alarm_5am",
+    "start": 0.15,
+    "speech": 4.212562358276644,
+    "end": 4.7325623582766445
+   },
+   {
+    "cap": "La dernière fois, Lila a découvert que quelqu'un avait coupé ses freins.",
+    "scene": "lila_warn",
+    "start": 4.7325623582766445,
+    "speech": 3.6372108843537414,
+    "end": 8.589773242630386
+   },
+   {
+    "cap": "Mais Kiwan a pris une décision : il ne lâchera rien.",
+    "scene": "kiwi_fists",
+    "start": 8.589773242630386,
+    "speech": 3.9389342403628116,
+    "end": 12.748707482993197
+   },
+   {
+    "cap": "Papi Figue l'attend au pied du col du Pépin, un chrono à la main.",
+    "scene": "pepin_start",
+    "start": 12.748707482993197,
+    "speech": 4.7477097505668935,
+    "end": 17.71641723356009
+   },
+   {
+    "cap": "Programme du jour : 10 montées du col. Pas une de moins.",
+    "scene": "ten_climbs",
+    "start": 17.71641723356009,
+    "speech": 3.609297052154195,
+    "end": 21.545714285714286
+   },
+   {
+    "cap": "Première montée. Deuxième. Troisième. Ses jambes brûlent déjà.",
+    "scene": "pepin_climb_a",
+    "start": 21.545714285714286,
+    "speech": 3.548095238095238,
+    "end": 25.313809523809525
+   },
+   {
+    "cap": "Quatrième. Cinquième. Sixième… Et là, son ventre lâche.",
+    "scene": "pepin_climb_b",
+    "start": 25.313809523809525,
+    "speech": 4.843378684807257,
+    "end": 30.37718820861678
+   },
+   {
+    "cap": "Kiwan s'arrête au bord de la route, et il vomit tout son petit déjeuner.",
+    "scene": "sick",
+    "start": 30.37718820861678,
+    "speech": 3.5813378684807256,
+    "end": 34.1785260770975
+   },
+   {
+    "cap": "Papi Figue ne crie pas. Il lui tend juste sa gourde.",
+    "scene": "fig_bottle",
+    "start": 34.1785260770975,
+    "speech": 4.600430839002268,
+    "end": 38.99895691609977
+   },
+   {
+    "cap": "« Tu te souviens de la règle ? On n'abandonne jamais. »",
+    "scene": "fig_rule",
+    "start": 38.99895691609977,
+    "speech": 4.42671201814059,
+    "end": 43.64566893424036
+   },
+   {
+    "cap": "Alors Kiwan remonte sur son vélo. Septième. Huitième. Neuvième.",
+    "scene": "pepin_climb_c",
+    "start": 43.64566893424036,
+    "speech": 5.016190476190476,
+    "end": 48.881859410430835
+   },
+   {
+    "cap": "Dixième montée ! Il arrive au sommet, à bout de forces. Mais il l'a fait !",
+    "scene": "pepin_top",
+    "start": 48.881859410430835,
+    "speech": 4.862176870748299,
+    "end": 53.96403628117913
+   },
+   {
+    "cap": "Au garage, Lila l'attend avec une surprise.",
+    "scene": "lila_build",
+    "start": 53.96403628117913,
+    "speech": 2.7217006802721087,
+    "end": 56.90573696145124
+   },
+   {
+    "cap": "Un vélo remonté avec des pièces de récup. Un vieux cadre, deux roues, et beaucoup d'amour.",
+    "scene": "new_bike",
+    "start": 56.90573696145124,
+    "speech": 4.92437641723356,
+    "end": 62.0501133786848
+   },
+   {
+    "cap": "Pour la première fois, Kiwan a un vrai vélo de course.",
+    "scene": "new_bike_kiwi",
+    "start": 62.0501133786848,
+    "speech": 3.119886621315193,
+    "end": 65.38999999999999
+   },
+   {
+    "cap": "Mais Papi Figue a encore quelque chose pour lui. Un dossard.",
+    "scene": "dossard",
+    "start": 65.38999999999999,
+    "speech": 3.2621315192743765,
+    "end": 68.87213151927436
+   },
+   {
+    "cap": "La course de Fruitville, c'est dans 3 semaines. Kiwan sera-t-il prêt ? Suite dans l'épisode 6 !",
+    "scene": "teaser",
+    "start": 68.87213151927436,
+    "speech": 5.881904761904762,
+    "end": 76.17403628117913
+   }
+  ]
  }
 }
