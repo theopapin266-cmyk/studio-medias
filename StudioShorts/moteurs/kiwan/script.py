@@ -95,3 +95,24 @@ EP5 = [
 ("La course de Fruitville, c'est dans trois semaines. Kiwan sera-t-il prêt ? Suite dans l'épisode six !", "La course de Fruitville, c'est dans 3 semaines. Kiwan sera-t-il prêt ? Suite dans l'épisode 6 !", "teaser"),
 ]
 PARTS[5] = [(a, b or a, c) for a, b, c in EP5]
+
+EP6 = [
+("Trois cents coureurs. Une seule ligne d'arrivée. Et un petit kiwi qui n'a jamais couru de sa vie.", "300 coureurs. Une seule ligne d'arrivée. Et un petit kiwi qui n'a jamais couru de sa vie.", "race_hook"),
+("Trois semaines plus tôt, Papi Figue lui a tendu un dossard. Le numéro quarante-sept.", "3 semaines plus tôt, Papi Figue lui a tendu un dossard. Le numéro 47.", "dossard"),
+("Depuis, Kiwan s'entraîne tous les matins, sur le vélo fait maison de Lila.", None, "new_bike_kiwi"),
+("Le jour de la course de Fruitville est arrivé. Pan ! Le départ est donné.", "Le jour de la course de Fruitville est arrivé. PAN ! Le départ est donné.", "race_start"),
+("Kiwan se lance dans le peloton. Ça roule vite. Très vite.", None, "peloton_go"),
+("Mais l'équipe de Rico l'a repéré. Devant, derrière, sur les côtés : ils l'enferment.", None, "boxed"),
+("Kiwan veut sortir. Impossible. Un mur de vélos tout autour de lui.", None, "boxed"),
+("Rico se retourne et ricane. Tu restes là, Kiwi poilu.", "Rico se retourne et ricane : « Tu restes là, Kiwi-poilu. »", "rico_sneer"),
+("À deux kilomètres de l'arrivée, enfin, une ouverture ! Kiwan accélère.", "À 2 kilomètres de l'arrivée, enfin, une ouverture ! Kiwan accélère.", "km2"),
+("Mais Pastek arrive à sa hauteur. Et d'un coup d'épaule, il le pousse.", None, "pastek_push"),
+("Kiwan perd l'équilibre. Il tombe lourdement sur le bitume.", None, "crash"),
+("Son genou saigne. Mais il se relève, et remonte sur son vélo.", None, "knee_up"),
+("Il franchit la ligne, trente et unième. En boitant.", "Il franchit la ligne, 31e. En boitant.", "race_finish"),
+("Dans la foule, Rico et sa bande éclatent de rire.", None, "laugh"),
+("Kiwan baisse la tête. Alors Papi Figue s'approche, et lui dit doucement :", "Kiwan baisse la tête. Alors Papi Figue s'approche, et lui dit doucement :", "fig_approach"),
+("Aujourd'hui, tu as perdu une course. Pas ta place.", "« Aujourd'hui, tu as perdu une course. Pas ta place. »", "fig_wisdom"),
+("Mais sur internet, la vidéo de sa chute commence déjà à tourner. Suite dans l'épisode sept !", "Mais sur internet, la vidéo de sa chute commence déjà à tourner. Suite dans l'épisode 7 !", "teaser"),
+]
+PARTS[6] = [(a, b or a, c) for a, b, c in EP6]

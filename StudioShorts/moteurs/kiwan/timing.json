@@ -569,5 +569,129 @@
     "end": 76.17403628117913
    }
   ]
+ },
+ "6": {
+  "total": 81.13190476190478,
+  "sents": [
+   {
+    "cap": "300 coureurs. Une seule ligne d'arrivée. Et un petit kiwi qui n'a jamais couru de sa vie.",
+    "scene": "race_hook",
+    "start": 0.15,
+    "speech": 5.632585034013606,
+    "end": 6.152585034013606
+   },
+   {
+    "cap": "3 semaines plus tôt, Papi Figue lui a tendu un dossard. Le numéro 47.",
+    "scene": "dossard",
+    "start": 6.152585034013606,
+    "speech": 4.388684807256236,
+    "end": 10.761269841269842
+   },
+   {
+    "cap": "Depuis, Kiwan s'entraîne tous les matins, sur le vélo fait maison de Lila.",
+    "scene": "new_bike_kiwi",
+    "start": 10.761269841269842,
+    "speech": 4.398820861678004,
+    "end": 15.380090702947847
+   },
+   {
+    "cap": "Le jour de la course de Fruitville est arrivé. PAN ! Le départ est donné.",
+    "scene": "race_start",
+    "start": 15.380090702947847,
+    "speech": 5.4655328798185945,
+    "end": 21.06562358276644
+   },
+   {
+    "cap": "Kiwan se lance dans le peloton. Ça roule vite. Très vite.",
+    "scene": "peloton_go",
+    "start": 21.06562358276644,
+    "speech": 3.6672562358276646,
+    "end": 24.952879818594106
+   },
+   {
+    "cap": "Mais l'équipe de Rico l'a repéré. Devant, derrière, sur les côtés : ils l'enferment.",
+    "scene": "boxed",
+    "start": 24.952879818594106,
+    "speech": 6.1315192743764175,
+    "end": 31.304399092970524
+   },
+   {
+    "cap": "Kiwan veut sortir. Impossible. Un mur de vélos tout autour de lui.",
+    "scene": "boxed",
+    "start": 31.304399092970524,
+    "speech": 4.8231292517006805,
+    "end": 36.347528344671204
+   },
+   {
+    "cap": "Rico se retourne et ricane : « Tu restes là, Kiwi-poilu. »",
+    "scene": "rico_sneer",
+    "start": 36.347528344671204,
+    "speech": 3.87750566893424,
+    "end": 40.445034013605444
+   },
+   {
+    "cap": "À 2 kilomètres de l'arrivée, enfin, une ouverture ! Kiwan accélère.",
+    "scene": "km2",
+    "start": 40.445034013605444,
+    "speech": 4.4904988662131515,
+    "end": 45.155532879818594
+   },
+   {
+    "cap": "Mais Pastek arrive à sa hauteur. Et d'un coup d'épaule, il le pousse.",
+    "scene": "pastek_push",
+    "start": 45.155532879818594,
+    "speech": 4.053764172335601,
+    "end": 49.4292970521542
+   },
+   {
+    "cap": "Kiwan perd l'équilibre. Il tombe lourdement sur le bitume.",
+    "scene": "crash",
+    "start": 49.4292970521542,
+    "speech": 5.157233560090703,
+    "end": 54.8065306122449
+   },
+   {
+    "cap": "Son genou saigne. Mais il se relève, et remonte sur son vélo.",
+    "scene": "knee_up",
+    "start": 54.8065306122449,
+    "speech": 4.901836734693878,
+    "end": 59.92836734693878
+   },
+   {
+    "cap": "Il franchit la ligne, 31e. En boitant.",
+    "scene": "race_finish",
+    "start": 59.92836734693878,
+    "speech": 3.440907029478458,
+    "end": 63.58927437641724
+   },
+   {
+    "cap": "Dans la foule, Rico et sa bande éclatent de rire.",
+    "scene": "laugh",
+    "start": 63.58927437641724,
+    "speech": 4.299410430839003,
+    "end": 68.10868480725624
+   },
+   {
+    "cap": "Kiwan baisse la tête. Alors Papi Figue s'approche, et lui dit doucement :",
+    "scene": "fig_approach",
+    "start": 68.10868480725624,
+    "speech": 3.609501133786848,
+    "end": 71.93818594104309
+   },
+   {
+    "cap": "« Aujourd'hui, tu as perdu une course. Pas ta place. »",
+    "scene": "fig_wisdom",
+    "start": 71.93818594104309,
+    "speech": 2.648072562358277,
+    "end": 74.80625850340137
+   },
+   {
+    "cap": "Mais sur internet, la vidéo de sa chute commence déjà à tourner. Suite dans l'épisode 7 !",
+    "scene": "teaser",
+    "start": 74.80625850340137,
+    "speech": 4.905646258503402,
+    "end": 81.13190476190478
+   }
+  ]
  }
 }

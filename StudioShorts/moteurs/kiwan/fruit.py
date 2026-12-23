@@ -1257,6 +1257,132 @@ def dossard(ctx, t, d, part):
     ctx.set_font_size(230); e = te(ctx, '47'); ctx.move_to(-e.x_advance / 2, 140); src(ctx, '#111'); ctx.show_text('47')
     ctx.restore()
 
+# ------------------------------------------------------------------ episode 6
+def banner(ctx, txt, col='#e53935'):
+    ctx.rectangle(60, 520, 20, 660); ctx.rectangle(1000, 520, 20, 660); src(ctx, '#eeeeee'); ctx.fill()
+    rrect(ctx, 60, 500, 960, 110, 10); src(ctx, col); ctx.fill()
+    ctx.select_font_face('Anton'); ctx.set_font_size(80); e = te(ctx, txt)
+    ctx.move_to(540 - e.x_advance / 2, 585); src(ctx, '#ffffff'); ctx.show_text(txt)
+
+def crowd(ctx, t, y=1000, n=9):
+    for i in range(n):
+        x = 60 + i * (960 / max(n - 1, 1)); bob = 8 * math.sin(t * 7 + i)
+        col = ['#ff6b5a', '#ffb14a', '#8a6ad0', '#fff27a'][i % 4]
+        ctx.arc(x, y + bob, 46, 0, 2 * math.pi); src(ctx, col, 0.85); ctx.fill()
+
+def num_bib(ctx, x, y, s=1.0):
+    rrect(ctx, x - 50 * s, y - 34 * s, 100 * s, 68 * s, 8 * s); src(ctx, '#ffffff'); ctx.fill()
+    ctx.select_font_face('Anton'); ctx.set_font_size(52 * s); e = te(ctx, '47')
+    ctx.move_to(x - e.x_advance / 2, y + 18 * s); src(ctx, '#111'); ctx.show_text('47')
+
+def race_hook(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.12, cy=1000)
+    day_bg(ctx); banner(ctx, 'COURSE DE FRUITVILLE')
+    for i, (who, x, y, s) in enumerate((('melon', 180, GY - 110, 0.55), ('rico', 520, GY - 130, 0.6), ('banana', 860, GY - 110, 0.55))):
+        rider(ctx, who, x, y, s, 0, pedal=False)
+    rider(ctx, 'kiwi', 540, GY + 90, 0.85, 0, pedal=False, mouth_k='o', sweat=True, look=(0, -0.2))
+    num_bib(ctx, 540, GY - 40, 0.9)
+
+def race_start(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=1000)
+    day_bg(ctx); banner(ctx, 'DÉPART')
+    crowd(ctx, t, 1120)
+    go = t > d * 0.45
+    x = 540 + (300 * ease((t - d * 0.45) / (d * 0.55)) if go else 0)
+    rider(ctx, 'rico', x + 200, GY - 40, 0.6, t if go else 0, pedal=go)
+    rider(ctx, 'kiwi', x - 200, GY + 60, 0.7, t if go else 0, pedal=go, mouth_k='smirk', mood='mean', look=(0.5, 0))
+    if go:
+        k = clamp01((t - d * 0.45) / 0.5)
+        ctx.select_font_face('Anton'); ctx.set_font_size(200 * (0.6 + 0.4 * k)); e = te(ctx, 'PAN !')
+        ctx.move_to(540 - e.x_advance / 2, 420); ctx.text_path('PAN !')
+        ctx.set_line_width(14); src(ctx, '#000', 1 - k * 0.5); ctx.stroke_preserve(); src(ctx, '#ffd36b', 1 - k * 0.5); ctx.fill()
+
+def peloton_go(ctx, t, d, part):
+    day_bg(ctx); trees(ctx, t, 400); road_lines(ctx, t, 1100)
+    for i, (who, x, y, s) in enumerate((('melon', 860, GY - 120, 0.5), ('banana', 260, GY - 110, 0.5), ('rico', 600, GY - 140, 0.5),
+                                        ('melon', 160, GY + 40, 0.6), ('banana', 900, GY + 60, 0.6))):
+        rider(ctx, who, x + 10 * math.sin(t * 3 + i), y, s, t + i)
+    rider(ctx, 'kiwi', 540, GY + 90, 0.75, t, mouth_k='o', sweat=True, look=(0.5, 0))
+    for i in range(6):
+        y = 700 + i * 90; off = (t * 1400 + i * 170) % 1300
+        ctx.rectangle(W - off, y, 120, 6); src(ctx, '#ffffff', 0.5); ctx.fill()
+
+def _boxed(ctx, t, d, sneer=False):
+    cam(ctx, t, d, 1.08, 1.18, cy=1050)
+    day_bg(ctx); trees(ctx, t, 300); road_lines(ctx, t, 900)
+    jig = 18 * math.sin(t * 5)
+    rider(ctx, 'rico', 560, GY - 160, 0.62, t, mouth_k='laugh' if sneer else 'smirk')
+    rider(ctx, 'melon', 230 + jig, GY + 60, 0.62, t)
+    rider(ctx, 'banana', 870 - jig, GY + 60, 0.62, t)
+    rider(ctx, 'kiwi', 550, GY + 120, 0.7, t, mood='sad', mouth_k='o', sweat=True, look=(-0.4 + 0.8 * math.sin(t * 2) * 0.5, -0.2))
+    ctx.save(); ctx.arc(550, GY + 30, 330, 0, 2 * math.pi); ctx.set_line_width(10); ctx.set_dash([30, 22]); src(ctx, '#e53935', 0.8); ctx.stroke(); ctx.restore()
+    if sneer and t > 0.4:
+        bubble(ctx, 540, 720, 640, 140, 'TU RESTES LÀ !', 64, tail=(0, 1))
+    elif not sneer:
+        tag(ctx, 540, 720, 'ENFERMÉ', col='#e53935', k=ease((t - 0.3) / 0.25))
+
+def boxed(ctx, t, d, part): _boxed(ctx, t, d)
+def rico_sneer(ctx, t, d, part): _boxed(ctx, t, d, sneer=True)
+
+def km_panel(ctx, x, y, txt):
+    ctx.rectangle(x - 8, y, 16, 260); src(ctx, '#888'); ctx.fill()
+    rrect(ctx, x - 130, y - 140, 260, 160, 16); src(ctx, '#ffffff'); ctx.fill_preserve(); ctx.set_line_width(10); src(ctx, '#e53935'); ctx.stroke()
+    ctx.select_font_face('Anton'); ctx.set_font_size(110); e = te(ctx, txt)
+    ctx.move_to(x - e.x_advance / 2, y - 18); src(ctx, '#111'); ctx.show_text(txt)
+
+def km2(ctx, t, d, part):
+    day_bg(ctx, 'sunset'); trees(ctx, t, 300); road_lines(ctx, t, 1200)
+    km_panel(ctx, 880 - 500 * (t / d), 760, '2 KM')
+    rider(ctx, 'melon', 300, GY - 90, 0.55, t)
+    rider(ctx, 'rico', 650, GY - 110, 0.55, t)
+    k = ease(t / d)
+    rider(ctx, 'kiwi', 300 + 320 * k, GY + 90, 0.75, t * 1.4, mood='mean', mouth_k='smirk', look=(0.6, 0))
+
+def pastek_push(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.15, cy=1050)
+    day_bg(ctx, 'sunset'); trees(ctx, t, 300); road_lines(ctx, t, 1200)
+    hit = clamp01((t - d * 0.5) / 0.25)
+    rider(ctx, 'melon', 380 + 90 * math.sin(hit * math.pi), GY - 10, 0.72, t)
+    ctx.save(); ctx.translate(700, GY + 90); ctx.rotate(0.35 * hit); ctx.translate(-700, -(GY + 90))
+    rider(ctx, 'kiwi', 700, GY + 90, 0.72, t, mouth_k='o', sweat=True, look=(-0.6, 0))
+    ctx.restore()
+    if hit > 0.3:
+        ctx.select_font_face('Anton'); ctx.set_font_size(150); e = te(ctx, 'BAM !')
+        ctx.move_to(560 - e.x_advance / 2, 640); ctx.text_path('BAM !')
+        ctx.set_line_width(14); src(ctx, '#000'); ctx.stroke_preserve(); src(ctx, '#ff5a3a'); ctx.fill()
+
+def knee_up(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.15, cy=1000)
+    day_bg(ctx, 'sunset')
+    ctx.rectangle(0, GY - 20, W, H); src(ctx, '#55565c'); ctx.fill()
+    bike(ctx, 820, GY - 40, 0.6, t, spin=False, col='#2aa05a', rusty=False)
+    up = ease((t - d * 0.3) / (d * 0.6))
+    y = 1060 - 80 * up
+    kiwi(ctx, 420, y, 0.95, t, mood='sad', mouth_k='sad' if up < 0.5 else 'smirk', sweat=True, look=(0.5, 0.3 - 0.5 * up))
+    ctx.save(); ctx.translate(480, y + 150); ctx.scale(1, 0.7); ctx.arc(0, 0, 26, 0, 2 * math.pi); ctx.restore()
+    src(ctx, '#c62828'); ctx.fill()
+    bandage(ctx, 330, y - 60, 1.0, 0.4)
+
+def race_finish(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=1000)
+    day_bg(ctx, 'sunset'); banner(ctx, 'ARRIVÉE')
+    crowd(ctx, t, 1110, 7)
+    x = 200 + 300 * ease(t / d)
+    bike(ctx, x + 160, GY - 40, 0.6, t * 0.3, col='#2aa05a', rusty=False)
+    kiwi(ctx, x, GY - 200 + 10 * abs(math.sin(t * 4)), 0.75, t, mood='sad', mouth_k='sad', sweat=True, look=(0.5, 0.2))
+    tag(ctx, 540, 740, '31e', col='#ffffff', k=ease((t - 0.4) / 0.25))
+
+def fig_wisdom(ctx, t, d, part):
+    cam(ctx, t, d, 1.1, 1.22, cy=920)
+    ctx.set_source(lin(0, 0, 0, H, [(0, '#ffcf7a', 1), (1, '#b97a3a', 1)])); ctx.paint()
+    fig(ctx, 400, 1000, 1.3, t)
+    kiwi(ctx, 820, 1080, 0.7, t, mood='sad', mouth_k='smile' if t > d * 0.55 else 'sad', look=(-0.6, -0.2))
+    bandage(ctx, 760, 1010, 0.8, 0.4)
+    if part < 0: return
+    cur = 'TU AS PERDU UNE COURSE.' if t < d * 0.55 else 'PAS TA PLACE.'
+    bubble(ctx, 520, 600, 760, 140, cur, 58, tail=(-1, 1))
+
+def fig_approach(ctx, t, d, part): fig_wisdom(ctx, t, d, -1)
 
 SCENES = {k: v for k, v in globals().items() if k in (
     'hook kiwan_intro old_bike club_arrive rico_intro gang mock laugh puddle ride_start climb alone finish_mock '
@@ -1264,9 +1390,10 @@ SCENES = {k: v for k, v in globals().items() if k in (
     'comments room_hide closet days door_knock fig_door fig_talk fig_mystery fig_photo old_photo old_photo_zoom kiwi_shock '
     'fig_sad fig_hand fig_rule dust_blow handshake mission pliers_shadow club_return rico_return climb_hold summit descent '
     'brake_fail turn crash scratched lila_intro cable_closeup lila_warn kiwi_fists '
-    'alarm_5am pepin_start ten_climbs pepin_climb_a pepin_climb_b pepin_climb_c sick fig_bottle pepin_top lila_build new_bike new_bike_kiwi dossard').split()}
-TITLES = {1: ('LE PETIT KIWI', 'QUE TOUT LE MONDE MOQUAIT'), 2: ('KIWI-POILU', 'LA VIDÉO QUI A TOUT CHANGÉ'), 3: ('PAPI FIGUE', 'LE SECRET DU VIEUX CHAMPION'), 4: ('LE CÂBLE COUPÉ', 'CE N\'ÉTAIT PAS UN ACCIDENT'), 5: ('5 H DU MATIN', 'DIX MONTÉES DU COL')}
+    'alarm_5am pepin_start ten_climbs pepin_climb_a pepin_climb_b pepin_climb_c sick fig_bottle pepin_top lila_build new_bike new_bike_kiwi dossard '
+    'race_hook race_start peloton_go boxed rico_sneer km2 pastek_push knee_up race_finish fig_wisdom fig_approach').split()}
+TITLES = {1: ('LE PETIT KIWI', 'QUE TOUT LE MONDE MOQUAIT'), 2: ('KIWI-POILU', 'LA VIDÉO QUI A TOUT CHANGÉ'), 3: ('PAPI FIGUE', 'LE SECRET DU VIEUX CHAMPION'), 4: ('LE CÂBLE COUPÉ', 'CE N\'ÉTAIT PAS UN ACCIDENT'), 5: ('5 H DU MATIN', 'DIX MONTÉES DU COL'), 6: ('LA COURSE DE FRUITVILLE', 'SA PREMIÈRE COURSE')}
 HL = {'KIWI', 'KIWI.', 'KIWAN.', 'KIWAN', 'CHAMPION', 'MONDE.', 'RICO.', 'RICO', 'BANANO', 'PASTEK.', 'BOUE.', 'DERNIER.',
-      'SEUL.', 'KIWI-POILU.', 'ARC-EN-CIEL.', 'ARRÊTER.', 'TRÉSOR', '10 000', 'DÉCHETTERIE', 'RIRE.', 'TRAC.', 'FILMÉE.', 'VUE.', 'BANANO', 'FILMÉ.', 'LARMES', 'POILU,', 'POILU.', '1 000', '10 000.', '50 000.', 'LYCÉE,', 'PLEURER.', 'COMMENTAIRES', 'CHAMBRE.', 'PERSONNE.', 'PORTE.', 'CHAMPIONS.', 'RELEVÉ.', 'VIOLET,', 'TOC.', 'SECRET.', 'PODIUM.', 'ARC-EN-CIEL.', 'MONDE ?', 'CONDITION.', 'JAMAIS.', 'ABANDONNER', 'SOURIT,', 'J\'ACCEPTE.', 'SALE', 'COUP.', 'FREINS.', 'RIEN.', 'VITE.', 'RAVIN.', 'VIVANT.', 'LILA.', 'COUPÉ', 'NET.', 'ACCIDENT,', 'ARRÊTES.', 'NOM.', 'CÂBLE', 'SAMEDI', 'PEUR.', 'NOIRE.', 'RÉVEIL', 'PÉPIN,', 'CHRONO', 'MONTÉES', 'MOINS.', 'BRÛLENT', 'VENTRE', 'VOMIT', 'GOURDE.', 'JAMAIS.', 'DIXIÈME', 'FAIT !', 'SURPRISE.', 'RÉCUP.', 'AMOUR.', 'VRAI', 'DOSSARD.', 'FRUITVILLE,', 'PRÊT ?'}
+      'SEUL.', 'KIWI-POILU.', 'ARC-EN-CIEL.', 'ARRÊTER.', 'TRÉSOR', '10 000', 'DÉCHETTERIE', 'RIRE.', 'TRAC.', 'FILMÉE.', 'VUE.', 'BANANO', 'FILMÉ.', 'LARMES', 'POILU,', 'POILU.', '1 000', '10 000.', '50 000.', 'LYCÉE,', 'PLEURER.', 'COMMENTAIRES', 'CHAMBRE.', 'PERSONNE.', 'PORTE.', 'CHAMPIONS.', 'RELEVÉ.', 'VIOLET,', 'TOC.', 'SECRET.', 'PODIUM.', 'ARC-EN-CIEL.', 'MONDE ?', 'CONDITION.', 'JAMAIS.', 'ABANDONNER', 'SOURIT,', 'J\'ACCEPTE.', 'SALE', 'COUP.', 'FREINS.', 'RIEN.', 'VITE.', 'RAVIN.', 'VIVANT.', 'LILA.', 'COUPÉ', 'NET.', 'ACCIDENT,', 'ARRÊTES.', 'NOM.', 'CÂBLE', 'SAMEDI', 'PEUR.', 'NOIRE.', 'RÉVEIL', 'PÉPIN,', 'CHRONO', 'MONTÉES', 'MOINS.', 'BRÛLENT', 'VENTRE', 'VOMIT', 'GOURDE.', 'JAMAIS.', 'DIXIÈME', 'FAIT !', 'SURPRISE.', 'RÉCUP.', 'AMOUR.', 'VRAI', 'DOSSARD.', 'FRUITVILLE,', 'PRÊT ?', '300', 'COUREURS.', 'PAN !', 'VITE.', 'ENFERMENT.', 'IMPOSSIBLE.', 'MUR', 'OUVERTURE !', 'PASTEK', 'POUSSE.', 'BITUME.', 'SAIGNE.', 'RELÈVE,', '31E.', 'RIRE.', 'COURSE.', 'PLACE.', 'VIDÉO', '47.'}
 FOCUS = {}
 ZS = {}
