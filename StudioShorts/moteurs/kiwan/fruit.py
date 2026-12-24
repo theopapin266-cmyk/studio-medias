@@ -1384,6 +1384,206 @@ def fig_wisdom(ctx, t, d, part):
 
 def fig_approach(ctx, t, d, part): fig_wisdom(ctx, t, d, -1)
 
+# ------------------------------------------------------------------ episode 7
+def parent_kiwi(ctx, x, y, s=1.0, t=0, who='mom', mouth_k='sad', mood='sad', look=(0.2, 0), arm=0.0):
+    kiwi(ctx, x, y, s, t, mood=mood, mouth_k=mouth_k, helmet=False, look=look, arm=arm)
+    ex, ey, r = x + 8 * s, y - 15 * s, 30 * s
+    if who == 'dad':
+        ctx.set_line_width(7 * s); src(ctx, '#222')
+        for sx in (-1, 1):
+            ctx.arc(ex + sx * r * 1.15, ey, r * 1.25, 0, 2 * math.pi); ctx.new_sub_path()
+        ctx.stroke()
+        ctx.move_to(ex - r * 0.1, ey); ctx.line_to(ex + r * 0.1, ey); ctx.stroke()
+        ctx.move_to(x, y + 100 * s); ctx.line_to(x - 22 * s, y + 130 * s); ctx.line_to(x, y + 200 * s); ctx.line_to(x + 22 * s, y + 130 * s); ctx.close_path()
+        src(ctx, '#2a5aa8'); ctx.fill()
+    else:
+        for sx in (-1, 1):
+            ctx.save(); ctx.translate(x + 20 * s + sx * 40 * s, y - 150 * s); ctx.rotate(sx * 0.4); ctx.scale(1, 0.6)
+            ctx.arc(0, 0, 38 * s, 0, 2 * math.pi); ctx.restore(); src(ctx, '#e85a8a'); ctx.fill()
+        ctx.arc(x + 20 * s, y - 150 * s, 16 * s, 0, 2 * math.pi); src(ctx, '#c23a6a'); ctx.fill()
+        for k in range(9):
+            a = math.pi * (0.25 + 0.5 * k / 8)
+            ctx.arc(x + 95 * s * math.cos(a), y + 30 * s + 75 * s * math.sin(a), 7 * s, 0, 2 * math.pi); src(ctx, '#f4f4f4'); ctx.fill()
+
+def melon_coach(ctx, x, y, s=1.0, t=0, mouth_k='smile', blow=False, arm=0.0, mood='normal', look=(0.2, 0)):
+    ctx.new_path()
+    limbs(ctx, x, y + 70 * s, s * 1.2, '#4a5a2a', arm, 0, True, t)
+    ctx.arc(x, y, 150 * s, 0, 2 * math.pi)
+    ctx.set_source(rad(x - 50 * s, y - 50 * s, 10 * s, 200 * s, [(0, '#f2e2a8', 1), (0.7, '#d8bd72', 1), (1, '#a88a42', 1)])); ctx.fill_preserve()
+    ctx.save(); ctx.clip(); ctx.set_line_width(3 * s); src(ctx, '#f8f0d0', 0.75)
+    for k in range(-7, 8):
+        ctx.move_to(x + k * 38 * s - 160 * s, y - 160 * s); ctx.curve_to(x + k * 38 * s, y - 40 * s, x + k * 38 * s + 20 * s, y + 40 * s, x + k * 38 * s + 160 * s, y + 160 * s)
+        ctx.move_to(x + k * 38 * s + 160 * s, y - 160 * s); ctx.curve_to(x + k * 38 * s, y - 40 * s, x + k * 38 * s - 20 * s, y + 40 * s, x + k * 38 * s - 160 * s, y + 160 * s)
+    ctx.stroke(); ctx.restore()
+    eyes(ctx, x + 6 * s, y - 25 * s, 26 * s, look, '#4a6a2a', mood)
+    # cap
+    ctx.save(); ctx.translate(x, y - 115 * s); ctx.scale(1, 0.55)
+    ctx.arc(0, 0, 105 * s, math.pi, 2 * math.pi); ctx.close_path(); ctx.restore(); src(ctx, '#c0392b'); ctx.fill()
+    rrect(ctx, x + 20 * s, y - 125 * s, 130 * s, 20 * s, 9 * s); src(ctx, '#8a2318'); ctx.fill()
+    if blow:
+        mouth(ctx, x + 6 * s, y + 45 * s, 40 * s, 'o')
+        rrect(ctx, x + 6 * s, y + 32 * s, 70 * s, 28 * s, 10 * s); src(ctx, '#c8ccd4'); ctx.fill()
+        ctx.arc(x + 70 * s, y + 46 * s, 20 * s, 0, 2 * math.pi); ctx.fill()
+        ctx.move_to(x - 60 * s, y + 100 * s); ctx.curve_to(x - 30 * s, y + 70 * s, x - 10 * s, y + 55 * s, x + 8 * s, y + 46 * s)
+        ctx.set_line_width(4 * s); src(ctx, '#e53935'); ctx.stroke()
+    else:
+        mouth(ctx, x + 6 * s, y + 45 * s, 55 * s, mouth_k)
+        ctx.move_to(x - 70 * s, y + 95 * s); ctx.curve_to(x - 30 * s, y + 140 * s, x + 30 * s, y + 140 * s, x + 70 * s, y + 95 * s)
+        ctx.set_line_width(4 * s); src(ctx, '#e53935'); ctx.stroke()
+        rrect(ctx, x - 25 * s, y + 125 * s, 55 * s, 24 * s, 9 * s); src(ctx, '#c8ccd4'); ctx.fill()
+
+def office_bg(ctx):
+    ctx.set_source(lin(0, 0, 0, GY, [(0, '#cfe0c8', 1), (1, '#a9c2a0', 1)])); ctx.paint()
+    rrect(ctx, 620, 380, 340, 300, 8); src(ctx, '#bfe6ff'); ctx.fill()
+    ctx.rectangle(620, 380, 340, 300); ctx.set_line_width(16); src(ctx, '#f4f4f4'); ctx.stroke()
+    ctx.rectangle(784, 380, 12, 300); src(ctx, '#f4f4f4'); ctx.fill()
+    ctx.rectangle(90, 560, 400, 18); src(ctx, '#6b4a33'); ctx.fill()
+    for i, x in enumerate((140, 250, 370)):
+        h = 70 + 20 * (i % 2)
+        ctx.rectangle(x - 12, 560 - 30, 24, 30); src(ctx, '#d4af37'); ctx.fill()
+        ctx.move_to(x - 40, 560 - 30 - h); ctx.curve_to(x - 40, 560 - 30, x + 40, 560 - 30, x + 40, 560 - 30 - h); ctx.close_path(); ctx.fill()
+    ctx.rectangle(0, GY, W, H - GY); ctx.set_source(lin(0, GY, 0, H, [(0, '#8a6a4a', 1), (1, '#5a4030', 1)])); ctx.fill()
+
+def desk(ctx, y=1080):
+    rrect(ctx, 60, y, 960, 60, 10); src(ctx, '#7a4a2a'); ctx.fill()
+    ctx.rectangle(100, y + 60, 880, H); src(ctx, '#5a3420'); ctx.fill()
+
+def notif_flood(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.12, cy=960)
+    day_bg(ctx, 'night')
+    n = int(412 * ease(t / (d * 0.85)))
+    msgs = ['TROP NUL 😂', 'IL EST TOMBÉ TOUT SEUL', 'KIWI-POILU 🤣', 'ARRÊTE LE VÉLO', 'MDR LA CHUTE', 'RENTRE CHEZ TOI']
+    def scr(c, x0, y0, w, h, tt):
+        c.rectangle(x0, y0, w, h); c.set_source(lin(0, y0, 0, y0 + h, [(0, '#1a2a4a', 1), (1, '#0a0f1e', 1)])); c.fill()
+        c.select_font_face('Anton'); c.set_font_size(110); src(c, '#ffffff'); tx = '18:47'; e = te(c, tx)
+        c.move_to(x0 + w / 2 - e.x_advance / 2, y0 + 200); c.show_text(tx)
+        k = int(tt * 3)
+        for j in range(4):
+            idx = (k - j) % len(msgs); yy = y0 + 260 + j * 125
+            if k - j < 0: continue
+            rrect(c, x0 + 20, yy, w - 40, 105, 22); src(c, '#ffffff', 0.9 - j * 0.15); c.fill()
+            c.select_font_face('DejaVu Sans', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(26); src(c, '#111')
+            c.move_to(x0 + 45, yy + 42); c.show_text('Nouveau commentaire')
+            c.select_font_face('DejaVu Sans'); c.set_font_size(26); src(c, '#444')
+            c.move_to(x0 + 45, yy + 82); c.show_text(''.join(ch for ch in msgs[idx] if ord(ch) < 0x2000))
+    phone(ctx, 540, 990, 470, 800, t, scr, tilt=0.04 * math.sin(t * 2))
+    ctx.select_font_face('Anton'); ctx.set_font_size(90); txt = str(n); e = te(ctx, txt)
+    r = max(85, e.x_advance / 2 + 40)
+    ctx.arc(760, 600, r, 0, 2 * math.pi); src(ctx, '#ff2b2b'); ctx.fill()
+    ctx.move_to(760 - e.x_advance / 2, 632); src(ctx, '#ffffff'); ctx.show_text(txt)
+
+def kitchen_bg(ctx):
+    home_bg(ctx)
+    rrect(ctx, 640, 420, 300, 300, 8); src(ctx, '#0a1028'); ctx.fill()
+    ctx.rectangle(640, 420, 300, 300); ctx.set_line_width(14); src(ctx, '#3a2618'); ctx.stroke()
+    ctx.arc(860, 500, 34, 0, 2 * math.pi); src(ctx, '#eef2ff'); ctx.fill()
+
+def table(ctx, y=1120):
+    rrect(ctx, 60, y, 960, 50, 12); src(ctx, '#c9a06a'); ctx.fill()
+    ctx.rectangle(120, y + 50, 26, 400); ctx.rectangle(934, y + 50, 26, 400); src(ctx, '#8a6a42'); ctx.fill()
+
+def parents_worry(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=1000)
+    kitchen_bg(ctx)
+    parent_kiwi(ctx, 200, 880, 0.85, t, 'dad', look=(0.6, 0.3))
+    parent_kiwi(ctx, 880, 880, 0.85, t, 'mom', look=(-0.6, 0.3))
+    kiwi(ctx, 540, 1010, 0.6, t, mood='sad', mouth_k='sad', helmet=False, legs=False, look=(0, 0.9), blink=(t % 3.0) < 0.15)
+    table(ctx)
+    ctx.save(); ctx.translate(540, 1112); ctx.scale(1, 0.3); ctx.arc(0, 0, 110, 0, 2 * math.pi); ctx.restore(); src(ctx, '#f4f4f4'); ctx.fill()
+    ctx.save(); ctx.translate(540, 1105); ctx.scale(1, 0.3); ctx.arc(0, 0, 70, 0, 2 * math.pi); ctx.restore(); src(ctx, '#e0a050'); ctx.fill()
+    for i, x in enumerate((330, 750)):
+        p = (t * 0.8 + i * 0.5) % 1
+        ctx.select_font_face('Anton'); ctx.set_font_size(110)
+        ctx.move_to(x, 640 - p * 120); src(ctx, '#ffd36b', math.sin(p * math.pi)); ctx.show_text('?')
+
+def lila_find(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.12, cy=1000)
+    garage_bg(ctx)
+    bike(ctx, 250, GY - 70, 0.6, t, spin=False, col='#2aa05a', rusty=False)
+    kiwi(ctx, 330, 1100, 0.55, t, mood='sad', mouth_k='sad', helmet=False, legs=False, look=(0, 0.8), tear=(t * 0.6) % 1)
+    x = 1000 - 220 * ease(t / (d * 0.6))
+    strawberry(ctx, x, 960, 1.0, t, mood='sad', mouth_k='o', wrench=True)
+
+def lila_talk(ctx, t, d, part):
+    cam(ctx, t, d, 1.08, 1.2, cy=950)
+    garage_bg(ctx)
+    strawberry(ctx, 360, 980, 1.15, t, mouth_k='smile', arm=0.25, wrench=False)
+    kiwi(ctx, 800, 1050, 0.7, t, mood='sad', mouth_k='sad' if t < d * 0.5 else 'o', helmet=False, look=(-0.6, -0.2))
+    cur = "TU N'ES PAS TOUT SEUL." if t < d * 0.45 else 'PARLES-EN AUX ADULTES.'
+    if t > 0.3: bubble(ctx, 460, 640, 700, 140, cur, 54, tail=(-1, 1))
+
+def family_talk(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.12, cy=980)
+    kitchen_bg(ctx)
+    talk = 'o' if int(t * 6) % 2 else 'sad'
+    parent_kiwi(ctx, 200, 900, 0.85, t, 'dad', mouth_k='sad', mood='normal', look=(0.6, 0.2))
+    parent_kiwi(ctx, 880, 900, 0.85, t, 'mom', mouth_k='sad', mood='normal', look=(-0.6, 0.2))
+    kiwi(ctx, 540, 990, 0.65, t, mood='sad', mouth_k=talk if t > d * 0.35 else 'sad', helmet=False, legs=False, look=(0, 0.1))
+    table(ctx)
+    icons = [(0.40, 'VIDÉO'), (0.55, 'MOQUERIES'), (0.70, 'COMMENTAIRES'), (0.85, 'CHUTE')]
+    for i, (f, txt) in enumerate(icons):
+        k = ease((t - d * f) / 0.25)
+        if k > 0: tag(ctx, [300, 780, 330, 760][i], [520, 560, 660, 700][i] - 30 * k, txt, col='#ffffff', k=k * 0.85)
+
+def family_hug(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.18, cy=950)
+    kitchen_bg(ctx)
+    ctx.set_source(rad(540, 950, 50, 600, [(0, '#ffd890', 0.4), (1, '#ffd890', 0)])); ctx.paint()
+    parent_kiwi(ctx, 800, 980, 0.8, t, 'dad', mouth_k='smile', mood='normal', look=(-0.6, 0))
+    parent_kiwi(ctx, 420, 960, 1.05, t, 'mom', mouth_k='smile', mood='normal', look=(0.5, 0.3), arm=0.5)
+    kiwi(ctx, 560, 1110, 0.6, t, mood='sad', mouth_k='smile', helmet=False, legs=False, look=(-0.3, -0.4), tear=(t * 0.5) % 1)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_width(14); src(ctx, '#4a3424')
+    ctx.move_to(520, 1060); ctx.curve_to(600, 1050, 680, 1080, 690, 1140); ctx.stroke()
+    for k in range(6):
+        ph = (t * 0.7 + k / 6) % 1
+        ctx.save(); ctx.translate(250 + (k * 137) % 600, 1000 - ph * 500); s = 1.3
+        ctx.move_to(0, 18 * s); ctx.curve_to(-36 * s, -6 * s, -24 * s, -36 * s, 0, -18 * s); ctx.curve_to(24 * s, -36 * s, 36 * s, -6 * s, 0, 18 * s)
+        src(ctx, '#ff5a7a', math.sin(ph * math.pi)); ctx.fill(); ctx.restore()
+    if t > 0.3: bubble(ctx, 540, 560, 900, 140, 'TU AS BIEN FAIT DE NOUS LE DIRE.', 50, tail=(-1, 1))
+
+def coach_intro(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=1000)
+    club_bg(ctx, t)
+    melon_coach(ctx, 700, 960, 1.0, t, mouth_k='smile')
+    x = 80 + 160 * ease(t / (d * 0.6))
+    parent_kiwi(ctx, x, 1010, 0.55, t, 'dad', mouth_k='smile', mood='normal', look=(0.6, 0))
+    kiwi(ctx, x + 160, 1080, 0.45, t, mood='normal', mouth_k='sad', helmet=False, look=(0.6, 0))
+    tag(ctx, 700, 590, 'COACH MELON', k=ease((t - d * 0.35) / 0.25))
+
+def coach_whistle(ctx, t, d, part):
+    cam(ctx, t, d, 1.08, 1.22, cy=900)
+    office_bg(ctx)
+    blow = d * 0.3 < t < d * 0.55
+    sh = 6 * math.sin(t * 60) if blow else 0
+    melon_coach(ctx, 540 + sh, 1010, 1.3, t, mouth_k='o', blow=blow, mood='mean' if t > d * 0.5 else 'normal')
+    desk(ctx, 1150)
+    if blow:
+        ctx.select_font_face('Anton'); ctx.set_font_size(120); e = te(ctx, 'TUUUT !')
+        ctx.move_to(540 - e.x_advance / 2, 740); ctx.text_path('TUUUT !')
+        ctx.set_line_width(14); src(ctx, '#000'); ctx.stroke_preserve(); src(ctx, '#ffd36b'); ctx.fill()
+    elif t >= d * 0.55:
+        bubble(ctx, 540, 650, 760, 140, 'RICO, DANS MON BUREAU !', 56, tail=(0, 1))
+
+def rico_office(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=1000)
+    office_bg(ctx)
+    ctx.rectangle(80, 640, 300, 540); src(ctx, '#6b4a33'); ctx.fill()
+    ctx.rectangle(100, 660, 260, 520); src(ctx, '#3a2618'); ctx.fill()
+    x = 230 + 300 * ease(t / (d * 0.7))
+    pineapple(ctx, x, 960 + 8 * abs(math.sin(t * 6)), 0.85, t, mouth_k='smirk', arm=-0.3)
+    melon_coach(ctx, 850, 1000, 0.8, t, mouth_k='sad', mood='mean', look=(-0.6, 0))
+    desk(ctx, 1150)
+
+def rico_deny(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.18, cy=950)
+    office_bg(ctx)
+    melon_coach(ctx, 820, 980, 0.8, t, mouth_k='sad', mood='mean', look=(-0.6, 0))
+    pineapple(ctx, 320, 960, 0.9, t, mouth_k='smirk' if t < d * 0.4 else 'smile', laugh=False, arm=0.1 * math.sin(t * 2))
+    desk(ctx, 1150)
+    phone(ctx, 700, 1110, 220, 130, t, lambda c, x0, y0, w, h, tt: mini_scene(c, x0, y0, w, h, tt), tilt=0)
+    if t > d * 0.4: bubble(ctx, 430, 600, 780, 140, "MOI ? J'AI RIEN FAIT, COACH.", 52, tail=(-1, 1))
+
+
 SCENES = {k: v for k, v in globals().items() if k in (
     'hook kiwan_intro old_bike club_arrive rico_intro gang mock laugh puddle ride_start climb alone finish_mock '
     'night_sad shadow_fig teaser phone_hook banana_filming phone_montage video_title views_counter school_hall school_mock '
@@ -1391,9 +1591,10 @@ SCENES = {k: v for k, v in globals().items() if k in (
     'fig_sad fig_hand fig_rule dust_blow handshake mission pliers_shadow club_return rico_return climb_hold summit descent '
     'brake_fail turn crash scratched lila_intro cable_closeup lila_warn kiwi_fists '
     'alarm_5am pepin_start ten_climbs pepin_climb_a pepin_climb_b pepin_climb_c sick fig_bottle pepin_top lila_build new_bike new_bike_kiwi dossard '
-    'race_hook race_start peloton_go boxed rico_sneer km2 pastek_push knee_up race_finish fig_wisdom fig_approach').split()}
-TITLES = {1: ('LE PETIT KIWI', 'QUE TOUT LE MONDE MOQUAIT'), 2: ('KIWI-POILU', 'LA VIDÉO QUI A TOUT CHANGÉ'), 3: ('PAPI FIGUE', 'LE SECRET DU VIEUX CHAMPION'), 4: ('LE CÂBLE COUPÉ', 'CE N\'ÉTAIT PAS UN ACCIDENT'), 5: ('5 H DU MATIN', 'DIX MONTÉES DU COL'), 6: ('LA COURSE DE FRUITVILLE', 'SA PREMIÈRE COURSE')}
+    'race_hook race_start peloton_go boxed rico_sneer km2 pastek_push knee_up race_finish fig_wisdom fig_approach '
+    'notif_flood parents_worry lila_find lila_talk family_talk family_hug coach_intro coach_whistle rico_office rico_deny').split()}
+TITLES = {1: ('LE PETIT KIWI', 'QUE TOUT LE MONDE MOQUAIT'), 2: ('KIWI-POILU', 'LA VIDÉO QUI A TOUT CHANGÉ'), 3: ('PAPI FIGUE', 'LE SECRET DU VIEUX CHAMPION'), 4: ('LE CÂBLE COUPÉ', 'CE N\'ÉTAIT PAS UN ACCIDENT'), 5: ('5 H DU MATIN', 'DIX MONTÉES DU COL'), 6: ('LA COURSE DE FRUITVILLE', 'SA PREMIÈRE COURSE'), 7: ('LES COMMENTAIRES', 'IL FAUT EN PARLER')}
 HL = {'KIWI', 'KIWI.', 'KIWAN.', 'KIWAN', 'CHAMPION', 'MONDE.', 'RICO.', 'RICO', 'BANANO', 'PASTEK.', 'BOUE.', 'DERNIER.',
-      'SEUL.', 'KIWI-POILU.', 'ARC-EN-CIEL.', 'ARRÊTER.', 'TRÉSOR', '10 000', 'DÉCHETTERIE', 'RIRE.', 'TRAC.', 'FILMÉE.', 'VUE.', 'BANANO', 'FILMÉ.', 'LARMES', 'POILU,', 'POILU.', '1 000', '10 000.', '50 000.', 'LYCÉE,', 'PLEURER.', 'COMMENTAIRES', 'CHAMBRE.', 'PERSONNE.', 'PORTE.', 'CHAMPIONS.', 'RELEVÉ.', 'VIOLET,', 'TOC.', 'SECRET.', 'PODIUM.', 'ARC-EN-CIEL.', 'MONDE ?', 'CONDITION.', 'JAMAIS.', 'ABANDONNER', 'SOURIT,', 'J\'ACCEPTE.', 'SALE', 'COUP.', 'FREINS.', 'RIEN.', 'VITE.', 'RAVIN.', 'VIVANT.', 'LILA.', 'COUPÉ', 'NET.', 'ACCIDENT,', 'ARRÊTES.', 'NOM.', 'CÂBLE', 'SAMEDI', 'PEUR.', 'NOIRE.', 'RÉVEIL', 'PÉPIN,', 'CHRONO', 'MONTÉES', 'MOINS.', 'BRÛLENT', 'VENTRE', 'VOMIT', 'GOURDE.', 'JAMAIS.', 'DIXIÈME', 'FAIT !', 'SURPRISE.', 'RÉCUP.', 'AMOUR.', 'VRAI', 'DOSSARD.', 'FRUITVILLE,', 'PRÊT ?', '300', 'COUREURS.', 'PAN !', 'VITE.', 'ENFERMENT.', 'IMPOSSIBLE.', 'MUR', 'OUVERTURE !', 'PASTEK', 'POUSSE.', 'BITUME.', 'SAIGNE.', 'RELÈVE,', '31E.', 'RIRE.', 'COURSE.', 'PLACE.', 'VIDÉO', '47.'}
+      'SEUL.', 'KIWI-POILU.', 'ARC-EN-CIEL.', 'ARRÊTER.', 'TRÉSOR', '10 000', 'DÉCHETTERIE', 'RIRE.', 'TRAC.', 'FILMÉE.', 'VUE.', 'BANANO', 'FILMÉ.', 'LARMES', 'POILU,', 'POILU.', '1 000', '10 000.', '50 000.', 'LYCÉE,', 'PLEURER.', 'COMMENTAIRES', 'CHAMBRE.', 'PERSONNE.', 'PORTE.', 'CHAMPIONS.', 'RELEVÉ.', 'VIOLET,', 'TOC.', 'SECRET.', 'PODIUM.', 'ARC-EN-CIEL.', 'MONDE ?', 'CONDITION.', 'JAMAIS.', 'ABANDONNER', 'SOURIT,', 'J\'ACCEPTE.', 'SALE', 'COUP.', 'FREINS.', 'RIEN.', 'VITE.', 'RAVIN.', 'VIVANT.', 'LILA.', 'COUPÉ', 'NET.', 'ACCIDENT,', 'ARRÊTES.', 'NOM.', 'CÂBLE', 'SAMEDI', 'PEUR.', 'NOIRE.', 'RÉVEIL', 'PÉPIN,', 'CHRONO', 'MONTÉES', 'MOINS.', 'BRÛLENT', 'VENTRE', 'VOMIT', 'GOURDE.', 'JAMAIS.', 'DIXIÈME', 'FAIT !', 'SURPRISE.', 'RÉCUP.', 'AMOUR.', 'VRAI', 'DOSSARD.', 'FRUITVILLE,', 'PRÊT ?', '300', 'COUREURS.', 'PAN !', 'VITE.', 'ENFERMENT.', 'IMPOSSIBLE.', 'MUR', 'OUVERTURE !', 'PASTEK', 'POUSSE.', 'BITUME.', 'SAIGNE.', 'RELÈVE,', '31E.', 'RIRE.', 'COURSE.', 'PLACE.', 'VIDÉO', '47.', '412', 'COMMENTAIRES.', 'GENTIL.', 'PARENTS', 'ADULTES.', 'SEUL.', 'DIRE.', 'MELON,', 'MELON', 'BUREAU.', 'COACH.', 'SOURIT.', 'MENT.', 'PROUVER', 'LYCÉE.', 'POING.', 'VÉLO.', 'ROUGES.', 'PAPI', 'FIGUE'}
 FOCUS = {}
 ZS = {}

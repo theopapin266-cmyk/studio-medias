@@ -116,3 +116,24 @@ EP6 = [
 ("Mais sur internet, la vidéo de sa chute commence déjà à tourner. Suite dans l'épisode sept !", "Mais sur internet, la vidéo de sa chute commence déjà à tourner. Suite dans l'épisode 7 !", "teaser"),
 ]
 PARTS[6] = [(a, b or a, c) for a, b, c in EP6]
+
+EP7 = [
+("Quatre cent douze commentaires. Et pas un seul gentil.", "412 commentaires. Et pas un seul gentil.", "notif_flood"),
+("La dernière fois, Pastek a fait tomber Kiwan à deux kilomètres de l'arrivée.", "La dernière fois, Pastek a fait tomber Kiwan à 2 kilomètres de l'arrivée.", "pastek_push"),
+("Et Banano a tout filmé. La chute, le genou en sang, les rires.", None, "banana_filming"),
+("Le soir même, la vidéo tourne sur tous les téléphones du lycée.", None, "phone_montage"),
+("Sous la vidéo, des centaines de messages méchants.", None, "comments"),
+("Kiwan lit tout. Chaque message, comme un coup de poing.", None, "room_hide"),
+("Il ne mange plus. Il ne dort plus. Il ne touche plus à son vélo.", None, "parents_worry"),
+("Ses parents voient bien que quelque chose ne va pas.", None, "parents_worry"),
+("Au garage, Lila le trouve assis dans un coin, les yeux rouges.", None, "lila_find"),
+("Kiwan, tu n'es pas tout seul. Il faut en parler aux adultes.", "« Kiwan, tu n'es pas tout seul. Il faut en parler aux adultes. »", "lila_talk"),
+("Alors le soir, Kiwan prend une grande inspiration. Et il raconte tout à ses parents.", None, "family_talk"),
+("Sa mère le serre dans ses bras. Tu as bien fait de nous le dire.", "Sa mère le serre dans ses bras : « Tu as bien fait de nous le dire. »", "family_hug"),
+("Le lendemain, ils vont voir Coach Melon, le responsable du club.", None, "coach_intro"),
+("Coach Melon souffle dans son sifflet. Rico, dans mon bureau. Tout de suite !", "Coach Melon souffle dans son sifflet : « Rico, dans mon bureau. Tout de suite ! »", "coach_whistle"),
+("Rico entre, les mains dans les poches.", None, "rico_office"),
+("Le coach lui montre la vidéo. Et Rico sourit. Moi ? J'ai rien fait, coach.", "Le coach lui montre la vidéo. Et Rico sourit : « Moi ? J'ai rien fait, coach. »", "rico_deny"),
+("Rico ment, et il le sait. Mais ce soir-là, Papi Figue a un secret à raconter. Suite dans l'épisode huit !", "Rico ment, et il le sait. Mais ce soir-là, Papi Figue a un secret à raconter. Suite dans l'épisode 8 !", "teaser"),
+]
+PARTS[7] = [(a, b or a, c) for a, b, c in EP7]

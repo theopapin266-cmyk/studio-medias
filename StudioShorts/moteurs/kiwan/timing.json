@@ -693,5 +693,129 @@
     "end": 81.13190476190478
    }
   ]
+ },
+ "7": {
+  "total": 76.20938775510206,
+  "sents": [
+   {
+    "cap": "412 commentaires. Et pas un seul gentil.",
+    "scene": "notif_flood",
+    "start": 0.15,
+    "speech": 3.4009750566893424,
+    "end": 3.9209750566893424
+   },
+   {
+    "cap": "La dernière fois, Pastek a fait tomber Kiwan à 2 kilomètres de l'arrivée.",
+    "scene": "pastek_push",
+    "start": 3.9209750566893424,
+    "speech": 4.128888888888889,
+    "end": 8.26986394557823
+   },
+   {
+    "cap": "Et Banano a tout filmé. La chute, le genou en sang, les rires.",
+    "scene": "banana_filming",
+    "start": 8.26986394557823,
+    "speech": 4.7411337868480725,
+    "end": 13.230997732426303
+   },
+   {
+    "cap": "Le soir même, la vidéo tourne sur tous les téléphones du lycée.",
+    "scene": "phone_montage",
+    "start": 13.230997732426303,
+    "speech": 3.9323809523809525,
+    "end": 17.383378684807255
+   },
+   {
+    "cap": "Sous la vidéo, des centaines de messages méchants.",
+    "scene": "comments",
+    "start": 17.383378684807255,
+    "speech": 4.446167800453515,
+    "end": 22.04954648526077
+   },
+   {
+    "cap": "Kiwan lit tout. Chaque message, comme un coup de poing.",
+    "scene": "room_hide",
+    "start": 22.04954648526077,
+    "speech": 4.156961451247166,
+    "end": 26.426507936507935
+   },
+   {
+    "cap": "Il ne mange plus. Il ne dort plus. Il ne touche plus à son vélo.",
+    "scene": "parents_worry",
+    "start": 26.426507936507935,
+    "speech": 3.653650793650794,
+    "end": 30.300158730158728
+   },
+   {
+    "cap": "Ses parents voient bien que quelque chose ne va pas.",
+    "scene": "parents_worry",
+    "start": 30.300158730158728,
+    "speech": 3.6244897959183673,
+    "end": 34.1446485260771
+   },
+   {
+    "cap": "Au garage, Lila le trouve assis dans un coin, les yeux rouges.",
+    "scene": "lila_find",
+    "start": 34.1446485260771,
+    "speech": 5.0934920634920635,
+    "end": 39.45814058956916
+   },
+   {
+    "cap": "« Kiwan, tu n'es pas tout seul. Il faut en parler aux adultes. »",
+    "scene": "lila_talk",
+    "start": 39.45814058956916,
+    "speech": 3.003968253968254,
+    "end": 42.682108843537414
+   },
+   {
+    "cap": "Alors le soir, Kiwan prend une grande inspiration. Et il raconte tout à ses parents.",
+    "scene": "family_talk",
+    "start": 42.682108843537414,
+    "speech": 4.718321995464852,
+    "end": 47.62043083900227
+   },
+   {
+    "cap": "Sa mère le serre dans ses bras : « Tu as bien fait de nous le dire. »",
+    "scene": "family_hug",
+    "start": 47.62043083900227,
+    "speech": 3.4830385487528344,
+    "end": 51.323469387755104
+   },
+   {
+    "cap": "Le lendemain, ils vont voir Coach Melon, le responsable du club.",
+    "scene": "coach_intro",
+    "start": 51.323469387755104,
+    "speech": 3.193265306122449,
+    "end": 54.73673469387755
+   },
+   {
+    "cap": "Coach Melon souffle dans son sifflet : « Rico, dans mon bureau. Tout de suite ! »",
+    "scene": "coach_whistle",
+    "start": 54.73673469387755,
+    "speech": 4.053854875283447,
+    "end": 59.010589569161
+   },
+   {
+    "cap": "Rico entre, les mains dans les poches.",
+    "scene": "rico_office",
+    "start": 59.010589569161,
+    "speech": 2.582925170068027,
+    "end": 61.81351473922903
+   },
+   {
+    "cap": "Le coach lui montre la vidéo. Et Rico sourit : « Moi ? J'ai rien fait, coach. »",
+    "scene": "rico_deny",
+    "start": 61.81351473922903,
+    "speech": 5.026530612244898,
+    "end": 67.06004535147393
+   },
+   {
+    "cap": "Rico ment, et il le sait. Mais ce soir-là, Papi Figue a un secret à raconter. Suite dans l'épisode 8 !",
+    "scene": "teaser",
+    "start": 67.06004535147393,
+    "speech": 7.7293424036281175,
+    "end": 76.20938775510206
+   }
+  ]
  }
 }
