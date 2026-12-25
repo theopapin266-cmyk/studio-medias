@@ -817,5 +817,129 @@
     "end": 76.20938775510206
    }
   ]
+ },
+ "8": {
+  "total": 79.0209977324263,
+  "sents": [
+   {
+    "cap": "40 ans de silence. Et ce soir, Papi Figue va enfin parler.",
+    "scene": "fig_mystery",
+    "start": 0.15,
+    "speech": 4.997619047619048,
+    "end": 5.517619047619048
+   },
+   {
+    "cap": "La dernière fois, Rico a tout nié devant le coach. En souriant.",
+    "scene": "rico_deny",
+    "start": 5.517619047619048,
+    "speech": 4.038979591836735,
+    "end": 9.776598639455782
+   },
+   {
+    "cap": "Le soir même, Kiwan frappe à la porte de Papi Figue, le cœur en miettes.",
+    "scene": "door_knock",
+    "start": 9.776598639455782,
+    "speech": 4.4924489795918365,
+    "end": 14.489047619047618
+   },
+   {
+    "cap": "« Ça ne sert à rien de parler, Papi. Personne ne me croit. »",
+    "scene": "kiwi_doubt",
+    "start": 14.489047619047618,
+    "speech": 3.1918820861678006,
+    "end": 17.900929705215418
+   },
+   {
+    "cap": "Papi Figue se tait un long moment. Puis il décroche une vieille photo du mur.",
+    "scene": "fig_photo",
+    "start": 17.900929705215418,
+    "speech": 3.8477097505668936,
+    "end": 21.968639455782313
+   },
+   {
+    "cap": "1986. Papi Figue est champion du monde. Tout le monde l'adore.",
+    "scene": "old_photo",
+    "start": 21.968639455782313,
+    "speech": 5.206145124716553,
+    "end": 27.394784580498865
+   },
+   {
+    "cap": "Mais un coureur jaloux ne supporte pas de rester dans son ombre.",
+    "scene": "flash_rival",
+    "start": 27.394784580498865,
+    "speech": 4.467369614512472,
+    "end": 32.082154195011334
+   },
+   {
+    "cap": "Un jour, dans une descente, ce rival se colle à lui. Et d'un coup de coude, il le pousse.",
+    "scene": "flash_push",
+    "start": 32.082154195011334,
+    "speech": 5.748684807256236,
+    "end": 38.05083900226757
+   },
+   {
+    "cap": "Papi Figue chute dans le ravin. La jambe cassée en 3 endroits.",
+    "scene": "flash_crash",
+    "start": 38.05083900226757,
+    "speech": 3.8131292517006803,
+    "end": 42.08396825396825
+   },
+   {
+    "cap": "Tout le monde a cru à un accident. Et Papi Figue n'a jamais rien dit.",
+    "scene": "flash_silence",
+    "start": 42.08396825396825,
+    "speech": 3.4621088435374148,
+    "end": 45.766077097505665
+   },
+   {
+    "cap": "Le rival, lui, a gagné les championnats du monde l'année suivante.",
+    "scene": "flash_podium",
+    "start": 45.766077097505665,
+    "speech": 4.696009070294784,
+    "end": 50.68208616780045
+   },
+   {
+    "cap": "Papi Figue avait peur qu'on ne le croie pas. Alors il s'est tu. Et il a arrêté le vélo.",
+    "scene": "fig_sad",
+    "start": 50.68208616780045,
+    "speech": 4.752902494331066,
+    "end": 55.654988662131515
+   },
+   {
+    "cap": "Une larme coule sur sa moustache : « Mon plus grand regret, c'est de ne pas avoir parlé. »",
+    "scene": "fig_regret",
+    "start": 55.654988662131515,
+    "speech": 4.65140589569161,
+    "end": 60.526394557823124
+   },
+   {
+    "cap": "Puis il regarde Kiwan droit dans les yeux.",
+    "scene": "fig_approach",
+    "start": 60.526394557823124,
+    "speech": 3.3542630385487526,
+    "end": 64.10065759637187
+   },
+   {
+    "cap": "« Toi, tu ne vas pas te taire. Et tu vas gagner. »",
+    "scene": "fig_promise",
+    "start": 64.10065759637187,
+    "speech": 3.222675736961451,
+    "end": 67.54333333333332
+   },
+   {
+    "cap": "Kiwan serre les poings. Cette fois, il ne laissera plus rien passer.",
+    "scene": "kiwi_fists",
+    "start": 67.54333333333332,
+    "speech": 3.899637188208617,
+    "end": 71.66297052154194
+   },
+   {
+    "cap": "2 mois d'entraînement l'attendent. Et un record à battre : celui de Rico. Suite dans l'épisode 9 !",
+    "scene": "teaser",
+    "start": 71.66297052154194,
+    "speech": 5.9380272108843535,
+    "end": 79.0209977324263
+   }
+  ]
  }
 }

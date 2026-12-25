@@ -137,3 +137,24 @@ EP7 = [
 ("Rico ment, et il le sait. Mais ce soir-là, Papi Figue a un secret à raconter. Suite dans l'épisode huit !", "Rico ment, et il le sait. Mais ce soir-là, Papi Figue a un secret à raconter. Suite dans l'épisode 8 !", "teaser"),
 ]
 PARTS[7] = [(a, b or a, c) for a, b, c in EP7]
+
+EP8 = [
+("Quarante ans de silence. Et ce soir, Papi Figue va enfin parler.", "40 ans de silence. Et ce soir, Papi Figue va enfin parler.", "fig_mystery"),
+("La dernière fois, Rico a tout nié devant le coach. En souriant.", None, "rico_deny"),
+("Le soir même, Kiwan frappe à la porte de Papi Figue, le cœur en miettes.", None, "door_knock"),
+("Ça ne sert à rien de parler, Papi. Personne ne me croit.", "« Ça ne sert à rien de parler, Papi. Personne ne me croit. »", "kiwi_doubt"),
+("Papi Figue se tait un long moment. Puis il décroche une vieille photo du mur.", None, "fig_photo"),
+("Mille neuf cent quatre-vingt-six. Papi Figue est champion du monde. Tout le monde l'adore.", "1986. Papi Figue est champion du monde. Tout le monde l'adore.", "old_photo"),
+("Mais un coureur jaloux ne supporte pas de rester dans son ombre.", None, "flash_rival"),
+("Un jour, dans une descente, ce rival se colle à lui. Et d'un coup de coude, il le pousse.", "Un jour, dans une descente, ce rival se colle à lui. Et d'un coup de coude, il le pousse.", "flash_push"),
+("Papi Figue chute dans le ravin. La jambe cassée en trois endroits.", "Papi Figue chute dans le ravin. La jambe cassée en 3 endroits.", "flash_crash"),
+("Tout le monde a cru à un accident. Et Papi Figue n'a jamais rien dit.", None, "flash_silence"),
+("Le rival, lui, a gagné les championnats du monde l'année suivante.", None, "flash_podium"),
+("Papi Figue avait peur qu'on ne le croie pas. Alors il s'est tu. Et il a arrêté le vélo.", None, "fig_sad"),
+("Une larme coule sur sa moustache. Mon plus grand regret, c'est de ne pas avoir parlé.", "Une larme coule sur sa moustache : « Mon plus grand regret, c'est de ne pas avoir parlé. »", "fig_regret"),
+("Puis il regarde Kiwan droit dans les yeux.", None, "fig_approach"),
+("Toi, tu ne vas pas te taire. Et tu vas gagner.", "« Toi, tu ne vas pas te taire. Et tu vas gagner. »", "fig_promise"),
+("Kiwan serre les poings. Cette fois, il ne laissera plus rien passer.", None, "kiwi_fists"),
+("Deux mois d'entraînement l'attendent. Et un record à battre : celui de Rico. Suite dans l'épisode neuf !", "2 mois d'entraînement l'attendent. Et un record à battre : celui de Rico. Suite dans l'épisode 9 !", "teaser"),
+]
+PARTS[8] = [(a, b or a, c) for a, b, c in EP8]
