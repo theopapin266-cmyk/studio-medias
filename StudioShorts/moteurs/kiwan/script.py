@@ -158,3 +158,24 @@ EP8 = [
 ("Deux mois d'entraînement l'attendent. Et un record à battre : celui de Rico. Suite dans l'épisode neuf !", "2 mois d'entraînement l'attendent. Et un record à battre : celui de Rico. Suite dans l'épisode 9 !", "teaser"),
 ]
 PARTS[8] = [(a, b or a, c) for a, b, c in EP8]
+
+EP9 = [
+("Douze minutes et quarante secondes. C'est le record du col du Pépin. Et il appartient à Rico.", "12 minutes et 40 secondes. C'est le record du col du Pépin. Et il appartient à Rico.", "record_hook"),
+("La dernière fois, Papi Figue a enfin raconté son secret. Et il a fait une promesse à Kiwan.", None, "fig_promise"),
+("Alors l'entraînement reprend. Plus dur que jamais.", None, "alarm_5am"),
+("Tous les matins à cinq heures, Kiwan monte le col du Pépin.", "Tous les matins à 5 heures, Kiwan monte le col du Pépin.", "pepin_start"),
+("Sous la pluie, dans le vent, dans le froid. Il ne rate pas une seule séance.", None, "rain_climb"),
+("Au garage, Lila règle son vélo. Chaque semaine, un peu plus léger, un peu plus rapide.", None, "lila_build"),
+("Une semaine. Un mois. Deux mois.", "1 semaine. 1 mois. 2 mois.", "months"),
+("Sur l'appli du club, le record de Rico n'a pas bougé depuis trois ans.", "Sur l'appli du club, le record de Rico n'a pas bougé depuis 3 ans.", "record_app"),
+("Un matin, Papi Figue sort son chrono. Aujourd'hui, on vise le record.", "Un matin, Papi Figue sort son chrono : « Aujourd'hui, on vise le record. »", "pepin_start"),
+("Top départ ! Kiwan s'élance, et attaque la pente à fond.", None, "record_climb"),
+("À mi-pente, ses jambes hurlent. Mais il se répète la règle : on n'abandonne jamais.", "À mi-pente, ses jambes hurlent. Mais il se répète la règle : on n'abandonne jamais.", "record_climb_b"),
+("Dernier virage. Il se lève sur les pédales, et sprinte jusqu'au sommet.", None, "record_sprint"),
+("Papi Figue arrête le chrono. Douze minutes et dix-huit secondes !", "Papi Figue arrête le chrono. 12 minutes et 18 secondes !", "chrono_stop"),
+("Vingt-deux secondes de mieux que Rico. Kiwan a battu le record !", "22 secondes de mieux que Rico. Kiwan a battu le record !", "record_joy"),
+("Le soir même, son nom s'affiche tout en haut du classement, sur l'appli du club.", None, "record_app_new"),
+("Dans sa chambre, Rico regarde son téléphone. Et il serre les poings.", None, "rico_fists"),
+("Rico ne va pas laisser passer ça. Prochain rendez-vous : le championnat régional. Suite dans l'épisode dix !", "Rico ne va pas laisser passer ça. Prochain rendez-vous : le championnat régional. Suite dans l'épisode 10 !", "teaser"),
+]
+PARTS[9] = [(a, b or a, c) for a, b, c in EP9]

@@ -941,5 +941,129 @@
     "end": 79.0209977324263
    }
   ]
+ },
+ "9": {
+  "total": 93.07521541950113,
+  "sents": [
+   {
+    "cap": "12 minutes et 40 secondes. C'est le record du col du Pépin. Et il appartient à Rico.",
+    "scene": "record_hook",
+    "start": 0.15,
+    "speech": 5.0403174603174605,
+    "end": 5.560317460317461
+   },
+   {
+    "cap": "La dernière fois, Papi Figue a enfin raconté son secret. Et il a fait une promesse à Kiwan.",
+    "scene": "fig_promise",
+    "start": 5.560317460317461,
+    "speech": 4.602585034013606,
+    "end": 10.382902494331066
+   },
+   {
+    "cap": "Alors l'entraînement reprend. Plus dur que jamais.",
+    "scene": "alarm_5am",
+    "start": 10.382902494331066,
+    "speech": 4.492607709750567,
+    "end": 15.095510204081634
+   },
+   {
+    "cap": "Tous les matins à 5 heures, Kiwan monte le col du Pépin.",
+    "scene": "pepin_start",
+    "start": 15.095510204081634,
+    "speech": 3.8529024943310657,
+    "end": 19.168412698412702
+   },
+   {
+    "cap": "Sous la pluie, dans le vent, dans le froid. Il ne rate pas une seule séance.",
+    "scene": "rain_climb",
+    "start": 19.168412698412702,
+    "speech": 4.8828344671201815,
+    "end": 24.271247165532884
+   },
+   {
+    "cap": "Au garage, Lila règle son vélo. Chaque semaine, un peu plus léger, un peu plus rapide.",
+    "scene": "lila_build",
+    "start": 24.271247165532884,
+    "speech": 5.969501133786848,
+    "end": 30.460748299319732
+   },
+   {
+    "cap": "1 semaine. 1 mois. 2 mois.",
+    "scene": "months",
+    "start": 30.460748299319732,
+    "speech": 3.7021315192743764,
+    "end": 34.382879818594105
+   },
+   {
+    "cap": "Sur l'appli du club, le record de Rico n'a pas bougé depuis 3 ans.",
+    "scene": "record_app",
+    "start": 34.382879818594105,
+    "speech": 4.805736961451247,
+    "end": 39.40861678004535
+   },
+   {
+    "cap": "Un matin, Papi Figue sort son chrono : « Aujourd'hui, on vise le record. »",
+    "scene": "pepin_start",
+    "start": 39.40861678004535,
+    "speech": 4.71625850340136,
+    "end": 44.34487528344671
+   },
+   {
+    "cap": "Top départ ! Kiwan s'élance, et attaque la pente à fond.",
+    "scene": "record_climb",
+    "start": 44.34487528344671,
+    "speech": 5.154308390022676,
+    "end": 49.71918367346939
+   },
+   {
+    "cap": "À mi-pente, ses jambes hurlent. Mais il se répète la règle : on n'abandonne jamais.",
+    "scene": "record_climb_b",
+    "start": 49.71918367346939,
+    "speech": 5.105102040816327,
+    "end": 55.044285714285714
+   },
+   {
+    "cap": "Dernier virage. Il se lève sur les pédales, et sprinte jusqu'au sommet.",
+    "scene": "record_sprint",
+    "start": 55.044285714285714,
+    "speech": 5.934126984126984,
+    "end": 61.198412698412696
+   },
+   {
+    "cap": "Papi Figue arrête le chrono. 12 minutes et 18 secondes !",
+    "scene": "chrono_stop",
+    "start": 61.198412698412696,
+    "speech": 4.290430839002267,
+    "end": 65.70884353741496
+   },
+   {
+    "cap": "22 secondes de mieux que Rico. Kiwan a battu le record !",
+    "scene": "record_joy",
+    "start": 65.70884353741496,
+    "speech": 3.4614965986394557,
+    "end": 69.39034013605442
+   },
+   {
+    "cap": "Le soir même, son nom s'affiche tout en haut du classement, sur l'appli du club.",
+    "scene": "record_app_new",
+    "start": 69.39034013605442,
+    "speech": 5.207460317460318,
+    "end": 74.81780045351474
+   },
+   {
+    "cap": "Dans sa chambre, Rico regarde son téléphone. Et il serre les poings.",
+    "scene": "rico_fists",
+    "start": 74.81780045351474,
+    "speech": 5.631904761904762,
+    "end": 80.6697052154195
+   },
+   {
+    "cap": "Rico ne va pas laisser passer ça. Prochain rendez-vous : le championnat régional. Suite dans l'épisode 10 !",
+    "scene": "teaser",
+    "start": 80.6697052154195,
+    "speech": 10.985510204081633,
+    "end": 93.07521541950113
+   }
+  ]
  }
 }
