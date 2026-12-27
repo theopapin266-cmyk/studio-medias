@@ -1065,5 +1065,136 @@
     "end": 93.07521541950113
    }
   ]
+ },
+ "10": {
+  "total": 84.91596371882086,
+  "sents": [
+   {
+    "cap": "120 kilomètres. 3 cols. Et tout le monde attend le duel : Kiwan contre Rico.",
+    "scene": "regional_hook",
+    "start": 0.15,
+    "speech": 5.54390022675737,
+    "end": 6.0639002267573705
+   },
+   {
+    "cap": "La dernière fois, Kiwan a battu le record de Rico au col du Pépin.",
+    "scene": "record_app_new",
+    "start": 6.0639002267573705,
+    "speech": 5.260544217687075,
+    "end": 11.544444444444444
+   },
+   {
+    "cap": "Et Rico, lui, n'a pas du tout digéré.",
+    "scene": "rico_fists",
+    "start": 11.544444444444444,
+    "speech": 2.852312925170068,
+    "end": 14.616757369614513
+   },
+   {
+    "cap": "Ce matin, c'est le championnat régional. Papi Figue et Lila sont au bord de la route.",
+    "scene": "regional_start",
+    "start": 14.616757369614513,
+    "speech": 5.6099319727891155,
+    "end": 20.44668934240363
+   },
+   {
+    "cap": "PAN ! Le départ est donné. Le peloton file à toute allure.",
+    "scene": "race_start",
+    "start": 20.44668934240363,
+    "speech": 4.577301587301587,
+    "end": 25.243990929705216
+   },
+   {
+    "cap": "Pendant 100 kilomètres, Kiwan reste caché dans les roues. Il garde ses forces.",
+    "scene": "peloton_go",
+    "start": 25.243990929705216,
+    "speech": 5.819183673469388,
+    "end": 31.283174603174604
+   },
+   {
+    "cap": "Rico, lui, attaque sans arrêt. Il veut l'épuiser.",
+    "scene": "climb_hold",
+    "start": 31.283174603174604,
+    "speech": 3.067278911564626,
+    "end": 34.57045351473923
+   },
+   {
+    "cap": "Dernier col. 8 kilomètres de montée. C'est là que tout va se jouer.",
+    "scene": "last_col",
+    "start": 34.57045351473923,
+    "speech": 4.515102040816327,
+    "end": 39.30555555555556
+   },
+   {
+    "cap": "Kiwan se lève sur les pédales. Et il attaque !",
+    "scene": "kiwan_attack",
+    "start": 39.30555555555556,
+    "speech": 2.8646712018140588,
+    "end": 42.39022675736962
+   },
+   {
+    "cap": "Rico essaie de suivre. Mais l'écart se creuse. 10 secondes. 20. 30.",
+    "scene": "gap_grow",
+    "start": 42.39022675736962,
+    "speech": 6.274126984126984,
+    "end": 48.884353741496604
+   },
+   {
+    "cap": "Seul en tête, Kiwan entend la voix de Papi Figue : on n'abandonne jamais.",
+    "scene": "solo_climb",
+    "start": 48.884353741496604,
+    "speech": 5.146984126984127,
+    "end": 54.25133786848073
+   },
+   {
+    "cap": "Au sommet, il plonge dans la descente, et file vers l'arrivée.",
+    "scene": "descent",
+    "start": 54.25133786848073,
+    "speech": 3.383650793650794,
+    "end": 57.854988662131525
+   },
+   {
+    "cap": "Kiwan franchit la ligne, les bras levés. Victoire !",
+    "scene": "win_line",
+    "start": 57.854988662131525,
+    "speech": 4.718072562358277,
+    "end": 62.793061224489804
+   },
+   {
+    "cap": "40 secondes plus tard, Rico arrive deuxième. Fou de rage.",
+    "scene": "rico_second",
+    "start": 62.793061224489804,
+    "speech": 3.877981859410431,
+    "end": 66.89104308390023
+   },
+   {
+    "cap": "Sur le podium, Lila et Papi Figue applaudissent plus fort que tout le monde.",
+    "scene": "podium",
+    "start": 66.89104308390023,
+    "speech": 4.26984126984127,
+    "end": 71.3808843537415
+   },
+   {
+    "cap": "Kiwan tend la main à Rico. Mais Rico se penche, et lui glisse à l'oreille :",
+    "scene": "podium_lean",
+    "start": 71.3808843537415,
+    "speech": 4.357233560090703,
+    "end": 75.9581179138322
+   },
+   {
+    "cap": "« Tout le monde va savoir que tu triches. »",
+    "scene": "rico_whisper",
+    "start": 75.9581179138322,
+    "speech": 3.3970975056689343,
+    "end": 79.57521541950113
+   },
+   {
+    "cap": "Une rumeur va tout changer. Suite dans l'épisode 11 !",
+    "scene": "teaser",
+    "start": 79.57521541950113,
+    "speech": 3.920748299319728,
+    "end": 84.91596371882086
+   }
+  ]
  }
 }

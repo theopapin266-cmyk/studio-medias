@@ -179,3 +179,25 @@ EP9 = [
 ("Rico ne va pas laisser passer ça. Prochain rendez-vous : le championnat régional. Suite dans l'épisode dix !", "Rico ne va pas laisser passer ça. Prochain rendez-vous : le championnat régional. Suite dans l'épisode 10 !", "teaser"),
 ]
 PARTS[9] = [(a, b or a, c) for a, b, c in EP9]
+
+EP10 = [
+("Cent vingt kilomètres. Trois cols. Et tout le monde attend le duel : Kiwan contre Rico.", "120 kilomètres. 3 cols. Et tout le monde attend le duel : Kiwan contre Rico.", "regional_hook"),
+("La dernière fois, Kiwan a battu le record de Rico au col du Pépin.", None, "record_app_new"),
+("Et Rico, lui, n'a pas du tout digéré.", None, "rico_fists"),
+("Ce matin, c'est le championnat régional. Papi Figue et Lila sont au bord de la route.", None, "regional_start"),
+("Pan ! Le départ est donné. Le peloton file à toute allure.", "PAN ! Le départ est donné. Le peloton file à toute allure.", "race_start"),
+("Pendant cent kilomètres, Kiwan reste caché dans les roues. Il garde ses forces.", "Pendant 100 kilomètres, Kiwan reste caché dans les roues. Il garde ses forces.", "peloton_go"),
+("Rico, lui, attaque sans arrêt. Il veut l'épuiser.", None, "climb_hold"),
+("Dernier col. Huit kilomètres de montée. C'est là que tout va se jouer.", "Dernier col. 8 kilomètres de montée. C'est là que tout va se jouer.", "last_col"),
+("Kiwan se lève sur les pédales. Et il attaque !", None, "kiwan_attack"),
+("Rico essaie de suivre. Mais l'écart se creuse. Dix secondes. Vingt. Trente.", "Rico essaie de suivre. Mais l'écart se creuse. 10 secondes. 20. 30.", "gap_grow"),
+("Seul en tête, Kiwan entend la voix de Papi Figue : on n'abandonne jamais.", None, "solo_climb"),
+("Au sommet, il plonge dans la descente, et file vers l'arrivée.", None, "descent"),
+("Kiwan franchit la ligne, les bras levés. Victoire !", None, "win_line"),
+("Quarante secondes plus tard, Rico arrive deuxième. Fou de rage.", "40 secondes plus tard, Rico arrive deuxième. Fou de rage.", "rico_second"),
+("Sur le podium, Lila et Papi Figue applaudissent plus fort que tout le monde.", None, "podium"),
+("Kiwan tend la main à Rico. Mais Rico se penche, et lui glisse à l'oreille :", "Kiwan tend la main à Rico. Mais Rico se penche, et lui glisse à l'oreille :", "podium_lean"),
+("Tout le monde va savoir que tu triches.", "« Tout le monde va savoir que tu triches. »", "rico_whisper"),
+("Une rumeur va tout changer. Suite dans l'épisode onze !", "Une rumeur va tout changer. Suite dans l'épisode 11 !", "teaser"),
+]
+PARTS[10] = [(a, b or a, c) for a, b, c in EP10]
