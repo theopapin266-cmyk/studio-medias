@@ -201,3 +201,25 @@ EP10 = [
 ("Une rumeur va tout changer. Suite dans l'épisode onze !", "Une rumeur va tout changer. Suite dans l'épisode 11 !", "teaser"),
 ]
 PARTS[10] = [(a, b or a, c) for a, b, c in EP10]
+
+EP11 = [
+("Kiwan se dope. C'est ce que tout le monde raconte. Mais est-ce que c'est vrai ?", "« Kiwan se dope. » C'est ce que tout le monde raconte. Mais est-ce que c'est vrai ?", "rumor_hook"),
+("La dernière fois, Kiwan a gagné le championnat régional. Avec quarante secondes d'avance.", "La dernière fois, Kiwan a gagné le championnat régional. Avec 40 secondes d'avance.", "win_line"),
+("Mais sur le podium, Rico lui a glissé : tout le monde va savoir que tu triches.", "Mais sur le podium, Rico lui a glissé : « Tout le monde va savoir que tu triches. »", "rico_whisper"),
+("Dès le lendemain, Rico lance la rumeur. Il se dope, c'est sûr.", "Dès le lendemain, Rico lance la rumeur : « Il se dope, c'est sûr. »", "rumor_spread"),
+("Le message tourne sur tous les téléphones. Mille partages. Puis deux mille.", "Le message tourne sur tous les téléphones. 1 000 partages. Puis 2 000.", "notif_flood"),
+("Pour couper court, la fédération envoie un contrôle antidopage.", None, "dope_wait"),
+("Le résultat tombe. Négatif. Kiwan n'a jamais triché.", None, "dope_test"),
+("Mais une rumeur, ça ne s'efface pas comme ça.", None, "phone_montage"),
+("Au lycée, dans les couloirs, plus personne ne dit Kiwi poilu. Maintenant, on l'appelle le tricheur.", "Au lycée, dans les couloirs, plus personne ne dit « Kiwi-poilu ». Maintenant, on l'appelle « le tricheur ».", "school_cheat"),
+("Kiwan pourrait se taire, comme Papi Figue il y a quarante ans. Mais il a fait une promesse.", "Kiwan pourrait se taire, comme Papi Figue il y a 40 ans. Mais il a fait une promesse.", "fig_promise"),
+("Alors il frappe à la porte du cé pé eu, avec Coach Melon. Et il raconte tout.", "Alors il frappe à la porte du CPE, avec Coach Melon. Et il raconte tout.", "door_knock"),
+("Le cé pé eu l'écoute jusqu'au bout. Puis il hoche la tête. On ne lâche rien.", "Le CPE l'écoute jusqu'au bout. Puis il hoche la tête : « On ne lâche rien. »", "cpe_talk"),
+("Coach Melon convoque Rico dans son bureau. Immédiatement.", None, "coach_whistle"),
+("Mais Rico nie tout, avec le sourire. Et sans preuve, impossible de le sanctionner.", None, "rico_deny"),
+("Ce soir-là, au garage, Kiwan se sent un peu plus léger. Il n'est plus tout seul.", None, "lila_talk"),
+("Et soudain, Lila arrive en courant, son téléphone à la main.", None, "lila_run"),
+("J'ai trouvé quelque chose, sur la vidéo de Banano.", "« J'ai trouvé quelque chose… sur la vidéo de Banano. »", "lila_run"),
+("Qu'est-ce qu'elle a vu ? Suite dans l'épisode douze !", "Qu'est-ce qu'elle a vu ? Suite dans l'épisode 12 !", "teaser"),
+]
+PARTS[11] = [(a, b or a, c) for a, b, c in EP11]

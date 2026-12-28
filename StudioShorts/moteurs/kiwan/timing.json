@@ -1196,5 +1196,136 @@
     "end": 84.91596371882086
    }
   ]
+ },
+ "11": {
+  "total": 86.33496598639456,
+  "sents": [
+   {
+    "cap": "« Kiwan se dope. » C'est ce que tout le monde raconte. Mais est-ce que c'est vrai ?",
+    "scene": "rumor_hook",
+    "start": 0.15,
+    "speech": 4.8192290249433105,
+    "end": 5.339229024943311
+   },
+   {
+    "cap": "La dernière fois, Kiwan a gagné le championnat régional. Avec 40 secondes d'avance.",
+    "scene": "win_line",
+    "start": 5.339229024943311,
+    "speech": 5.372925170068028,
+    "end": 10.93215419501134
+   },
+   {
+    "cap": "Mais sur le podium, Rico lui a glissé : « Tout le monde va savoir que tu triches. »",
+    "scene": "rico_whisper",
+    "start": 10.93215419501134,
+    "speech": 4.619863945578231,
+    "end": 15.77201814058957
+   },
+   {
+    "cap": "Dès le lendemain, Rico lance la rumeur : « Il se dope, c'est sûr. »",
+    "scene": "rumor_spread",
+    "start": 15.77201814058957,
+    "speech": 4.270498866213152,
+    "end": 20.26251700680272
+   },
+   {
+    "cap": "Le message tourne sur tous les téléphones. 1 000 partages. Puis 2 000.",
+    "scene": "notif_flood",
+    "start": 20.26251700680272,
+    "speech": 4.79281179138322,
+    "end": 25.27532879818594
+   },
+   {
+    "cap": "Pour couper court, la fédération envoie un contrôle antidopage.",
+    "scene": "dope_wait",
+    "start": 25.27532879818594,
+    "speech": 4.069773242630386,
+    "end": 29.565102040816324
+   },
+   {
+    "cap": "Le résultat tombe. Négatif. Kiwan n'a jamais triché.",
+    "scene": "dope_test",
+    "start": 29.565102040816324,
+    "speech": 5.069410430839002,
+    "end": 34.854512471655326
+   },
+   {
+    "cap": "Mais une rumeur, ça ne s'efface pas comme ça.",
+    "scene": "phone_montage",
+    "start": 34.854512471655326,
+    "speech": 3.3431519274376416,
+    "end": 38.41766439909297
+   },
+   {
+    "cap": "Au lycée, dans les couloirs, plus personne ne dit « Kiwi-poilu ». Maintenant, on l'appelle « le tricheur ».",
+    "scene": "school_cheat",
+    "start": 38.41766439909297,
+    "speech": 5.716054421768708,
+    "end": 44.35371882086168
+   },
+   {
+    "cap": "Kiwan pourrait se taire, comme Papi Figue il y a 40 ans. Mais il a fait une promesse.",
+    "scene": "fig_promise",
+    "start": 44.35371882086168,
+    "speech": 4.126145124716554,
+    "end": 48.69986394557823
+   },
+   {
+    "cap": "Alors il frappe à la porte du CPE, avec Coach Melon. Et il raconte tout.",
+    "scene": "door_knock",
+    "start": 48.69986394557823,
+    "speech": 5.12936507936508,
+    "end": 54.04922902494331
+   },
+   {
+    "cap": "Le CPE l'écoute jusqu'au bout. Puis il hoche la tête : « On ne lâche rien. »",
+    "scene": "cpe_talk",
+    "start": 54.04922902494331,
+    "speech": 3.9981179138321994,
+    "end": 58.26734693877551
+   },
+   {
+    "cap": "Coach Melon convoque Rico dans son bureau. Immédiatement.",
+    "scene": "coach_whistle",
+    "start": 58.26734693877551,
+    "speech": 5.816780045351474,
+    "end": 64.30412698412698
+   },
+   {
+    "cap": "Mais Rico nie tout, avec le sourire. Et sans preuve, impossible de le sanctionner.",
+    "scene": "rico_deny",
+    "start": 64.30412698412698,
+    "speech": 5.430748299319728,
+    "end": 69.95487528344671
+   },
+   {
+    "cap": "Ce soir-là, au garage, Kiwan se sent un peu plus léger. Il n'est plus tout seul.",
+    "scene": "lila_talk",
+    "start": 69.95487528344671,
+    "speech": 5.1459410430839005,
+    "end": 75.3208163265306
+   },
+   {
+    "cap": "Et soudain, Lila arrive en courant, son téléphone à la main.",
+    "scene": "lila_run",
+    "start": 75.3208163265306,
+    "speech": 3.4685714285714284,
+    "end": 79.00938775510204
+   },
+   {
+    "cap": "« J'ai trouvé quelque chose… sur la vidéo de Banano. »",
+    "scene": "lila_run",
+    "start": 79.00938775510204,
+    "speech": 2.5932879818594103,
+    "end": 81.82267573696146
+   },
+   {
+    "cap": "Qu'est-ce qu'elle a vu ? Suite dans l'épisode 12 !",
+    "scene": "teaser",
+    "start": 81.82267573696146,
+    "speech": 3.0922902494331064,
+    "end": 86.33496598639456
+   }
+  ]
  }
 }
