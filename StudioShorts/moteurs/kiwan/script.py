@@ -223,3 +223,25 @@ EP11 = [
 ("Qu'est-ce qu'elle a vu ? Suite dans l'épisode douze !", "Qu'est-ce qu'elle a vu ? Suite dans l'épisode 12 !", "teaser"),
 ]
 PARTS[11] = [(a, b or a, c) for a, b, c in EP11]
+
+EP12 = [
+("Une seule vidéo. Dix secondes. Et toute la vérité éclate.", "Une seule vidéo. 10 secondes. Et toute la vérité éclate.", "proof_hook"),
+("La dernière fois, Rico a fait croire à tout le monde que Kiwan se dopait.", None, "school_cheat"),
+("Le contrôle était négatif. Mais sans preuve, Rico s'en sortait toujours.", None, "rico_deny"),
+("Et puis Lila est arrivée en courant, son téléphone à la main.", None, "lila_run"),
+("Banano filme tout. Tout le temps. Même le jour du câble coupé.", None, "banana_filming"),
+("Lila fait défiler la vidéo, image par image. Et soudain, elle s'arrête.", "Lila fait défiler la vidéo, image par image. Et soudain… elle s'arrête.", "video_scrub"),
+("Là, au fond, près du vélo de Kiwan. Pastek fait le guet. Et Rico tient une pince.", "Là, au fond, près du vélo de Kiwan : Pastek fait le guet. Et Rico tient une pince.", "video_zoom"),
+("Kiwan a la gorge serrée. Ce jour-là, il aurait pu finir dans le ravin.", None, "crash"),
+("Cette fois, il ne garde pas ça pour lui. Il va voir Coach Melon, avec Lila.", None, "proof_coach"),
+("Coach Melon regarde la vidéo. Une fois. Deux fois. Puis il prend son sifflet.", None, "proof_coach"),
+("Rico, dans mon bureau. Tout de suite !", "« Rico, dans mon bureau. Tout de suite ! »", "coach_whistle"),
+("Cette fois, Rico ne sourit plus. Il est suspendu pour toute la saison.", None, "rico_suspended"),
+("Et Banano, lui, s'approche de Kiwan, les yeux baissés.", None, "banano_approach"),
+("Pardon, Kiwan. J'ai filmé, j'ai rigolé, et je n'ai rien dit. J'ai eu tort.", "« Pardon, Kiwan. J'ai filmé, j'ai rigolé, et je n'ai rien dit. J'ai eu tort. »", "banano_sorry"),
+("Kiwan respire enfin. En parlant aux adultes, il n'est plus jamais seul.", None, "lila_talk"),
+("Mais ce soir-là, sur le parking du club, Rico est tout seul.", None, "parking_night"),
+("Il fixe le vélo de Kiwan, et murmure : ce n'est pas fini, Kiwi.", "Il fixe le vélo de Kiwan, et murmure : « Ce n'est pas fini, Kiwi. »", "parking_whisper"),
+("Que prépare Rico ? Suite dans l'épisode treize.", "Que prépare Rico ? Suite dans l'épisode 13 !", "teaser"),
+]
+PARTS[12] = [(a, b or a, c) for a, b, c in EP12]

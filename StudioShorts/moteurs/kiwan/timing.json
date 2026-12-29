@@ -1327,5 +1327,136 @@
     "end": 86.33496598639456
    }
   ]
+ },
+ "12": {
+  "total": 88.23816326530613,
+  "sents": [
+   {
+    "cap": "Une seule vidéo. 10 secondes. Et toute la vérité éclate.",
+    "scene": "proof_hook",
+    "start": 0.15,
+    "speech": 3.2340816326530613,
+    "end": 3.7540816326530613
+   },
+   {
+    "cap": "La dernière fois, Rico a fait croire à tout le monde que Kiwan se dopait.",
+    "scene": "school_cheat",
+    "start": 3.7540816326530613,
+    "speech": 4.335759637188208,
+    "end": 8.30984126984127
+   },
+   {
+    "cap": "Le contrôle était négatif. Mais sans preuve, Rico s'en sortait toujours.",
+    "scene": "rico_deny",
+    "start": 8.30984126984127,
+    "speech": 3.9788435374149658,
+    "end": 12.508684807256236
+   },
+   {
+    "cap": "Et puis Lila est arrivée en courant, son téléphone à la main.",
+    "scene": "lila_run",
+    "start": 12.508684807256236,
+    "speech": 4.430975056689342,
+    "end": 17.159659863945578
+   },
+   {
+    "cap": "Banano filme tout. Tout le temps. Même le jour du câble coupé.",
+    "scene": "banana_filming",
+    "start": 17.159659863945578,
+    "speech": 5.163356009070295,
+    "end": 22.54301587301587
+   },
+   {
+    "cap": "Lila fait défiler la vidéo, image par image. Et soudain… elle s'arrête.",
+    "scene": "video_scrub",
+    "start": 22.54301587301587,
+    "speech": 5.165532879818594,
+    "end": 27.928548752834466
+   },
+   {
+    "cap": "Là, au fond, près du vélo de Kiwan : Pastek fait le guet. Et Rico tient une pince.",
+    "scene": "video_zoom",
+    "start": 27.928548752834466,
+    "speech": 5.338299319727891,
+    "end": 33.48684807256236
+   },
+   {
+    "cap": "Kiwan a la gorge serrée. Ce jour-là, il aurait pu finir dans le ravin.",
+    "scene": "crash",
+    "start": 33.48684807256236,
+    "speech": 4.413650793650794,
+    "end": 38.120498866213154
+   },
+   {
+    "cap": "Cette fois, il ne garde pas ça pour lui. Il va voir Coach Melon, avec Lila.",
+    "scene": "proof_coach",
+    "start": 38.120498866213154,
+    "speech": 4.556054421768708,
+    "end": 42.89655328798186
+   },
+   {
+    "cap": "Coach Melon regarde la vidéo. Une fois. Deux fois. Puis il prend son sifflet.",
+    "scene": "proof_coach",
+    "start": 42.89655328798186,
+    "speech": 4.810226757369614,
+    "end": 47.92678004535147
+   },
+   {
+    "cap": "« Rico, dans mon bureau. Tout de suite ! »",
+    "scene": "coach_whistle",
+    "start": 47.92678004535147,
+    "speech": 3.0346938775510206,
+    "end": 51.18147392290249
+   },
+   {
+    "cap": "Cette fois, Rico ne sourit plus. Il est suspendu pour toute la saison.",
+    "scene": "rico_suspended",
+    "start": 51.18147392290249,
+    "speech": 5.172471655328798,
+    "end": 56.57394557823129
+   },
+   {
+    "cap": "Et Banano, lui, s'approche de Kiwan, les yeux baissés.",
+    "scene": "banano_approach",
+    "start": 56.57394557823129,
+    "speech": 3.910204081632653,
+    "end": 60.704149659863944
+   },
+   {
+    "cap": "« Pardon, Kiwan. J'ai filmé, j'ai rigolé, et je n'ai rien dit. J'ai eu tort. »",
+    "scene": "banano_sorry",
+    "start": 60.704149659863944,
+    "speech": 9.555578231292516,
+    "end": 70.47972789115646
+   },
+   {
+    "cap": "Kiwan respire enfin. En parlant aux adultes, il n'est plus jamais seul.",
+    "scene": "lila_talk",
+    "start": 70.47972789115646,
+    "speech": 5.54641723356009,
+    "end": 76.24614512471655
+   },
+   {
+    "cap": "Mais ce soir-là, sur le parking du club, Rico est tout seul.",
+    "scene": "parking_night",
+    "start": 76.24614512471655,
+    "speech": 3.7666213151927437,
+    "end": 80.2327664399093
+   },
+   {
+    "cap": "Il fixe le vélo de Kiwan, et murmure : « Ce n'est pas fini, Kiwi. »",
+    "scene": "parking_whisper",
+    "start": 80.2327664399093,
+    "speech": 3.7514965986394557,
+    "end": 84.20426303854876
+   },
+   {
+    "cap": "Que prépare Rico ? Suite dans l'épisode 13 !",
+    "scene": "teaser",
+    "start": 84.20426303854876,
+    "speech": 2.6139002267573694,
+    "end": 88.23816326530613
+   }
+  ]
  }
 }
