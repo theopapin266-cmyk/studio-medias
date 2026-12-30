@@ -1458,5 +1458,136 @@
     "end": 88.23816326530613
    }
   ]
+ },
+ "13": {
+  "total": 80.14857142857143,
+  "sents": [
+   {
+    "cap": "Les meilleurs coureurs du pays. Une seule course. Et Kiwan n'a que 16 ans.",
+    "scene": "france_hook",
+    "start": 0.15,
+    "speech": 4.646734693877551,
+    "end": 5.166734693877552
+   },
+   {
+    "cap": "La dernière fois, la vidéo de Banano a tout prouvé. Rico est suspendu pour la saison.",
+    "scene": "rico_suspended",
+    "start": 5.166734693877552,
+    "speech": 4.60469387755102,
+    "end": 9.991428571428571
+   },
+   {
+    "cap": "Mais sur le parking, Rico a murmuré : « Ce n'est pas fini, Kiwi. »",
+    "scene": "parking_whisper",
+    "start": 9.991428571428571,
+    "speech": 3.6019501133786846,
+    "end": 13.813378684807256
+   },
+   {
+    "cap": "Aujourd'hui, pas de Rico. C'est le championnat de France.",
+    "scene": "france_start",
+    "start": 13.813378684807256,
+    "speech": 3.215124716553288,
+    "end": 17.248503401360544
+   },
+   {
+    "cap": "160 coureurs au départ. Et parmi eux, Prune.",
+    "scene": "france_peloton",
+    "start": 17.248503401360544,
+    "speech": 3.5586167800453516,
+    "end": 21.027120181405895
+   },
+   {
+    "cap": "38 ans, 3 titres de champion de France. Le grand favori.",
+    "scene": "prune_intro",
+    "start": 21.027120181405895,
+    "speech": 4.316689342403628,
+    "end": 25.563809523809525
+   },
+   {
+    "cap": "Pendant 140 kilomètres, Kiwan reste collé à sa roue.",
+    "scene": "france_peloton",
+    "start": 25.563809523809525,
+    "speech": 3.654965986394558,
+    "end": 29.43877551020408
+   },
+   {
+    "cap": "À 10 kilomètres de l'arrivée, ils ne sont plus que deux devant.",
+    "scene": "duo_10km",
+    "start": 29.43877551020408,
+    "speech": 3.0160090702947846,
+    "end": 32.674784580498866
+   },
+   {
+    "cap": "Et soudain… PSSSHT ! Le pneu de Kiwan est à plat. Crevaison !",
+    "scene": "puncture",
+    "start": 32.674784580498866,
+    "speech": 5.388163265306122,
+    "end": 38.28294784580499
+   },
+   {
+    "cap": "Lila bondit de la voiture, une roue neuve à la main. 15 secondes, et il repart.",
+    "scene": "wheel_change",
+    "start": 38.28294784580499,
+    "speech": 5.08687074829932,
+    "end": 43.58981859410431
+   },
+   {
+    "cap": "Mais Prune est déjà loin. 30 secondes d'avance.",
+    "scene": "chase_gap",
+    "start": 43.58981859410431,
+    "speech": 3.181609977324263,
+    "end": 46.99142857142857
+   },
+   {
+    "cap": "Kiwan serre les dents. Il revient. 20 secondes. 10. Il le voit !",
+    "scene": "chase_back",
+    "start": 46.99142857142857,
+    "speech": 4.671133786848072,
+    "end": 51.882562358276644
+   },
+   {
+    "cap": "Trop tard. Prune passe la ligne en premier. Kiwan finit deuxième, à 5 secondes.",
+    "scene": "france_finish",
+    "start": 51.882562358276644,
+    "speech": 4.868730158730159,
+    "end": 56.9712925170068
+   },
+   {
+    "cap": "Deuxième du championnat de France, à 16 ans. Papi Figue a les larmes aux yeux.",
+    "scene": "france_podium",
+    "start": 56.9712925170068,
+    "speech": 4.616281179138322,
+    "end": 61.80757369614513
+   },
+   {
+    "cap": "« Tu n'as pas perdu, petit. Tu viens de montrer qui tu es. »",
+    "scene": "fig_proud",
+    "start": 61.80757369614513,
+    "speech": 2.700839002267574,
+    "end": 64.7284126984127
+   },
+   {
+    "cap": "Le soir, son téléphone sonne. Un numéro inconnu.",
+    "scene": "phone_ring",
+    "start": 64.7284126984127,
+    "speech": 3.974421768707483,
+    "end": 68.92283446712018
+   },
+   {
+    "cap": "C'est le sélectionneur de l'équipe de France : « Kiwan, tu es retenu pour les Mondiaux de Mangoville ! »",
+    "scene": "selection_call",
+    "start": 68.92283446712018,
+    "speech": 5.067233560090703,
+    "end": 74.21006802721088
+   },
+   {
+    "cap": "Kiwan face aux meilleurs du monde ? Suite dans l'épisode 14 !",
+    "scene": "teaser",
+    "start": 74.21006802721088,
+    "speech": 4.518503401360544,
+    "end": 80.14857142857143
+   }
+  ]
  }
 }

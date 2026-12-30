@@ -2213,6 +2213,206 @@ def parking_night(ctx, t, d, part, talk=False):
 def parking_whisper(ctx, t, d, part): parking_night(ctx, t, d, part, talk=True)
 
 
+
+# ------------------------------------------------------------------ episode 13
+def prune(ctx, x, y, s=1.0, t=0, mouth_k='smirk', legs=True):
+    simple_fruit(ctx, 'plum', x, y, s, t, mouth_k=mouth_k, legs=legs)
+    ctx.save(); ctx.translate(x, y - 85 * s); ctx.scale(1, 0.35)
+    ctx.arc(0, 0, 115 * s, math.pi, 2 * math.pi); ctx.restore(); src(ctx, '#ffffff'); ctx.fill()
+    ctx.rectangle(x - 118 * s, y - 92 * s, 236 * s, 18 * s); src(ctx, '#1e5aa8'); ctx.fill()
+    for sx in (-1, 1):
+        ctx.save(); ctx.translate(x + 5 * s + sx * 22 * s, y + 22 * s); ctx.scale(sx, 1)
+        ctx.move_to(0, 0); ctx.curve_to(20 * s, -8 * s, 40 * s, 0, 46 * s, 14 * s); ctx.curve_to(30 * s, 8 * s, 14 * s, 10 * s, 0, 8 * s)
+        ctx.close_path(); ctx.restore(); src(ctx, '#e8e8e8'); ctx.fill()
+
+def fruit_rider(ctx, kind, x, y, s=1.0, t=0, pedal=True, col='#888', **kw):
+    ctx.new_path()
+    seat, head, pedals = bike(ctx, x, y, s, t, spin=pedal, rusty=False, col=col)
+    bob = 4 * s * math.sin(t * 12) if pedal else 0
+    bx, by = seat[0] + 30 * s, seat[1] - 120 * s + bob
+    ctx.set_line_width(12 * s); ctx.set_line_cap(cairo.LINE_CAP_ROUND); src(ctx, '#3a2a1e')
+    for p in pedals:
+        knee = ((bx + p[0]) / 2 + 40 * s, (by + 100 * s + p[1]) / 2 - 20 * s)
+        ctx.move_to(bx, by + 100 * s); ctx.line_to(*knee); ctx.line_to(*p)
+    ctx.stroke()
+    if kind == 'prune':
+        prune(ctx, bx, by, 0.5 * s, t, legs=False, **kw)
+    else:
+        simple_fruit(ctx, kind, bx, by, 0.5 * s, t, mouth_k=kw.get('mouth_k', 'smile'), legs=False)
+
+def france_hook(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.12, cy=1000)
+    day_bg(ctx); banner(ctx, 'CHAMPIONNAT DE FRANCE', '#1e5aa8')
+    for i, (k, x, c) in enumerate((('apple', 200, '#c0392b'), ('prune', 540, '#1e5aa8'), ('orange', 880, '#e67e22'))):
+        fruit_rider(ctx, k, x, GY - 120, 0.55, 0, pedal=False, col=c)
+    rider(ctx, 'kiwi', 540, GY + 100, 0.85, 0, pedal=False, mouth_k='o', sweat=True, look=(0, -0.2))
+    tag(ctx, 540, 760, '16 ANS', k=ease((t - 0.4) / 0.25))
+
+def france_start(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=1000)
+    day_bg(ctx); banner(ctx, 'CHAMPIONNAT DE FRANCE', '#1e5aa8')
+    crowd(ctx, t, 1130, 9)
+    fig(ctx, 200, 1000, 0.65, t)
+    strawberry(ctx, 880, 1010, 0.6, t, mouth_k='smile', arm=0.8 * abs(math.sin(t * 3)))
+    rider(ctx, 'kiwi', 540, GY - 60, 0.7, 0, pedal=False, mouth_k='smile', mood='mean', look=(0, -0.1))
+    num_bib(ctx, 540, GY - 160, 0.8)
+
+def france_peloton(ctx, t, d, part):
+    day_bg(ctx); trees(ctx, t, 400); road_lines(ctx, t, 1100)
+    for i, (k, x, y, s, c) in enumerate((('apple', 860, GY - 120, 0.5, '#c0392b'), ('lemon', 260, GY - 110, 0.5, '#2a6ad0'),
+                                          ('orange', 160, GY + 40, 0.6, '#e67e22'), ('apple', 900, GY + 60, 0.6, '#8e44ad'))):
+        fruit_rider(ctx, k, x + 10 * math.sin(t * 3 + i), y, s, t + i, col=c)
+    fruit_rider(ctx, 'prune', 600, GY - 150, 0.55, t, col='#1e5aa8')
+    rider(ctx, 'kiwi', 480, GY + 90, 0.75, t, mood='mean', mouth_k='smirk', look=(0.5, -0.2))
+    for i in range(6):
+        y = 700 + i * 90; off = (t * 1400 + i * 170) % 1300
+        ctx.rectangle(W - off, y, 120, 6); src(ctx, '#ffffff', 0.5); ctx.fill()
+
+def prune_intro(ctx, t, d, part):
+    cam(ctx, t, d, 1.08, 1.2, cy=950)
+    day_bg(ctx); trees(ctx, 0, 0)
+    ctx.set_source(rad(540, 950, 0, 600, [(0, '#ffe7a0', 0.4), (1, '#ffe7a0', 0)])); ctx.paint()
+    prune(ctx, 540, 960, 1.6, t, mouth_k='smirk')
+    tag(ctx, 540, 560, 'PRUNE · 38 ANS', col='#ffffff', k=ease((t - 0.2) / 0.25))
+    k = ease((t - d * 0.4) / 0.3)
+    if k > 0:
+        for i in range(3):
+            x = 380 + i * 160
+            ctx.arc(x, 1420, 55 * k, 0, 2 * math.pi); src(ctx, '#f1c40f'); ctx.fill()
+            ctx.select_font_face('Anton'); ctx.set_font_size(60 * k); e = te(ctx, '1')
+            ctx.move_to(x - e.x_advance / 2, 1442); src(ctx, '#7a5a00'); ctx.show_text('1')
+        tag(ctx, 540, 1560, 'GRAND FAVORI', k=k)
+
+def duo_10km(ctx, t, d, part):
+    day_bg(ctx, 'sunset'); trees(ctx, t, 300); road_lines(ctx, t, 1200)
+    km_panel(ctx, 880 - 500 * (t / d), 760, '10 KM')
+    fruit_rider(ctx, 'prune', 640, GY - 60, 0.7, t, col='#1e5aa8')
+    rider(ctx, 'kiwi', 300, GY + 80, 0.75, t, mood='mean', mouth_k='smirk', look=(0.6, 0))
+
+def puncture(ctx, t, d, part):
+    cam(ctx, t, d, 1.15, 1.3, cy=1050)
+    day_bg(ctx, 'sunset'); road_lines(ctx, t * (1 - 0.6 * clamp01(t / d)), 900)
+    shake = 8 * math.sin(t * 40) * clamp01((t - d * 0.3) / 0.2)
+    rider(ctx, 'kiwi', 500 + shake, GY + 40, 0.9, t * 0.6, mood='sad', mouth_k='o', sweat=True, look=(0.4, 0.5))
+    k = clamp01((t - d * 0.25) / 0.3)
+    if k > 0:
+        fx, fy = 500 + 150 * 0.9, GY + 40 + 70 * 0.9
+        for i in range(10):
+            a = -0.3 - i * 0.28; r = 40 + 120 * ((t * 2 + i * 0.1) % 1)
+            ctx.arc(fx + r * math.cos(a), fy + r * math.sin(a), 10, 0, 2 * math.pi); src(ctx, '#ffffff', 0.7 * (1 - ((t * 2 + i * 0.1) % 1))); ctx.fill()
+        ctx.select_font_face('Anton'); ctx.set_font_size(150 * (0.6 + 0.4 * k)); e = te(ctx, 'PSSSHT !')
+        ctx.move_to(540 - e.x_advance / 2, 780); ctx.text_path('PSSSHT !')
+        ctx.set_line_width(14); src(ctx, '#000'); ctx.stroke_preserve(); src(ctx, '#ffffff'); ctx.fill()
+    if t > d * 0.6: tag(ctx, 540, 900, 'CREVAISON !', col='#e53935', k=ease((t - d * 0.6) / 0.25))
+
+def wheel_change(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=1000)
+    day_bg(ctx, 'sunset'); road_lines(ctx, 0, 0)
+    rrect(ctx, 620, 820, 420, 260, 30); src(ctx, '#f4f4f4'); ctx.fill()
+    ctx.rectangle(660, 860, 160, 90); src(ctx, '#8fd3ff'); ctx.fill()
+    for x in (700, 960): ctx.arc(x, 1090, 50, 0, 2 * math.pi); src(ctx, '#1a1a1a'); ctx.fill()
+    rider(ctx, 'kiwi', 300, GY - 20, 0.75, 0, pedal=False, mood='mean', mouth_k='o', sweat=True, look=(0.6, 0))
+    x = 900 - 380 * ease(t / (d * 0.4))
+    strawberry(ctx, x, 1000, 0.75, t, mouth_k='o', arm=0.9)
+    ctx.arc(x + 90, 920, 85, 0, 2 * math.pi); ctx.set_line_width(14); src(ctx, '#1a1a1a'); ctx.stroke()
+    rrect(ctx, 380, 560, 320, 150, 30); src(ctx, '#111', 0.85); ctx.fill()
+    big_timer(ctx, 540, 680, '%d S' % min(15, int(15 * clamp01(t / (d * 0.85)))), 120, '#ffd36b')
+
+def chase_gap(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.08, cy=1000)
+    _climb_road(ctx, t, 600)
+    fruit_rider(ctx, 'prune', 820, GY - 120, 0.4, t, col='#1e5aa8')
+    rider(ctx, 'kiwi', 300, GY - 40, 0.8, t * 1.4, mood='mean', mouth_k='o', sweat=True, look=(0.6, -0.2))
+    ctx.restore()
+    rrect(ctx, 290, 560, 500, 170, 30); src(ctx, '#111', 0.85); ctx.fill()
+    big_timer(ctx, 540, 700, '+30 S', 140, '#ff6b5a')
+
+def chase_back(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.12, cy=1000)
+    _climb_road(ctx, t, 800)
+    p = clamp01(t / d)
+    fruit_rider(ctx, 'prune', 820 - 120 * p, GY - 120 + 40 * p, 0.4 + 0.2 * p, t, col='#1e5aa8')
+    rider(ctx, 'kiwi', 300 + 80 * p, GY - 40, 0.8, t * 1.8, mood='mean', mouth_k='smirk', sweat=True, look=(0.6, -0.2))
+    ctx.restore()
+    gap = [30, 20, 10, 5][min(3, int(p * 4))]
+    rrect(ctx, 290, 560, 500, 170, 30); src(ctx, '#111', 0.85); ctx.fill()
+    big_timer(ctx, 540, 700, '+%d S' % gap, 140, '#7be07b' if gap <= 10 else '#ffd36b')
+
+def france_finish(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.12, cy=1000)
+    day_bg(ctx, 'sunset'); banner(ctx, 'ARRIVÉE', '#1e5aa8')
+    crowd(ctx, t, 1120, 9)
+    x = 300 + 500 * ease(t / (d * 0.5))
+    fruit_rider(ctx, 'prune', x, GY - 40, 0.75, t, col='#1e5aa8')
+    x2 = 0 + 400 * ease((t - d * 0.3) / (d * 0.6))
+    rider(ctx, 'kiwi', x2, GY + 40, 0.75, t, mood='sad', mouth_k='o', sweat=True, look=(0.6, 0))
+    if t > d * 0.55: tag(ctx, 540, 760, '2e · +5 S', col='#ffffff', k=ease((t - d * 0.55) / 0.25))
+
+def france_podium(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=1000)
+    day_bg(ctx, 'sunset'); banner(ctx, 'CHAMPIONNAT DE FRANCE', '#1e5aa8')
+    crowd(ctx, t, 1420, 9)
+    for x, h, n in ((540, 260, '1'), (250, 170, '2'), (830, 110, '3')):
+        ctx.rectangle(x - 140, 1300 - h, 280, h + 40); src(ctx, '#f4f4f4'); ctx.fill()
+        ctx.select_font_face('Anton'); ctx.set_font_size(90); e = te(ctx, n)
+        ctx.move_to(x - e.x_advance / 2, 1300 - h + 105); src(ctx, '#c0392b'); ctx.show_text(n)
+    prune(ctx, 540, 900, 0.7, t, mouth_k='smile')
+    kiwi(ctx, 250, 880, 0.55, t, mouth_k='smile', arm=0.9, wave=1.0, look=(0, -0.2))
+    simple_fruit(ctx, 'orange', 830, 1050, 0.55, t, mouth_k='smile')
+    fig(ctx, 140, 1450, 0.5, t)
+    strawberry(ctx, 950, 1460, 0.5, t, mouth_k='smile', arm=0.9 * abs(math.sin(t * 6)))
+    if t > d * 0.5:
+        drop(ctx, 168, 1365 + 20 * ((t * 0.8) % 1), 9)
+
+def drop(ctx, x, y, r, col='#8fd3ff'):
+    ctx.move_to(x, y - r * 2); ctx.curve_to(x + r, y - r, x + r, y + r * 0.8, x, y + r * 0.8)
+    ctx.curve_to(x - r, y + r * 0.8, x - r, y - r, x, y - r * 2); src(ctx, col); ctx.fill()
+
+def fig_proud(ctx, t, d, part):
+    cam(ctx, t, d, 1.1, 1.22, cy=920)
+    ctx.set_source(lin(0, 0, 0, H, [(0, '#ffcf7a', 1), (1, '#b97a3a', 1)])); ctx.paint()
+    fig(ctx, 400, 1000, 1.3, t)
+    kiwi(ctx, 820, 1080, 0.7, t, mouth_k='smile', look=(-0.6, -0.2))
+    cur = "TU N'AS PAS PERDU." if t < d * 0.45 else 'TU AS MONTRÉ QUI TU ES.'
+    bubble(ctx, 520, 600, 800, 140, cur, 58, tail=(-1, 1))
+
+def _call_screen(name, sub, col):
+    def scr(c, x0, y0, w, h, tt):
+        c.rectangle(x0, y0, w, h); c.set_source(lin(0, y0, 0, y0 + h, [(0, col, 1), (1, '#0d0f14', 1)])); c.fill()
+        c.arc(x0 + w / 2, y0 + 230, 90, 0, 2 * math.pi); src(c, '#ffffff', 0.25); c.fill()
+        c.select_font_face('Anton'); c.set_font_size(54); e = te(c, name)
+        c.move_to(x0 + w / 2 - e.x_advance / 2, y0 + 400); src(c, '#ffffff'); c.show_text(name)
+        c.set_font_size(34); e = te(c, sub)
+        c.move_to(x0 + w / 2 - e.x_advance / 2, y0 + 450); src(c, '#ffffff', 0.7); c.show_text(sub)
+        for k, (cx, cc) in enumerate(((x0 + w * 0.28, '#e53935'), (x0 + w * 0.72, '#43a047'))):
+            r = 52 + (6 * math.sin(tt * 8) if k == 1 else 0)
+            c.arc(cx, y0 + h - 140, r, 0, 2 * math.pi); src(c, cc); c.fill()
+    return scr
+
+def phone_ring(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.12, cy=960)
+    bedroom(ctx)
+    phone(ctx, 540, 1000, 460, 780, t, _call_screen('NUMÉRO INCONNU', 'appel entrant…', '#2a3a5a'), tilt=0.04 * math.sin(t * 30))
+    for i in range(3):
+        r = 300 + i * 60 + 40 * ((t * 2) % 1)
+        ctx.arc(540, 1000, r, -0.6, 0.6); ctx.set_line_width(10); src(ctx, '#ffd36b', 0.5 * (1 - (t * 2) % 1)); ctx.stroke()
+        ctx.arc(540, 1000, r, math.pi - 0.6, math.pi + 0.6); ctx.stroke()
+
+def selection_call(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=1000)
+    bedroom(ctx)
+    jump = 60 * abs(math.sin(t * 6)) * clamp01((t - d * 0.6) / 0.2)
+    kiwi(ctx, 540, 1020 - jump, 0.9, t, mouth_k='o' if t < d * 0.6 else 'smile', helmet=False, arm=0.9, wave=1.0 if t > d * 0.6 else 0, look=(0, -0.1))
+    phone(ctx, 760, 900 - jump, 120, 210, t, _call_screen('', '', '#1e5aa8'), tilt=0.3)
+    bubble(ctx, 540, 600, 820, 140, 'TU ES RETENU !', 70, tail=(0.6, 1))
+    if t > d * 0.6:
+        tag(ctx, 540, 1500, 'MONDIAUX DE MANGOVILLE', k=ease((t - d * 0.6) / 0.25))
+        for i in range(18):
+            rnd = random.Random(i); p = (t * 0.7 + rnd.random()) % 1
+            ctx.rectangle(rnd.uniform(60, 1020), 420 + p * 800, 14, 22)
+            src(ctx, ['#e53935', '#fdd835', '#1e88e5', '#43a047'][i % 4], (1 - p)); ctx.fill()
+
+
 SCENES = {k: v for k, v in globals().items() if k in (
     'hook kiwan_intro old_bike club_arrive rico_intro gang mock laugh puddle ride_start climb alone finish_mock '
     'night_sad shadow_fig teaser phone_hook banana_filming phone_montage video_title views_counter school_hall school_mock '
@@ -2226,9 +2426,10 @@ SCENES = {k: v for k, v in globals().items() if k in (
     'record_hook rain_climb months record_app record_app_new record_climb record_climb_b record_sprint chrono_stop record_joy rico_fists '
     'regional_hook regional_start last_col kiwan_attack gap_grow solo_climb win_line rico_second podium podium_lean rico_whisper '
     'rumor_hook rumor_spread dope_wait dope_test school_cheat cpe_talk lila_run '
-    'proof_hook video_scrub video_zoom proof_coach rico_suspended banano_approach banano_sorry parking_night parking_whisper').split()}
-TITLES = {1: ('LE PETIT KIWI', 'QUE TOUT LE MONDE MOQUAIT'), 2: ('KIWI-POILU', 'LA VIDÉO QUI A TOUT CHANGÉ'), 3: ('PAPI FIGUE', 'LE SECRET DU VIEUX CHAMPION'), 4: ('LE CÂBLE COUPÉ', 'CE N\'ÉTAIT PAS UN ACCIDENT'), 5: ('5 H DU MATIN', 'DIX MONTÉES DU COL'), 6: ('LA COURSE DE FRUITVILLE', 'SA PREMIÈRE COURSE'), 7: ('LES COMMENTAIRES', 'IL FAUT EN PARLER'), 8: ('LE SECRET DE PAPI FIGUE', 'QUARANTE ANS DE SILENCE'), 9: ('LE RECORD DU PÉPIN', 'DOUZE MINUTES QUARANTE'), 10: ('LE CHAMPIONNAT RÉGIONAL', 'LE DUEL CONTRE RICO'), 11: ('LA RUMEUR', 'ON L\'APPELLE LE TRICHEUR'), 12: ('DÉMASQUÉ', 'LA PREUVE DANS LA VIDÉO')}
+    'proof_hook video_scrub video_zoom proof_coach rico_suspended banano_approach banano_sorry parking_night parking_whisper '
+    'france_hook france_start france_peloton prune_intro duo_10km puncture wheel_change chase_gap chase_back france_finish france_podium fig_proud phone_ring selection_call').split()}
+TITLES = {1: ('LE PETIT KIWI', 'QUE TOUT LE MONDE MOQUAIT'), 2: ('KIWI-POILU', 'LA VIDÉO QUI A TOUT CHANGÉ'), 3: ('PAPI FIGUE', 'LE SECRET DU VIEUX CHAMPION'), 4: ('LE CÂBLE COUPÉ', 'CE N\'ÉTAIT PAS UN ACCIDENT'), 5: ('5 H DU MATIN', 'DIX MONTÉES DU COL'), 6: ('LA COURSE DE FRUITVILLE', 'SA PREMIÈRE COURSE'), 7: ('LES COMMENTAIRES', 'IL FAUT EN PARLER'), 8: ('LE SECRET DE PAPI FIGUE', 'QUARANTE ANS DE SILENCE'), 9: ('LE RECORD DU PÉPIN', 'DOUZE MINUTES QUARANTE'), 10: ('LE CHAMPIONNAT RÉGIONAL', 'LE DUEL CONTRE RICO'), 11: ('LA RUMEUR', 'ON L\'APPELLE LE TRICHEUR'), 12: ('DÉMASQUÉ', 'LA PREUVE DANS LA VIDÉO'), 13: ('LE CHAMPIONNAT DE FRANCE', 'FACE AUX MEILLEURS')}
 HL = {'KIWI', 'KIWI.', 'KIWAN.', 'KIWAN', 'CHAMPION', 'MONDE.', 'RICO.', 'RICO', 'BANANO', 'PASTEK.', 'BOUE.', 'DERNIER.',
-      'SEUL.', 'KIWI-POILU.', 'ARC-EN-CIEL.', 'ARRÊTER.', 'TRÉSOR', '10 000', 'DÉCHETTERIE', 'RIRE.', 'TRAC.', 'FILMÉE.', 'VUE.', 'BANANO', 'FILMÉ.', 'LARMES', 'POILU,', 'POILU.', '1 000', '10 000.', '50 000.', 'LYCÉE,', 'PLEURER.', 'COMMENTAIRES', 'CHAMBRE.', 'PERSONNE.', 'PORTE.', 'CHAMPIONS.', 'RELEVÉ.', 'VIOLET,', 'TOC.', 'SECRET.', 'PODIUM.', 'ARC-EN-CIEL.', 'MONDE ?', 'CONDITION.', 'JAMAIS.', 'ABANDONNER', 'SOURIT,', 'J\'ACCEPTE.', 'SALE', 'COUP.', 'FREINS.', 'RIEN.', 'VITE.', 'RAVIN.', 'VIVANT.', 'LILA.', 'COUPÉ', 'NET.', 'ACCIDENT,', 'ARRÊTES.', 'NOM.', 'CÂBLE', 'SAMEDI', 'PEUR.', 'NOIRE.', 'RÉVEIL', 'PÉPIN,', 'CHRONO', 'MONTÉES', 'MOINS.', 'BRÛLENT', 'VENTRE', 'VOMIT', 'GOURDE.', 'JAMAIS.', 'DIXIÈME', 'FAIT !', 'SURPRISE.', 'RÉCUP.', 'AMOUR.', 'VRAI', 'DOSSARD.', 'FRUITVILLE,', 'PRÊT ?', '300', 'COUREURS.', 'PAN !', 'VITE.', 'ENFERMENT.', 'IMPOSSIBLE.', 'MUR', 'OUVERTURE !', 'PASTEK', 'POUSSE.', 'BITUME.', 'SAIGNE.', 'RELÈVE,', '31E.', 'RIRE.', 'COURSE.', 'PLACE.', 'VIDÉO', '47.', '412', 'COMMENTAIRES.', 'GENTIL.', 'PARENTS', 'ADULTES.', 'SEUL.', 'DIRE.', 'MELON,', 'MELON', 'BUREAU.', 'COACH.', 'SOURIT.', 'MENT.', 'PROUVER', 'LYCÉE.', 'POING.', 'VÉLO.', 'ROUGES.', 'PAPI', 'FIGUE', 'SILENCE.', '1986.', 'FAVORI.', 'OMBRE.', 'COUDE,', 'RAVIN.', 'CASSÉE', 'ACCIDENT.', 'TU.', 'TAIRE.', 'GAGNER.', 'RECORD', 'REGRET,', 'LARME', 'CROIT.', 'PARLER.', 'MONDE.', 'RICO.', '12', 'PLUIE,', 'LÉGER,', 'RAPIDE.', 'MOIS.', 'CHRONO.', 'RECORD.', 'FOND.', 'HURLENT.', 'SOMMET.', 'RECORD !', 'POINGS.', 'RÉGIONAL.', 'CLASSEMENT,', '22', 'JAMAIS.', 'DUEL', 'ATTAQUE !', 'VICTOIRE !', 'RAGE.', 'TRICHES.', 'RUMEUR', 'PODIUM,', '40', 'ÉPUISER.', 'JOUER.', 'TRICHEUR', 'TRICHEUR.', 'TRICHEUR »', 'DOPE.', 'NÉGATIF.', 'CPE', 'RIEN.', 'BANANO.', 'ANTIDOPAGE.', 'MENSONGE.', 'TRICHES.', 'LÂCHENT', 'VÉRITÉ', 'PINCE.', 'GUET.', 'RAVIN.', 'SUSPENDU', 'SAISON.', 'PARDON,', 'TORT.', 'FINI,', 'KIWI.', 'PREUVE', 'ADULTES,', 'SEUL.'}
+      'SEUL.', 'KIWI-POILU.', 'ARC-EN-CIEL.', 'ARRÊTER.', 'TRÉSOR', '10 000', 'DÉCHETTERIE', 'RIRE.', 'TRAC.', 'FILMÉE.', 'VUE.', 'BANANO', 'FILMÉ.', 'LARMES', 'POILU,', 'POILU.', '1 000', '10 000.', '50 000.', 'LYCÉE,', 'PLEURER.', 'COMMENTAIRES', 'CHAMBRE.', 'PERSONNE.', 'PORTE.', 'CHAMPIONS.', 'RELEVÉ.', 'VIOLET,', 'TOC.', 'SECRET.', 'PODIUM.', 'ARC-EN-CIEL.', 'MONDE ?', 'CONDITION.', 'JAMAIS.', 'ABANDONNER', 'SOURIT,', 'J\'ACCEPTE.', 'SALE', 'COUP.', 'FREINS.', 'RIEN.', 'VITE.', 'RAVIN.', 'VIVANT.', 'LILA.', 'COUPÉ', 'NET.', 'ACCIDENT,', 'ARRÊTES.', 'NOM.', 'CÂBLE', 'SAMEDI', 'PEUR.', 'NOIRE.', 'RÉVEIL', 'PÉPIN,', 'CHRONO', 'MONTÉES', 'MOINS.', 'BRÛLENT', 'VENTRE', 'VOMIT', 'GOURDE.', 'JAMAIS.', 'DIXIÈME', 'FAIT !', 'SURPRISE.', 'RÉCUP.', 'AMOUR.', 'VRAI', 'DOSSARD.', 'FRUITVILLE,', 'PRÊT ?', '300', 'COUREURS.', 'PAN !', 'VITE.', 'ENFERMENT.', 'IMPOSSIBLE.', 'MUR', 'OUVERTURE !', 'PASTEK', 'POUSSE.', 'BITUME.', 'SAIGNE.', 'RELÈVE,', '31E.', 'RIRE.', 'COURSE.', 'PLACE.', 'VIDÉO', '47.', '412', 'COMMENTAIRES.', 'GENTIL.', 'PARENTS', 'ADULTES.', 'SEUL.', 'DIRE.', 'MELON,', 'MELON', 'BUREAU.', 'COACH.', 'SOURIT.', 'MENT.', 'PROUVER', 'LYCÉE.', 'POING.', 'VÉLO.', 'ROUGES.', 'PAPI', 'FIGUE', 'SILENCE.', '1986.', 'FAVORI.', 'OMBRE.', 'COUDE,', 'RAVIN.', 'CASSÉE', 'ACCIDENT.', 'TU.', 'TAIRE.', 'GAGNER.', 'RECORD', 'REGRET,', 'LARME', 'CROIT.', 'PARLER.', 'MONDE.', 'RICO.', '12', 'PLUIE,', 'LÉGER,', 'RAPIDE.', 'MOIS.', 'CHRONO.', 'RECORD.', 'FOND.', 'HURLENT.', 'SOMMET.', 'RECORD !', 'POINGS.', 'RÉGIONAL.', 'CLASSEMENT,', '22', 'JAMAIS.', 'DUEL', 'ATTAQUE !', 'VICTOIRE !', 'RAGE.', 'TRICHES.', 'RUMEUR', 'PODIUM,', '40', 'ÉPUISER.', 'JOUER.', 'TRICHEUR', 'TRICHEUR.', 'TRICHEUR »', 'DOPE.', 'NÉGATIF.', 'CPE', 'RIEN.', 'BANANO.', 'ANTIDOPAGE.', 'MENSONGE.', 'TRICHES.', 'LÂCHENT', 'VÉRITÉ', 'PINCE.', 'GUET.', 'RAVIN.', 'SUSPENDU', 'SAISON.', 'PARDON,', 'TORT.', 'FINI,', 'KIWI.', 'PREUVE', 'ADULTES,', 'SEUL.', 'PRUNE.', 'PRUNE', 'FRANCE.', 'FAVORI.', 'CREVAISON !', 'PSSSHT !', 'MONDIAUX', 'MANGOVILLE !', 'RETENU', '16', '160', '38', 'DEUXIÈME,', 'DEUXIÈME', 'VOIS !', 'INCONNU.'}
 FOCUS = {}
 ZS = {}

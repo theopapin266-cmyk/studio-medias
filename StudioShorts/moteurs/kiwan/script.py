@@ -245,3 +245,25 @@ EP12 = [
 ("Que prépare Rico ? Suite dans l'épisode treize.", "Que prépare Rico ? Suite dans l'épisode 13 !", "teaser"),
 ]
 PARTS[12] = [(a, b or a, c) for a, b, c in EP12]
+
+EP13 = [
+("Les meilleurs coureurs du pays. Une seule course. Et Kiwan n'a que seize ans.", "Les meilleurs coureurs du pays. Une seule course. Et Kiwan n'a que 16 ans.", "france_hook"),
+("La dernière fois, la vidéo de Banano a tout prouvé. Rico est suspendu pour la saison.", None, "rico_suspended"),
+("Mais sur le parking, Rico a murmuré : ce n'est pas fini, Kiwi.", "Mais sur le parking, Rico a murmuré : « Ce n'est pas fini, Kiwi. »", "parking_whisper"),
+("Aujourd'hui, pas de Rico. C'est le championnat de France.", None, "france_start"),
+("Cent soixante coureurs au départ. Et parmi eux, Prune.", "160 coureurs au départ. Et parmi eux, Prune.", "france_peloton"),
+("Trente-huit ans, trois titres de champion de France. Le grand favori.", "38 ans, 3 titres de champion de France. Le grand favori.", "prune_intro"),
+("Pendant cent quarante kilomètres, Kiwan reste collé à sa roue.", "Pendant 140 kilomètres, Kiwan reste collé à sa roue.", "france_peloton"),
+("À dix kilomètres de l'arrivée, ils ne sont plus que deux devant.", "À 10 kilomètres de l'arrivée, ils ne sont plus que deux devant.", "duo_10km"),
+("Et soudain, pssssht. Le pneu de Kiwan est à plat. Crevaison !", "Et soudain… PSSSHT ! Le pneu de Kiwan est à plat. Crevaison !", "puncture"),
+("Lila bondit de la voiture, une roue neuve à la main. Quinze secondes, et il repart.", "Lila bondit de la voiture, une roue neuve à la main. 15 secondes, et il repart.", "wheel_change"),
+("Mais Prune est déjà loin. Trente secondes d'avance.", "Mais Prune est déjà loin. 30 secondes d'avance.", "chase_gap"),
+("Kiwan serre les dents. Il revient. Vingt secondes. Dix. Il le voit !", "Kiwan serre les dents. Il revient. 20 secondes. 10. Il le voit !", "chase_back"),
+("Trop tard. Prune passe la ligne en premier. Kiwan finit deuxième, à cinq secondes.", "Trop tard. Prune passe la ligne en premier. Kiwan finit deuxième, à 5 secondes.", "france_finish"),
+("Deuxième du championnat de France, à seize ans. Papi Figue a les larmes aux yeux.", "Deuxième du championnat de France, à 16 ans. Papi Figue a les larmes aux yeux.", "france_podium"),
+("Tu n'as pas perdu, petit. Tu viens de montrer qui tu es.", "« Tu n'as pas perdu, petit. Tu viens de montrer qui tu es. »", "fig_proud"),
+("Le soir, son téléphone sonne. Un numéro inconnu.", None, "phone_ring"),
+("C'est le sélectionneur de l'équipe de France. Kiwan, tu es retenu pour les Mondiaux de Mangoville !", "C'est le sélectionneur de l'équipe de France : « Kiwan, tu es retenu pour les Mondiaux de Mangoville ! »", "selection_call"),
+("Kiwan face aux meilleurs du monde ? Suite dans l'épisode quatorze !", "Kiwan face aux meilleurs du monde ? Suite dans l'épisode 14 !", "teaser"),
+]
+PARTS[13] = [(a, b or a, c) for a, b, c in EP13]
