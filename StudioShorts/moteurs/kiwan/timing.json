@@ -1589,5 +1589,129 @@
     "end": 80.14857142857143
    }
   ]
+ },
+ "14": {
+  "total": 84.50623582766441,
+  "sents": [
+   {
+    "cap": "2 fois champion du monde. Jamais un sourire. Tout le monde l'appelle « le Mur ».",
+    "scene": "coco_hook",
+    "start": 0.15,
+    "speech": 5.111020408163266,
+    "end": 5.631020408163266
+   },
+   {
+    "cap": "La dernière fois, Kiwan a fini deuxième du championnat de France. À 16 ans.",
+    "scene": "france_podium",
+    "start": 5.631020408163266,
+    "speech": 5.469750566893424,
+    "end": 11.32077097505669
+   },
+   {
+    "cap": "Et le soir même, le sélectionneur l'a appelé. Il est retenu pour les Mondiaux !",
+    "scene": "selection_call",
+    "start": 11.32077097505669,
+    "speech": 4.33421768707483,
+    "end": 15.874988662131518
+   },
+   {
+    "cap": "Ce matin, c'est son premier stage avec l'équipe nationale.",
+    "scene": "stage_arrive",
+    "start": 15.874988662131518,
+    "speech": 4.717936507936508,
+    "end": 20.812925170068027
+   },
+   {
+    "cap": "Autour de lui, les meilleurs coureurs du monde. Et au milieu d'eux : Coco.",
+    "scene": "stage_riders",
+    "start": 20.812925170068027,
+    "speech": 4.112789115646258,
+    "end": 25.145714285714284
+   },
+   {
+    "cap": "Une noix de coco toute poilue, venue des Îles Coco. Double champion du monde.",
+    "scene": "coco_intro",
+    "start": 25.145714285714284,
+    "speech": 5.572426303854876,
+    "end": 30.93814058956916
+   },
+   {
+    "cap": "Kiwan s'approche, la main tendue : « Salut, moi c'est Kiwan ! »",
+    "scene": "coco_meet",
+    "start": 30.93814058956916,
+    "speech": 3.582925170068027,
+    "end": 34.74106575963719
+   },
+   {
+    "cap": "Coco ne lui serre pas la main. Il le regarde de haut, et ricane.",
+    "scene": "coco_cold",
+    "start": 34.74106575963719,
+    "speech": 4.392539682539683,
+    "end": 39.35360544217687
+   },
+   {
+    "cap": "« Tiens… voilà la petite boule de poils. »",
+    "scene": "coco_mock",
+    "start": 39.35360544217687,
+    "speech": 3.4734467120181405,
+    "end": 43.047052154195015
+   },
+   {
+    "cap": "Première sortie du stage. Dès le départ, Coco impose un rythme d'enfer.",
+    "scene": "coco_pace",
+    "start": 43.047052154195015,
+    "speech": 4.56249433106576,
+    "end": 47.82954648526078
+   },
+   {
+    "cap": "Dans la montée, Kiwan s'accroche. Mais Coco accélère encore. Et encore.",
+    "scene": "coco_climb",
+    "start": 47.82954648526078,
+    "speech": 5.721269841269841,
+    "end": 53.77081632653062
+   },
+   {
+    "cap": "Au sommet, Coco l'attend, les bras croisés. 2 minutes d'avance.",
+    "scene": "coco_summit",
+    "start": 53.77081632653062,
+    "speech": 4.717891156462585,
+    "end": 58.708707482993205
+   },
+   {
+    "cap": "Le soir, Kiwan appelle Papi Figue : « Il est trop fort pour moi. »",
+    "scene": "kiwan_call",
+    "start": 58.708707482993205,
+    "speech": 4.789115646258503,
+    "end": 63.717823129251705
+   },
+   {
+    "cap": "« Un mur, ça ne se contourne pas, petit. Ça s'escalade. Une pierre après l'autre. »",
+    "scene": "fig_call",
+    "start": 63.717823129251705,
+    "speech": 5.1728798185941045,
+    "end": 69.11070294784581
+   },
+   {
+    "cap": "Le lendemain, au briefing, le sélectionneur annonce le capitaine de route.",
+    "scene": "briefing",
+    "start": 69.11070294784581,
+    "speech": 4.538866213151928,
+    "end": 73.86956916099774
+   },
+   {
+    "cap": "Et ce nom, Kiwan le connaît par cœur… RICO !",
+    "scene": "captain_reveal",
+    "start": 73.86956916099774,
+    "speech": 3.2570748299319727,
+    "end": 77.34664399092972
+   },
+   {
+    "cap": "Réintégré après sa sanction, Rico sera son capitaine. Suite dans l'épisode 15 !",
+    "scene": "teaser",
+    "start": 77.34664399092972,
+    "speech": 5.739591836734694,
+    "end": 84.50623582766441
+   }
+  ]
  }
 }

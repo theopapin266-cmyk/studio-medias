@@ -1895,7 +1895,7 @@ def regional_start(ctx, t, d, part):
 
 def last_col(ctx, t, d, part):
     day_bg(ctx, 'sunset')
-    ctx.move_to(0, 1250); ctx.line_to(700, 620); ctx.line_to(W, 760); ctx.line_to(W, H); ctx.line_to(0, H); ctx.close_path(); src(ctx, '#4b8a43'); ctx.fill()
+    ctx.move_to(0, 1250); ctx.line_to(700, 620); ctx.line_to(W, 880); ctx.line_to(W, H); ctx.line_to(0, H); ctx.close_path(); src(ctx, '#4b8a43'); ctx.fill()
     ctx.move_to(0, 1400); ctx.curve_to(400, 1250, 500, 900, 700, 640); ctx.set_line_width(40); src(ctx, '#55565c'); ctx.stroke()
     km_panel(ctx, 820, 1050, '8 KM')
     tag(ctx, 540, 560, 'DERNIER COL', col='#ff8a3a', k=ease((t - 0.2) / 0.25))
@@ -2413,6 +2413,219 @@ def selection_call(ctx, t, d, part):
             src(ctx, ['#e53935', '#fdd835', '#1e88e5', '#43a047'][i % 4], (1 - p)); ctx.fill()
 
 
+
+# ------------------------------------------------------------------ episode 14
+def coco(ctx, x, y, s=1.0, t=0, mouth_k='flat', mood='mean', arms='crossed', legs=True, look=(0.2, 0)):
+    ctx.new_path()
+    if legs:
+        limbs(ctx, x, y + 70 * s, s * 1.05, '#3a2414', 0, 0, True, t)
+    ctx.save(); ctx.translate(x, y); ctx.scale(1, 0.97)
+    ctx.arc(0, 0, 140 * s, 0, 2 * math.pi); ctx.restore()
+    ctx.set_source(rad(x - 45 * s, y - 55 * s, 10 * s, 190 * s, [(0, '#9a6a3e', 1), (1, '#4a2c14', 1)])); ctx.fill()
+    rnd = random.Random(14)
+    ctx.set_line_width(3.2 * s); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(110):
+        a = rnd.uniform(0, 2 * math.pi); r0 = rnd.uniform(60, 138) * s; L = rnd.uniform(14, 30) * s
+        px, py = x + r0 * math.cos(a), y + r0 * math.sin(a)
+        da = a + rnd.uniform(-0.9, 0.9)
+        ctx.move_to(px, py); ctx.line_to(px + L * math.cos(da), py + L * math.sin(da))
+        src(ctx, '#2e1a0a' if i % 2 else '#b38050', 0.75); ctx.stroke()
+    for dx, dy in ((-28, -105), (28, -105), (0, -80)):
+        ctx.arc(x + dx * s, y + dy * s, 11 * s, 0, 2 * math.pi); src(ctx, '#20120a'); ctx.fill()
+    for k, c in enumerate(('#1e88e5', '#e53935', '#111111', '#fdd835', '#43a047')):
+        ctx.save(); ctx.translate(x, y); ctx.arc(0, 0, 141 * s, 0, 2 * math.pi); ctx.restore(); ctx.save(); ctx.clip()
+        ctx.rectangle(x - 150 * s, y + 62 * s + k * 13 * s, 300 * s, 13 * s); src(ctx, c); ctx.fill(); ctx.restore()
+    eyes(ctx, x + 5 * s, y - 25 * s, 24 * s, look, '#3a2a1a', mood=mood)
+    if mouth_k == 'flat':
+        ctx.move_to(x - 25 * s, y + 32 * s); ctx.line_to(x + 35 * s, y + 32 * s)
+        ctx.set_line_width(7 * s); src(ctx, '#20120a'); ctx.stroke()
+    else:
+        mouth(ctx, x + 5 * s, y + 32 * s, 50 * s, mouth_k)
+    if arms == 'crossed':
+        ctx.set_line_width(14 * s); ctx.set_line_cap(cairo.LINE_CAP_ROUND); src(ctx, '#3a2414')
+        ctx.move_to(x - 120 * s, y + 40 * s); ctx.curve_to(x - 60 * s, y + 70 * s, x + 20 * s, y + 70 * s, x + 70 * s, y + 45 * s); ctx.stroke()
+        ctx.move_to(x + 120 * s, y + 40 * s); ctx.curve_to(x + 60 * s, y + 58 * s, x - 20 * s, y + 58 * s, x - 70 * s, y + 52 * s); ctx.stroke()
+
+def coco_rider(ctx, x, y, s=1.0, t=0, pedal=True, **kw):
+    ctx.new_path()
+    seat, head, pedals = bike(ctx, x, y, s, t, spin=pedal, rusty=False, col='#6b3e1e')
+    bob = 4 * s * math.sin(t * 12) if pedal else 0
+    bx, by = seat[0] + 30 * s, seat[1] - 120 * s + bob
+    ctx.set_line_width(12 * s); ctx.set_line_cap(cairo.LINE_CAP_ROUND); src(ctx, '#3a2414')
+    for p in pedals:
+        knee = ((bx + p[0]) / 2 + 40 * s, (by + 100 * s + p[1]) / 2 - 20 * s)
+        ctx.move_to(bx, by + 100 * s); ctx.line_to(*knee); ctx.line_to(*p)
+    ctx.move_to(bx + 60 * s, by + 20 * s); ctx.line_to(head[0] + 50 * s, head[1] - 20 * s)
+    ctx.stroke()
+    coco(ctx, bx, by, 0.5 * s, t, arms=None, legs=False, **kw)
+
+def camp_bg(ctx):
+    day_bg(ctx)
+    ctx.rectangle(80, 640, 920, 420); src(ctx, '#e9e4da'); ctx.fill()
+    ctx.rectangle(80, 640, 920, 60); src(ctx, '#1e5aa8'); ctx.fill()
+    for i in range(4):
+        ctx.rectangle(150 + i * 220, 760, 130, 150); src(ctx, '#8fd3ff'); ctx.fill()
+    ctx.select_font_face('Anton'); ctx.set_font_size(44); txt = 'CENTRE NATIONAL'
+    e = te(ctx, txt); ctx.move_to(540 - e.x_advance / 2, 688); src(ctx, '#ffffff'); ctx.show_text(txt)
+
+def coco_hook(ctx, t, d, part):
+    cam(ctx, t, d, 1.15, 1.0, cy=950)
+    ctx.set_source(lin(0, 0, 0, H, [(0, '#2a1a10', 1), (1, '#0d0806', 1)])); ctx.paint()
+    for i in range(9):
+        for j in range(7):
+            ox = 70 if i % 2 else 0
+            rrect(ctx, j * 170 - 60 + ox, 380 + i * 95, 160, 85, 8); src(ctx, '#5a3a2a', 0.55); ctx.fill()
+    ctx.set_source(rad(540, 980, 0, 620, [(0, '#ffe7a0', 0.35), (1, '#ffe7a0', 0)])); ctx.paint()
+    coco(ctx, 540, 960, 2.0, t)
+    tag(ctx, 540, 1530, 'LE MUR', col='#ffffff', k=ease((t - 0.3) / 0.25))
+    k = ease((t - d * 0.3) / 0.3)
+    for i in range(2):
+        if k > 0:
+            ctx.arc(420 + i * 240, 1680, 60 * k, 0, 2 * math.pi); src(ctx, '#f1c40f'); ctx.fill()
+            ctx.arc(420 + i * 240, 1680, 40 * k, 0, 2 * math.pi); src(ctx, '#e0a800'); ctx.fill()
+
+def stage_arrive(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=1000)
+    camp_bg(ctx); banner(ctx, 'STAGE ÉQUIPE NATIONALE', '#1e5aa8')
+    x = 100 + 380 * ease(t / (d * 0.7))
+    kiwi(ctx, x, 1000, 0.75, t, mouth_k='o', look=(0.5, -0.2), sweat=True)
+    rrect(ctx, x - 130, 1060, 90, 110, 16); src(ctx, '#1e5aa8'); ctx.fill()
+    fig(ctx, 860, 1020, 0.55, t)
+
+def stage_riders(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.12, cy=1000)
+    camp_bg(ctx)
+    for k, x, c in (('apple', 170, '#c0392b'), ('orange', 900, '#e67e22'), ('lemon', 330, '#2a6ad0'), ('plum', 750, '#8e44ad')):
+        simple_fruit(ctx, k, x, 1050, 0.5, t, mouth_k='smile')
+    a = ease((t - d * 0.4) / 0.35)
+    ctx.set_source(rad(540, 960, 0, 360, [(0, '#ffd36b', 0.45 * a), (1, '#ffd36b', 0)])); ctx.paint()
+    coco(ctx, 540, 960, 0.85, t)
+    if a > 0: tag(ctx, 540, 560, 'COCO', k=a)
+    kiwi(ctx, 200, 1460, 0.6, t, mouth_k='o', look=(0.6, -0.4))
+
+def coco_intro(ctx, t, d, part):
+    cam(ctx, t, d, 1.05, 1.18, cy=950)
+    ctx.set_source(lin(0, 0, 0, H, [(0, '#2bb5c8', 1), (0.62, '#9fe6e0', 1), (0.62, '#f4dca0', 1), (1, '#e6c27a', 1)])); ctx.paint()
+    for x, h in ((160, 520), (920, 600)):
+        ctx.move_to(x, 1190); ctx.curve_to(x + 30, 1000, x + 10, 800, x + 40, 1190 - h); ctx.set_line_width(26); src(ctx, '#7a5530'); ctx.stroke()
+        for a in range(5):
+            ang = -math.pi / 2 + (a - 2) * 0.6
+            ctx.move_to(x + 40, 1190 - h); ctx.curve_to(x + 40 + 110 * math.cos(ang), 1190 - h + 60 * math.sin(ang) - 40,
+                                                         x + 40 + 180 * math.cos(ang), 1190 - h + 120 * math.sin(ang) + 60,
+                                                         x + 40 + 200 * math.cos(ang), 1190 - h + 160 + 80 * math.sin(ang))
+            ctx.set_line_width(22); src(ctx, '#2e8b3a'); ctx.stroke()
+    coco(ctx, 540, 1000, 1.4, t)
+    tag(ctx, 540, 660, 'ÎLES COCO', col='#ffffff', k=ease((t - 0.2) / 0.25))
+    k = ease((t - d * 0.45) / 0.3)
+    if k > 0: tag(ctx, 540, 1520, '2 × CHAMPION DU MONDE', k=k)
+
+def coco_meet(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=1000)
+    camp_bg(ctx)
+    coco(ctx, 760, 960, 0.95, t, look=(-0.5, 0.2))
+    x = 160 + 140 * ease(t / (d * 0.5))
+    kiwi(ctx, x, 1040, 0.7, t, mouth_k='smile', arm=0.6, look=(0.6, -0.3))
+    if t > d * 0.3: bubble(ctx, 380, 620, 640, 130, 'SALUT, MOI C\'EST KIWAN !', 50, tail=(-0.4, 1))
+
+def coco_cold(ctx, t, d, part, mock=False):
+    cam(ctx, t, d, 1.05, 1.2, cy=900)
+    camp_bg(ctx)
+    ctx.rectangle(0, 0, W, H); src(ctx, '#000000', 0.25); ctx.fill()
+    coco(ctx, 700, 900, 1.25, t, mouth_k='smirk' if (mock or t > d * 0.6) else 'flat', look=(-0.6, 0.5))
+    kiwi(ctx, 240, 1150, 0.6, t, mood='sad' if mock else 'normal', mouth_k='sad' if mock else 'o', arm=0.0 if mock else 0.6, look=(0.6, -0.5),
+         tear=((t * 0.8) % 1) if mock and t > d * 0.5 else 0.0)
+    if mock and t > d * 0.1: bubble(ctx, 600, 460, 860, 140, 'LA PETITE BOULE DE POILS.', 56, tail=(0.1, 1))
+
+def coco_mock(ctx, t, d, part): coco_cold(ctx, t, d, part, mock=True)
+
+def coco_pace(ctx, t, d, part):
+    day_bg(ctx); trees(ctx, t, 520); road_lines(ctx, t, 1300)
+    for i, (k, x, y, c) in enumerate((('apple', 200, GY - 120, '#c0392b'), ('orange', 880, GY - 110, '#e67e22'))):
+        fruit_rider(ctx, k, x + 8 * math.sin(t * 3 + i), y, 0.5, t + i, col=c)
+    coco_rider(ctx, 700, GY + 40, 0.8, t * 1.4)
+    rider(ctx, 'kiwi', 320, GY + 80, 0.72, t * 1.4, mood='mean', mouth_k='o', sweat=True, look=(0.6, -0.1))
+    for i in range(6):
+        y = 700 + i * 90; off = (t * 1700 + i * 170) % 1300
+        ctx.rectangle(W - off, y, 120, 6); src(ctx, '#ffffff', 0.5); ctx.fill()
+
+def coco_climb(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.08, cy=1000)
+    p = clamp01(t / d)
+    _climb_road(ctx, t, 500)
+    coco_rider(ctx, 720 + 120 * p, GY - 120 - 30 * p, 0.6 - 0.2 * p, t * 1.3)
+    rider(ctx, 'kiwi', 300, GY - 40, 0.8, t * 1.1, mood='sad', mouth_k='o', sweat=True, look=(0.6, -0.2))
+    ctx.restore()
+    gap = [10, 30, 60][min(2, int(p * 3))]
+    rrect(ctx, 290, 560, 500, 170, 30); src(ctx, '#111', 0.85); ctx.fill()
+    big_timer(ctx, 540, 700, '+%d S' % gap, 140, '#ff6b5a')
+
+def coco_summit(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=1000)
+    day_bg(ctx)
+    ctx.move_to(0, GY); ctx.line_to(540, GY - 200); ctx.line_to(W, GY); ctx.close_path(); src(ctx, '#4b8a43'); ctx.fill()
+    rrect(ctx, 760, 760, 220, 90, 10); src(ctx, '#ffffff'); ctx.fill()
+    ctx.select_font_face('Anton'); ctx.set_font_size(46); ctx.move_to(780, 822); src(ctx, '#e53935'); ctx.show_text('SOMMET')
+    coco(ctx, 420, 900, 0.85, t, look=(0.6, 0.4))
+    k = ease((t - d * 0.35) / 0.3)
+    if k > 0:
+        rrect(ctx, 290, 420, 500, 170, 30); src(ctx, '#111', 0.85 * k); ctx.fill()
+        big_timer(ctx, 540, 560, '+2 MIN', 140, '#ff6b5a')
+    x = 1200 - 330 * ease((t - d * 0.4) / (d * 0.5))
+    rider(ctx, 'kiwi', x, GY + 120, 0.7, t * 0.7, mood='sad', mouth_k='o', sweat=True, look=(-0.6, -0.2))
+
+def _fig_screen(c, x0, y0, w, h, tt):
+    c.rectangle(x0, y0, w, h); c.set_source(lin(0, y0, 0, y0 + h, [(0, '#7a4a8a', 1), (1, '#2a1830', 1)])); c.fill()
+    c.select_font_face('Anton'); c.set_font_size(34); txt = 'PAPI FIGUE'; e = te(c, txt)
+    c.move_to(x0 + w / 2 - e.x_advance / 2, y0 + 80); src(c, '#ffffff'); c.show_text(txt)
+
+def kiwan_call(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.12, cy=1000)
+    bedroom(ctx)
+    kiwi(ctx, 540, 1040, 0.9, t, helmet=False, mood='sad', mouth_k='sad', look=(0.4, 0.2), arm=0.7)
+    phone(ctx, 720, 880, 110, 200, t, _fig_screen, tilt=0.2)
+    if t > d * 0.35: bubble(ctx, 540, 580, 760, 140, 'IL EST TROP FORT…', 62, tail=(0.1, 1))
+
+def fig_call(ctx, t, d, part):
+    cam(ctx, t, d, 1.1, 1.22, cy=920)
+    ctx.set_source(lin(0, 0, 0, H, [(0, '#ffcf7a', 1), (1, '#b97a3a', 1)])); ctx.paint()
+    fig(ctx, 540, 1060, 1.35, t)
+    phone(ctx, 800, 1000, 100, 180, t, None, tilt=-0.2)
+    cur = 'UN MUR, ÇA S\'ESCALADE.' if t < d * 0.6 else 'UNE PIERRE À LA FOIS.'
+    bubble(ctx, 540, 560, 800, 140, cur, 58, tail=(-0.2, 1))
+
+def _board(ctx, t, name_k, name):
+    ctx.set_source(lin(0, 0, 0, H, [(0, '#2a3346', 1), (1, '#151a24', 1)])); ctx.paint()
+    rrect(ctx, 140, 500, 800, 560, 24); src(ctx, '#f4f4f4'); ctx.fill()
+    ctx.rectangle(140, 500, 800, 90); src(ctx, '#1e5aa8'); ctx.fill()
+    ctx.select_font_face('Anton'); ctx.set_font_size(52); txt = 'ÉQUIPE · MONDIAUX'
+    e = te(ctx, txt); ctx.move_to(540 - e.x_advance / 2, 565); src(ctx, '#ffffff'); ctx.show_text(txt)
+    ctx.set_font_size(56); ctx.move_to(200, 690); src(ctx, '#111'); ctx.show_text('CAPITAINE :')
+    if name_k > 0:
+        ctx.set_font_size(120 * name_k); e = te(ctx, name)
+        ctx.move_to(540 - e.x_advance / 2, 880); src(ctx, '#e53935'); ctx.show_text(name)
+    else:
+        ctx.set_font_size(120); e = te(ctx, '?'); ctx.move_to(540 - e.x_advance / 2, 880); src(ctx, '#999'); ctx.show_text('?')
+    ctx.set_font_size(40); src(ctx, '#555')
+    for i, n in enumerate(('KIWAN', '…')):
+        ctx.move_to(200, 980 + i * 50); ctx.show_text('· ' + n)
+
+def briefing(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.1, cy=700)
+    _board(ctx, t, 0, '')
+    melon_coach(ctx, 230, 1250, 0.7, t, mouth_k='smile', arm=0.6)
+    kiwi(ctx, 800, 1320, 0.6, t, helmet=False, mouth_k='o', look=(-0.4, -0.6))
+
+def captain_reveal(ctx, t, d, part):
+    cam(ctx, t, d, 1.0, 1.15, cy=700)
+    k = ease((t - d * 0.45) / 0.2)
+    _board(ctx, t, k, 'RICO')
+    if k > 0:
+        ctx.set_source(rad(540, 1350, 0, 500, [(0, '#e53935', 0.35 * k), (1, '#e53935', 0)])); ctx.paint()
+        ctx.push_group(); pineapple(ctx, 300, 1330, 0.75, t, mouth_k='smirk'); ctx.pop_group_to_source(); ctx.paint_with_alpha(k)
+    shake = 10 * math.sin(t * 40) * k
+    kiwi(ctx, 790 + shake, 1350, 0.65, t, helmet=False, mood='sad' if k > 0 else 'normal', mouth_k='o', sweat=k > 0, look=(-0.6, -0.4))
+
+
 SCENES = {k: v for k, v in globals().items() if k in (
     'hook kiwan_intro old_bike club_arrive rico_intro gang mock laugh puddle ride_start climb alone finish_mock '
     'night_sad shadow_fig teaser phone_hook banana_filming phone_montage video_title views_counter school_hall school_mock '
@@ -2427,9 +2640,10 @@ SCENES = {k: v for k, v in globals().items() if k in (
     'regional_hook regional_start last_col kiwan_attack gap_grow solo_climb win_line rico_second podium podium_lean rico_whisper '
     'rumor_hook rumor_spread dope_wait dope_test school_cheat cpe_talk lila_run '
     'proof_hook video_scrub video_zoom proof_coach rico_suspended banano_approach banano_sorry parking_night parking_whisper '
-    'france_hook france_start france_peloton prune_intro duo_10km puncture wheel_change chase_gap chase_back france_finish france_podium fig_proud phone_ring selection_call').split()}
-TITLES = {1: ('LE PETIT KIWI', 'QUE TOUT LE MONDE MOQUAIT'), 2: ('KIWI-POILU', 'LA VIDÉO QUI A TOUT CHANGÉ'), 3: ('PAPI FIGUE', 'LE SECRET DU VIEUX CHAMPION'), 4: ('LE CÂBLE COUPÉ', 'CE N\'ÉTAIT PAS UN ACCIDENT'), 5: ('5 H DU MATIN', 'DIX MONTÉES DU COL'), 6: ('LA COURSE DE FRUITVILLE', 'SA PREMIÈRE COURSE'), 7: ('LES COMMENTAIRES', 'IL FAUT EN PARLER'), 8: ('LE SECRET DE PAPI FIGUE', 'QUARANTE ANS DE SILENCE'), 9: ('LE RECORD DU PÉPIN', 'DOUZE MINUTES QUARANTE'), 10: ('LE CHAMPIONNAT RÉGIONAL', 'LE DUEL CONTRE RICO'), 11: ('LA RUMEUR', 'ON L\'APPELLE LE TRICHEUR'), 12: ('DÉMASQUÉ', 'LA PREUVE DANS LA VIDÉO'), 13: ('LE CHAMPIONNAT DE FRANCE', 'FACE AUX MEILLEURS')}
+    'france_hook france_start france_peloton prune_intro duo_10km puncture wheel_change chase_gap chase_back france_finish france_podium fig_proud phone_ring selection_call '
+    'coco_hook stage_arrive stage_riders coco_intro coco_meet coco_cold coco_mock coco_pace coco_climb coco_summit kiwan_call fig_call briefing captain_reveal').split()}
+TITLES = {1: ('LE PETIT KIWI', 'QUE TOUT LE MONDE MOQUAIT'), 2: ('KIWI-POILU', 'LA VIDÉO QUI A TOUT CHANGÉ'), 3: ('PAPI FIGUE', 'LE SECRET DU VIEUX CHAMPION'), 4: ('LE CÂBLE COUPÉ', 'CE N\'ÉTAIT PAS UN ACCIDENT'), 5: ('5 H DU MATIN', 'DIX MONTÉES DU COL'), 6: ('LA COURSE DE FRUITVILLE', 'SA PREMIÈRE COURSE'), 7: ('LES COMMENTAIRES', 'IL FAUT EN PARLER'), 8: ('LE SECRET DE PAPI FIGUE', 'QUARANTE ANS DE SILENCE'), 9: ('LE RECORD DU PÉPIN', 'DOUZE MINUTES QUARANTE'), 10: ('LE CHAMPIONNAT RÉGIONAL', 'LE DUEL CONTRE RICO'), 11: ('LA RUMEUR', 'ON L\'APPELLE LE TRICHEUR'), 12: ('DÉMASQUÉ', 'LA PREUVE DANS LA VIDÉO'), 13: ('LE CHAMPIONNAT DE FRANCE', 'FACE AUX MEILLEURS'), 14: ('COCO « LE MUR »', 'LE DOUBLE CHAMPION DU MONDE')}
 HL = {'KIWI', 'KIWI.', 'KIWAN.', 'KIWAN', 'CHAMPION', 'MONDE.', 'RICO.', 'RICO', 'BANANO', 'PASTEK.', 'BOUE.', 'DERNIER.',
-      'SEUL.', 'KIWI-POILU.', 'ARC-EN-CIEL.', 'ARRÊTER.', 'TRÉSOR', '10 000', 'DÉCHETTERIE', 'RIRE.', 'TRAC.', 'FILMÉE.', 'VUE.', 'BANANO', 'FILMÉ.', 'LARMES', 'POILU,', 'POILU.', '1 000', '10 000.', '50 000.', 'LYCÉE,', 'PLEURER.', 'COMMENTAIRES', 'CHAMBRE.', 'PERSONNE.', 'PORTE.', 'CHAMPIONS.', 'RELEVÉ.', 'VIOLET,', 'TOC.', 'SECRET.', 'PODIUM.', 'ARC-EN-CIEL.', 'MONDE ?', 'CONDITION.', 'JAMAIS.', 'ABANDONNER', 'SOURIT,', 'J\'ACCEPTE.', 'SALE', 'COUP.', 'FREINS.', 'RIEN.', 'VITE.', 'RAVIN.', 'VIVANT.', 'LILA.', 'COUPÉ', 'NET.', 'ACCIDENT,', 'ARRÊTES.', 'NOM.', 'CÂBLE', 'SAMEDI', 'PEUR.', 'NOIRE.', 'RÉVEIL', 'PÉPIN,', 'CHRONO', 'MONTÉES', 'MOINS.', 'BRÛLENT', 'VENTRE', 'VOMIT', 'GOURDE.', 'JAMAIS.', 'DIXIÈME', 'FAIT !', 'SURPRISE.', 'RÉCUP.', 'AMOUR.', 'VRAI', 'DOSSARD.', 'FRUITVILLE,', 'PRÊT ?', '300', 'COUREURS.', 'PAN !', 'VITE.', 'ENFERMENT.', 'IMPOSSIBLE.', 'MUR', 'OUVERTURE !', 'PASTEK', 'POUSSE.', 'BITUME.', 'SAIGNE.', 'RELÈVE,', '31E.', 'RIRE.', 'COURSE.', 'PLACE.', 'VIDÉO', '47.', '412', 'COMMENTAIRES.', 'GENTIL.', 'PARENTS', 'ADULTES.', 'SEUL.', 'DIRE.', 'MELON,', 'MELON', 'BUREAU.', 'COACH.', 'SOURIT.', 'MENT.', 'PROUVER', 'LYCÉE.', 'POING.', 'VÉLO.', 'ROUGES.', 'PAPI', 'FIGUE', 'SILENCE.', '1986.', 'FAVORI.', 'OMBRE.', 'COUDE,', 'RAVIN.', 'CASSÉE', 'ACCIDENT.', 'TU.', 'TAIRE.', 'GAGNER.', 'RECORD', 'REGRET,', 'LARME', 'CROIT.', 'PARLER.', 'MONDE.', 'RICO.', '12', 'PLUIE,', 'LÉGER,', 'RAPIDE.', 'MOIS.', 'CHRONO.', 'RECORD.', 'FOND.', 'HURLENT.', 'SOMMET.', 'RECORD !', 'POINGS.', 'RÉGIONAL.', 'CLASSEMENT,', '22', 'JAMAIS.', 'DUEL', 'ATTAQUE !', 'VICTOIRE !', 'RAGE.', 'TRICHES.', 'RUMEUR', 'PODIUM,', '40', 'ÉPUISER.', 'JOUER.', 'TRICHEUR', 'TRICHEUR.', 'TRICHEUR »', 'DOPE.', 'NÉGATIF.', 'CPE', 'RIEN.', 'BANANO.', 'ANTIDOPAGE.', 'MENSONGE.', 'TRICHES.', 'LÂCHENT', 'VÉRITÉ', 'PINCE.', 'GUET.', 'RAVIN.', 'SUSPENDU', 'SAISON.', 'PARDON,', 'TORT.', 'FINI,', 'KIWI.', 'PREUVE', 'ADULTES,', 'SEUL.', 'PRUNE.', 'PRUNE', 'FRANCE.', 'FAVORI.', 'CREVAISON !', 'PSSSHT !', 'MONDIAUX', 'MANGOVILLE !', 'RETENU', '16', '160', '38', 'DEUXIÈME,', 'DEUXIÈME', 'VOIS !', 'INCONNU.'}
+      'SEUL.', 'KIWI-POILU.', 'ARC-EN-CIEL.', 'ARRÊTER.', 'TRÉSOR', '10 000', 'DÉCHETTERIE', 'RIRE.', 'TRAC.', 'FILMÉE.', 'VUE.', 'BANANO', 'FILMÉ.', 'LARMES', 'POILU,', 'POILU.', '1 000', '10 000.', '50 000.', 'LYCÉE,', 'PLEURER.', 'COMMENTAIRES', 'CHAMBRE.', 'PERSONNE.', 'PORTE.', 'CHAMPIONS.', 'RELEVÉ.', 'VIOLET,', 'TOC.', 'SECRET.', 'PODIUM.', 'ARC-EN-CIEL.', 'MONDE ?', 'CONDITION.', 'JAMAIS.', 'ABANDONNER', 'SOURIT,', 'J\'ACCEPTE.', 'SALE', 'COUP.', 'FREINS.', 'RIEN.', 'VITE.', 'RAVIN.', 'VIVANT.', 'LILA.', 'COUPÉ', 'NET.', 'ACCIDENT,', 'ARRÊTES.', 'NOM.', 'CÂBLE', 'SAMEDI', 'PEUR.', 'NOIRE.', 'RÉVEIL', 'PÉPIN,', 'CHRONO', 'MONTÉES', 'MOINS.', 'BRÛLENT', 'VENTRE', 'VOMIT', 'GOURDE.', 'JAMAIS.', 'DIXIÈME', 'FAIT !', 'SURPRISE.', 'RÉCUP.', 'AMOUR.', 'VRAI', 'DOSSARD.', 'FRUITVILLE,', 'PRÊT ?', '300', 'COUREURS.', 'PAN !', 'VITE.', 'ENFERMENT.', 'IMPOSSIBLE.', 'MUR', 'OUVERTURE !', 'PASTEK', 'POUSSE.', 'BITUME.', 'SAIGNE.', 'RELÈVE,', '31E.', 'RIRE.', 'COURSE.', 'PLACE.', 'VIDÉO', '47.', '412', 'COMMENTAIRES.', 'GENTIL.', 'PARENTS', 'ADULTES.', 'SEUL.', 'DIRE.', 'MELON,', 'MELON', 'BUREAU.', 'COACH.', 'SOURIT.', 'MENT.', 'PROUVER', 'LYCÉE.', 'POING.', 'VÉLO.', 'ROUGES.', 'PAPI', 'FIGUE', 'SILENCE.', '1986.', 'FAVORI.', 'OMBRE.', 'COUDE,', 'RAVIN.', 'CASSÉE', 'ACCIDENT.', 'TU.', 'TAIRE.', 'GAGNER.', 'RECORD', 'REGRET,', 'LARME', 'CROIT.', 'PARLER.', 'MONDE.', 'RICO.', '12', 'PLUIE,', 'LÉGER,', 'RAPIDE.', 'MOIS.', 'CHRONO.', 'RECORD.', 'FOND.', 'HURLENT.', 'SOMMET.', 'RECORD !', 'POINGS.', 'RÉGIONAL.', 'CLASSEMENT,', '22', 'JAMAIS.', 'DUEL', 'ATTAQUE !', 'VICTOIRE !', 'RAGE.', 'TRICHES.', 'RUMEUR', 'PODIUM,', '40', 'ÉPUISER.', 'JOUER.', 'TRICHEUR', 'TRICHEUR.', 'TRICHEUR »', 'DOPE.', 'NÉGATIF.', 'CPE', 'RIEN.', 'BANANO.', 'ANTIDOPAGE.', 'MENSONGE.', 'TRICHES.', 'LÂCHENT', 'VÉRITÉ', 'PINCE.', 'GUET.', 'RAVIN.', 'SUSPENDU', 'SAISON.', 'PARDON,', 'TORT.', 'FINI,', 'KIWI.', 'PREUVE', 'ADULTES,', 'SEUL.', 'PRUNE.', 'PRUNE', 'FRANCE.', 'FAVORI.', 'CREVAISON !', 'PSSSHT !', 'MONDIAUX', 'MANGOVILLE !', 'RETENU', '16', '160', '38', 'DEUXIÈME,', 'DEUXIÈME', 'VOIS !', 'INCONNU.', 'MUR', 'MUR ».', 'COCO.', 'COCO', 'POILS.', 'ENFER.', 'ENCORE.', 'AVANCE.', 'MOI.', 'ESCALADE.', 'CAPITAINE', 'CAPITAINE.', 'RICO !', 'MONDIAUX !', 'POILUE,', 'SOURIRE.'}
 FOCUS = {}
 ZS = {}

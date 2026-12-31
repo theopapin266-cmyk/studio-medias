@@ -267,3 +267,24 @@ EP13 = [
 ("Kiwan face aux meilleurs du monde ? Suite dans l'épisode quatorze !", "Kiwan face aux meilleurs du monde ? Suite dans l'épisode 14 !", "teaser"),
 ]
 PARTS[13] = [(a, b or a, c) for a, b, c in EP13]
+
+EP14 = [
+("Deux fois champion du monde. Jamais un sourire. Tout le monde l'appelle le Mur.", "2 fois champion du monde. Jamais un sourire. Tout le monde l'appelle « le Mur ».", "coco_hook"),
+("La dernière fois, Kiwan a fini deuxième du championnat de France. À seize ans.", "La dernière fois, Kiwan a fini deuxième du championnat de France. À 16 ans.", "france_podium"),
+("Et le soir même, le sélectionneur l'a appelé. Il est retenu pour les Mondiaux !", None, "selection_call"),
+("Ce matin, c'est son premier stage avec l'équipe nationale.", None, "stage_arrive"),
+("Autour de lui, les meilleurs coureurs du monde. Et au milieu d'eux, Coco.", "Autour de lui, les meilleurs coureurs du monde. Et au milieu d'eux : Coco.", "stage_riders"),
+("Une noix de coco toute poilue, venue des Îles Coco. Double champion du monde.", None, "coco_intro"),
+("Kiwan s'approche, la main tendue. Salut, moi c'est Kiwan !", "Kiwan s'approche, la main tendue : « Salut, moi c'est Kiwan ! »", "coco_meet"),
+("Coco ne lui serre pas la main. Il le regarde de haut, et ricane.", None, "coco_cold"),
+("Tiens, voilà la petite boule de poils.", "« Tiens… voilà la petite boule de poils. »", "coco_mock"),
+("Première sortie du stage. Dès le départ, Coco impose un rythme d'enfer.", None, "coco_pace"),
+("Dans la montée, Kiwan s'accroche. Mais Coco accélère encore. Et encore.", None, "coco_climb"),
+("Au sommet, Coco l'attend, les bras croisés. Deux minutes d'avance.", "Au sommet, Coco l'attend, les bras croisés. 2 minutes d'avance.", "coco_summit"),
+("Le soir, Kiwan appelle Papi Figue. Il est trop fort pour moi.", "Le soir, Kiwan appelle Papi Figue : « Il est trop fort pour moi. »", "kiwan_call"),
+("Un mur, ça ne se contourne pas, petit. Ça s'escalade. Une pierre après l'autre.", "« Un mur, ça ne se contourne pas, petit. Ça s'escalade. Une pierre après l'autre. »", "fig_call"),
+("Le lendemain, au briefing, le sélectionneur annonce le capitaine de route.", None, "briefing"),
+("Et ce nom, Kiwan le connaît par cœur. Rico !", "Et ce nom, Kiwan le connaît par cœur… RICO !", "captain_reveal"),
+("Réintégré après sa sanction, Rico sera son capitaine. Suite dans l'épisode quinze !", "Réintégré après sa sanction, Rico sera son capitaine. Suite dans l'épisode 15 !", "teaser"),
+]
+PARTS[14] = [(a, b or a, c) for a, b, c in EP14]
