@@ -288,3 +288,25 @@ EP14 = [
 ("Réintégré après sa sanction, Rico sera son capitaine. Suite dans l'épisode quinze !", "Réintégré après sa sanction, Rico sera son capitaine. Suite dans l'épisode 15 !", "teaser"),
 ]
 PARTS[14] = [(a, b or a, c) for a, b, c in EP14]
+
+EP15 = [
+("Son pire ennemi est devenu son capitaine. Et cette nuit, tout va changer.", None, "capt_hook"),
+("La dernière fois, Coco le Mur a écrasé Kiwan à l'entraînement.", "La dernière fois, Coco « le Mur » a écrasé Kiwan à l'entraînement.", "coco_summit"),
+("Et le sélectionneur a annoncé le capitaine de route. Rico !", "Et le sélectionneur a annoncé le capitaine de route… Rico !", "captain_reveal"),
+("Depuis, au stage, l'ambiance est glaciale. Ils ne se parlent plus.", None, "team_table"),
+("À l'entraînement, Rico donne les ordres. Kiwan, devant ! Kiwan, derrière !", "À l'entraînement, Rico donne les ordres : « Kiwan, devant ! Kiwan, derrière ! »", "rico_orders"),
+("Kiwan serre les dents. Il n'a pas oublié le câble coupé.", None, "cable_closeup"),
+("Une nuit, impossible de dormir. Kiwan sort sur le balcon de l'hôtel.", None, "balcony_night"),
+("Rico est déjà là. Tout seul. Sans ses lunettes miroir.", None, "rico_balcony"),
+("Je te dois la vérité, Kiwan. J'étais jaloux de toi.", "« Je te dois la vérité, Kiwan. J'étais jaloux de toi. »", "rico_confess"),
+("Quand j'étais petit, on se moquait de ma couronne. Tous les jours.", "« Quand j'étais petit, on se moquait de ma couronne. Tous les jours. »", "flash_crown"),
+("Ils m'appelaient tête de plumeau. Alors je suis devenu méchant, pour ne plus jamais être celui qu'on moque.", "« Ils m'appelaient tête-de-plumeau. Alors je suis devenu méchant… pour ne plus jamais être celui qu'on moque. »", "flash_crown_b"),
+("Ce que je t'ai fait, c'était nul. Pardon, Kiwan.", "« Ce que je t'ai fait, c'était nul. Pardon, Kiwan. »", "rico_sorry"),
+("Kiwan pense au câble. Aux rires. Aux commentaires. Il hésite.", "Kiwan pense au câble. Aux rires. Aux commentaires. Il hésite…", "kiwi_hesitate"),
+("Puis il tend la main. On repart de zéro, capitaine.", "Puis il tend la main : « On repart de zéro, capitaine. »", "rico_handshake"),
+("Le lendemain, à l'entraînement, Kiwan se sent léger. Il fonce dans la descente.", None, "descent"),
+("Et soudain, sa roue glisse sur du gravier. La chute est terrible.", None, "gravel_slip"),
+("Kiwan reste au sol. Et il ne se relève pas.", None, "kiwi_down"),
+("Est-ce la fin de son rêve ? Suite dans l'épisode seize !", "Est-ce la fin de son rêve ? Suite dans l'épisode 16 !", "teaser"),
+]
+PARTS[15] = [(a, b or a, c) for a, b, c in EP15]

@@ -1713,5 +1713,136 @@
     "end": 84.50623582766441
    }
   ]
+ },
+ "15": {
+  "total": 84.25297052154197,
+  "sents": [
+   {
+    "cap": "Son pire ennemi est devenu son capitaine. Et cette nuit, tout va changer.",
+    "scene": "capt_hook",
+    "start": 0.15,
+    "speech": 4.516303854875283,
+    "end": 5.036303854875284
+   },
+   {
+    "cap": "La dernière fois, Coco « le Mur » a écrasé Kiwan à l'entraînement.",
+    "scene": "coco_summit",
+    "start": 5.036303854875284,
+    "speech": 4.656281179138322,
+    "end": 9.912585034013606
+   },
+   {
+    "cap": "Et le sélectionneur a annoncé le capitaine de route… Rico !",
+    "scene": "captain_reveal",
+    "start": 9.912585034013606,
+    "speech": 4.035918367346939,
+    "end": 14.168503401360546
+   },
+   {
+    "cap": "Depuis, au stage, l'ambiance est glaciale. Ils ne se parlent plus.",
+    "scene": "team_table",
+    "start": 14.168503401360546,
+    "speech": 5.132267573696145,
+    "end": 19.520770975056692
+   },
+   {
+    "cap": "À l'entraînement, Rico donne les ordres : « Kiwan, devant ! Kiwan, derrière ! »",
+    "scene": "rico_orders",
+    "start": 19.520770975056692,
+    "speech": 5.672789115646259,
+    "end": 25.41356009070295
+   },
+   {
+    "cap": "Kiwan serre les dents. Il n'a pas oublié le câble coupé.",
+    "scene": "cable_closeup",
+    "start": 25.41356009070295,
+    "speech": 3.7089795918367345,
+    "end": 29.342539682539687
+   },
+   {
+    "cap": "Une nuit, impossible de dormir. Kiwan sort sur le balcon de l'hôtel.",
+    "scene": "balcony_night",
+    "start": 29.342539682539687,
+    "speech": 5.265918367346939,
+    "end": 34.82845804988663
+   },
+   {
+    "cap": "Rico est déjà là. Tout seul. Sans ses lunettes miroir.",
+    "scene": "rico_balcony",
+    "start": 34.82845804988663,
+    "speech": 3.485283446712018,
+    "end": 38.533741496598644
+   },
+   {
+    "cap": "« Je te dois la vérité, Kiwan. J'étais jaloux de toi. »",
+    "scene": "rico_confess",
+    "start": 38.533741496598644,
+    "speech": 3.856848072562358,
+    "end": 42.610589569161
+   },
+   {
+    "cap": "« Quand j'étais petit, on se moquait de ma couronne. Tous les jours. »",
+    "scene": "flash_crown",
+    "start": 42.610589569161,
+    "speech": 3.4863038548752834,
+    "end": 46.31689342403628
+   },
+   {
+    "cap": "« Ils m'appelaient tête-de-plumeau. Alors je suis devenu méchant… pour ne plus jamais être celui qu'on moque. »",
+    "scene": "flash_crown_b",
+    "start": 46.31689342403628,
+    "speech": 6.2647619047619045,
+    "end": 52.801655328798184
+   },
+   {
+    "cap": "« Ce que je t'ai fait, c'était nul. Pardon, Kiwan. »",
+    "scene": "rico_sorry",
+    "start": 52.801655328798184,
+    "speech": 3.3238321995464855,
+    "end": 56.34548752834467
+   },
+   {
+    "cap": "Kiwan pense au câble. Aux rires. Aux commentaires. Il hésite…",
+    "scene": "kiwi_hesitate",
+    "start": 56.34548752834467,
+    "speech": 4.778004535147392,
+    "end": 61.343492063492064
+   },
+   {
+    "cap": "Puis il tend la main : « On repart de zéro, capitaine. »",
+    "scene": "rico_handshake",
+    "start": 61.343492063492064,
+    "speech": 3.171111111111111,
+    "end": 64.73460317460318
+   },
+   {
+    "cap": "Le lendemain, à l'entraînement, Kiwan se sent léger. Il fonce dans la descente.",
+    "scene": "descent",
+    "start": 64.73460317460318,
+    "speech": 4.9721541950113375,
+    "end": 69.92675736961452
+   },
+   {
+    "cap": "Et soudain, sa roue glisse sur du gravier. La chute est terrible.",
+    "scene": "gravel_slip",
+    "start": 69.92675736961452,
+    "speech": 4.807596371882086,
+    "end": 74.9543537414966
+   },
+   {
+    "cap": "Kiwan reste au sol. Et il ne se relève pas.",
+    "scene": "kiwi_down",
+    "start": 74.9543537414966,
+    "speech": 3.2270068027210885,
+    "end": 78.4013605442177
+   },
+   {
+    "cap": "Est-ce la fin de son rêve ? Suite dans l'épisode 16 !",
+    "scene": "teaser",
+    "start": 78.4013605442177,
+    "speech": 4.431609977324263,
+    "end": 84.25297052154197
+   }
+  ]
  }
 }
