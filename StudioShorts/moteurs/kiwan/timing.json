@@ -1844,5 +1844,129 @@
     "end": 84.25297052154197
    }
   ]
+ },
+ "16": {
+  "total": 75.62340136054421,
+  "sents": [
+   {
+    "cap": "Une radio. Une fissure. Et le rêve de Kiwan qui se brise en deux.",
+    "scene": "xray_hook",
+    "start": 0.15,
+    "speech": 4.174399092970521,
+    "end": 4.694399092970522
+   },
+   {
+    "cap": "La dernière fois, Rico et Kiwan ont enfin fait la paix.",
+    "scene": "rico_handshake",
+    "start": 4.694399092970522,
+    "speech": 4.476122448979591,
+    "end": 9.390521541950113
+   },
+   {
+    "cap": "Mais le lendemain, dans la descente, sa roue a glissé sur du gravier.",
+    "scene": "gravel_slip",
+    "start": 9.390521541950113,
+    "speech": 4.473854875283447,
+    "end": 14.08437641723356
+   },
+   {
+    "cap": "Une ambulance arrive, toutes sirènes hurlantes. Direction l'hôpital.",
+    "scene": "ambulance",
+    "start": 14.08437641723356,
+    "speech": 4.277369614512471,
+    "end": 18.581746031746032
+   },
+   {
+    "cap": "Le médecin accroche la radio à la lumière. Clavicule cassée.",
+    "scene": "xray_doctor",
+    "start": 18.581746031746032,
+    "speech": 3.2768707482993196,
+    "end": 22.07861678004535
+   },
+   {
+    "cap": "Les Mondiaux de Mangoville, c'est dans 6 semaines.",
+    "scene": "weeks_left",
+    "start": 22.07861678004535,
+    "speech": 4.010362811791383,
+    "end": 26.308979591836735
+   },
+   {
+    "cap": "6 semaines, avec un bras en écharpe. Et interdiction de toucher un vélo.",
+    "scene": "hosp_bed",
+    "start": 26.308979591836735,
+    "speech": 5.22297052154195,
+    "end": 31.751950113378683
+   },
+   {
+    "cap": "Le soir, seul dans sa chambre d'hôpital, Kiwan ouvre son téléphone.",
+    "scene": "hosp_phone",
+    "start": 31.751950113378683,
+    "speech": 5.5359410430839,
+    "end": 37.507891156462584
+   },
+   {
+    "cap": "Et là, les vieux messages reviennent. « Kiwi-poilu. » « Rentre chez toi. »",
+    "scene": "hosp_comments",
+    "start": 37.507891156462584,
+    "speech": 4.266916099773242,
+    "end": 41.99480725623582
+   },
+   {
+    "cap": "Quelqu'un a même écrit : « Le kiwi est fini. »",
+    "scene": "hosp_comments_b",
+    "start": 41.99480725623582,
+    "speech": 4.543401360544218,
+    "end": 46.75820861678004
+   },
+   {
+    "cap": "Kiwan pose le téléphone. Une larme coule sur sa joue.",
+    "scene": "hosp_tear",
+    "start": 46.75820861678004,
+    "speech": 3.3094557823129254,
+    "end": 50.28766439909296
+   },
+   {
+    "cap": "Le lendemain, Lila entre dans la chambre avec un sac de fruits secs.",
+    "scene": "lila_hosp",
+    "start": 50.28766439909296,
+    "speech": 4.280952380952381,
+    "end": 54.788616780045345
+   },
+   {
+    "cap": "« J'arrête, Lila. Je ne serai jamais champion du monde. »",
+    "scene": "kiwi_quit",
+    "start": 54.788616780045345,
+    "speech": 4.2824716553287985,
+    "end": 59.29108843537414
+   },
+   {
+    "cap": "Lila ne répond pas. Elle regarde vers la porte.",
+    "scene": "lila_door",
+    "start": 59.29108843537414,
+    "speech": 2.710816326530612,
+    "end": 62.22190476190475
+   },
+   {
+    "cap": "Toc, toc. Sur le seuil, Papi Figue. Dans ses mains, son vieux maillot arc-en-ciel.",
+    "scene": "fig_jersey",
+    "start": 62.22190476190475,
+    "speech": 5.176643990929705,
+    "end": 67.61854875283446
+   },
+   {
+    "cap": "Il le pose sur le lit : « Tu me dois une promesse, petit. »",
+    "scene": "fig_jersey_talk",
+    "start": 67.61854875283446,
+    "speech": 3.469886621315193,
+    "end": 71.30843537414965
+   },
+   {
+    "cap": "Quelle promesse ? Suite dans l'épisode 17 !",
+    "scene": "teaser",
+    "start": 71.30843537414965,
+    "speech": 2.894965986394558,
+    "end": 75.62340136054421
+   }
+  ]
  }
 }

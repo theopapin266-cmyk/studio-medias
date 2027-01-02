@@ -310,3 +310,24 @@ EP15 = [
 ("Est-ce la fin de son rêve ? Suite dans l'épisode seize !", "Est-ce la fin de son rêve ? Suite dans l'épisode 16 !", "teaser"),
 ]
 PARTS[15] = [(a, b or a, c) for a, b, c in EP15]
+
+EP16 = [
+("Une radio. Une fissure. Et le rêve de Kiwan qui se brise en deux.", None, "xray_hook"),
+("La dernière fois, Rico et Kiwan ont enfin fait la paix.", None, "rico_handshake"),
+("Mais le lendemain, dans la descente, sa roue a glissé sur du gravier.", None, "gravel_slip"),
+("Une ambulance arrive, toutes sirènes hurlantes. Direction l'hôpital.", None, "ambulance"),
+("Le médecin accroche la radio à la lumière. Clavicule cassée.", None, "xray_doctor"),
+("Les Mondiaux de Mangoville, c'est dans six semaines.", "Les Mondiaux de Mangoville, c'est dans 6 semaines.", "weeks_left"),
+("Six semaines, avec un bras en écharpe. Et interdiction de toucher un vélo.", "6 semaines, avec un bras en écharpe. Et interdiction de toucher un vélo.", "hosp_bed"),
+("Le soir, seul dans sa chambre d'hôpital, Kiwan ouvre son téléphone.", None, "hosp_phone"),
+("Et là, les vieux messages reviennent. Kiwi poilu. Rentre chez toi.", "Et là, les vieux messages reviennent. « Kiwi-poilu. » « Rentre chez toi. »", "hosp_comments"),
+("Quelqu'un a même écrit : le kiwi est fini.", "Quelqu'un a même écrit : « Le kiwi est fini. »", "hosp_comments_b"),
+("Kiwan pose le téléphone. Une larme coule sur sa joue.", None, "hosp_tear"),
+("Le lendemain, Lila entre dans la chambre avec un sac de fruits secs.", None, "lila_hosp"),
+("J'arrête, Lila. Je ne serai jamais champion du monde.", "« J'arrête, Lila. Je ne serai jamais champion du monde. »", "kiwi_quit"),
+("Lila ne répond pas. Elle regarde vers la porte.", None, "lila_door"),
+("Toc, toc. Sur le seuil, Papi Figue. Dans ses mains, son vieux maillot arc-en-ciel.", None, "fig_jersey"),
+("Il le pose sur le lit. Tu me dois une promesse, petit.", "Il le pose sur le lit : « Tu me dois une promesse, petit. »", "fig_jersey_talk"),
+("Quelle promesse ? Suite dans l'épisode dix-sept !", "Quelle promesse ? Suite dans l'épisode 17 !", "teaser"),
+]
+PARTS[16] = [(a, b or a, c) for a, b, c in EP16]
